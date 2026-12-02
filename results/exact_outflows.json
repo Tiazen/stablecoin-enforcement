@@ -1,0 +1,2100 @@
+{
+ "definition": {
+  "window": "strictly after the Submission log and strictly before the AddedBlackList log, compared on (block, transaction index, log index)",
+  "outflow": "USDT Transfer log whose sender is the frozen address",
+  "mover": "freeze with at least one positive-value in-window outflow",
+  "usdt_decimals": 6,
+  "transfers": "in-window Transfer logs of positive value; zero-value logs are excluded and counted in zero_value_transfers",
+  "transfers_include_zero_value": false,
+  "in_window_logs": "positive-value and zero-value in-window logs together. The earlier tables' win_out_txs counted both, so reconciliation.<chain>.{published,exact}.in_window_logs and changed_freezes.{published,exact}_transfers compare like with like",
+  "earlier_transfer_counts_include_zero_value": true,
+  "boundary_block_counts": "boundary_blocks.*.transfers and log_partition.*.logs count logs of any value",
+  "raw": "fields ending _raw are integers in base units, 10^-6 USDT",
+  "rounding": "Every amount is an integer number of base units (10^-6 USDT). Sums and differences are taken in base units; only the result is converted to USDT and rounded to 6 decimals. Components rounded further for display need not add to the rounded total."
+ },
+ "fetch": {
+  "eth": {
+   "freezes": 3109,
+   "complete": 3109,
+   "requests_summed_over_freezes": 3109,
+   "attempts_summed_over_freezes": 3109,
+   "logs_in_block_range": 514,
+   "longest_range_blocks": 4837288,
+   "max_logs_one_freeze": 54
+  },
+  "tron": {
+   "freezes": 8273,
+   "complete": 8273,
+   "requests_summed_over_freezes": 41314,
+   "attempts_summed_over_freezes": 83281,
+   "logs_in_block_range": 7662,
+   "longest_range_blocks": 1672481,
+   "max_logs_one_freeze": 6213,
+   "second_source": {
+    "source": [
+     "trongrid_v1_trc20"
+    ],
+    "freezes_checked": 144,
+    "freezes_identical": 144,
+    "freezes_checked_with_transfers": 67,
+    "transfers_compared": 6694,
+    "differing": [],
+    "role": "Earlier sample against a second interface of the primary provider (TronGrid's event indexer). Superseded as evidence by independent_provider.tron, which covers every freeze; kept as a record."
+   }
+  }
+ },
+ "chains": {
+  "eth": {
+   "freezes": 3109,
+   "distinct_addresses": 3099,
+   "movers": 122,
+   "mover_share": 0.039241,
+   "distinct_mover_addresses": 122,
+   "gross_outflow_usdt": 89067851.785273,
+   "gross_outflow_raw": 89067851785273,
+   "transfers": 330,
+   "zero_value_transfers": 183,
+   "freezes_with_only_zero_value_transfers": 15,
+   "same_block_freezes": 119,
+   "same_block_movers": 0,
+   "freezes_with_repeated_identical_transfer": 0,
+   "boundary_blocks": {
+    "freezes_with_a_transfer_in_a_boundary_block": 1,
+    "in_window": {
+     "transfers": 0,
+     "usdt": 0.0
+    },
+    "before_submission_log": {
+     "transfers": 1,
+     "usdt": 1193.0
+    },
+    "after_execution_log": {
+     "transfers": 0,
+     "usdt": 0.0
+    },
+    "transfers": [
+     {
+      "address": "0x38f2c464701f9fba24b878b33feef91c4108c5db",
+      "tx_id": "3949",
+      "tx_hash": "0x0a583afcbc9ffa6c7d0335c530693e6558e35788584d7d1a1b21c5bfbbc9e325",
+      "block": 21996542,
+      "tx_index": 207,
+      "log_index": 525,
+      "boundary": "submission block",
+      "boundary_tx_index": 311,
+      "boundary_log_index": 760,
+      "position": "before the Submission log",
+      "usdt": 1193.0
+     }
+    ]
+   },
+   "by_window_bucket": [
+    {
+     "bucket": "<1min",
+     "freezes": 120,
+     "movers": 1,
+     "mover_share": 0.008333,
+     "gross_outflow_usdt": 3827956.899,
+     "transfers": 1,
+     "gross_outflow_raw": 3827956899000
+    },
+    {
+     "bucket": "1min-1h",
+     "freezes": 715,
+     "movers": 15,
+     "mover_share": 0.020979,
+     "gross_outflow_usdt": 50424315.554915,
+     "transfers": 19,
+     "gross_outflow_raw": 50424315554915
+    },
+    {
+     "bucket": "1-24h",
+     "freezes": 1600,
+     "movers": 72,
+     "mover_share": 0.045,
+     "gross_outflow_usdt": 5552602.842269,
+     "transfers": 144,
+     "gross_outflow_raw": 5552602842269
+    },
+    {
+     "bucket": "1-7d",
+     "freezes": 305,
+     "movers": 32,
+     "mover_share": 0.104918,
+     "gross_outflow_usdt": 29192345.2142,
+     "transfers": 161,
+     "gross_outflow_raw": 29192345214200
+    },
+    {
+     "bucket": ">7d",
+     "freezes": 369,
+     "movers": 2,
+     "mover_share": 0.00542,
+     "gross_outflow_usdt": 70631.274889,
+     "transfers": 5,
+     "gross_outflow_raw": 70631274889
+    }
+   ],
+   "log_partition": {
+    "fetched_in_block_range": 514,
+    "inside_window_positive_value": {
+     "logs": 330,
+     "raw": 89067851785273,
+     "usdt": 89067851.785273
+    },
+    "inside_window_zero_value": {
+     "logs": 183,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "boundary_block_before_submission_log": {
+     "logs": 1,
+     "raw": 1193000000,
+     "usdt": 1193.0
+    },
+    "boundary_block_after_blacklist_log": {
+     "logs": 0,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "other": {
+     "logs": 0,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "sum_of_classes": 514,
+    "classes_sum_to_fetched": true
+   },
+   "boundary_placement": {
+    "ledger_position": {
+     "movers": 122,
+     "mover_share": 0.039241,
+     "transfers": 330,
+     "zero_value_transfers": 183,
+     "gross_outflow_raw": 89067851785273,
+     "gross_outflow_usdt": 89067851.785273
+    },
+    "block_timestamp": {
+     "submission_block_out_execution_block_in": {
+      "rule": "submit_ts < t <= exec_ts",
+      "rule_of_the_earlier_tables": true,
+      "movers": 122,
+      "mover_share": 0.039241,
+      "transfers": 330,
+      "zero_value_transfers": 183,
+      "gross_outflow_raw": 89067851785273,
+      "gross_outflow_usdt": 89067851.785273,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 0,
+       "transfers": 0,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 0,
+       "gross_outflow_usdt": 0.0
+      }
+     },
+     "both_boundary_blocks_in": {
+      "rule": "submit_ts <= t <= exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 122,
+      "mover_share": 0.039241,
+      "transfers": 331,
+      "zero_value_transfers": 183,
+      "gross_outflow_raw": 89069044785273,
+      "gross_outflow_usdt": 89069044.785273,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 1,
+       "transfers": 1,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 1193000000,
+       "gross_outflow_usdt": 1193.0
+      }
+     },
+     "both_boundary_blocks_out": {
+      "rule": "submit_ts < t < exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 122,
+      "mover_share": 0.039241,
+      "transfers": 330,
+      "zero_value_transfers": 183,
+      "gross_outflow_raw": 89067851785273,
+      "gross_outflow_usdt": 89067851.785273,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 0,
+       "transfers": 0,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 0,
+       "gross_outflow_usdt": 0.0
+      }
+     },
+     "submission_block_in_execution_block_out": {
+      "rule": "submit_ts <= t < exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 122,
+      "mover_share": 0.039241,
+      "transfers": 331,
+      "zero_value_transfers": 183,
+      "gross_outflow_raw": 89069044785273,
+      "gross_outflow_usdt": 89069044.785273,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 1,
+       "transfers": 1,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 1193000000,
+       "gross_outflow_usdt": 1193.0
+      }
+     }
+    }
+   }
+  },
+  "tron": {
+   "freezes": 8273,
+   "distinct_addresses": 8246,
+   "movers": 504,
+   "mover_share": 0.060921,
+   "distinct_mover_addresses": 504,
+   "gross_outflow_usdt": 169274602.890488,
+   "gross_outflow_raw": 169274602890488,
+   "transfers": 7581,
+   "zero_value_transfers": 80,
+   "freezes_with_only_zero_value_transfers": 1,
+   "same_block_freezes": 2,
+   "same_block_movers": 0,
+   "freezes_with_repeated_identical_transfer": 0,
+   "boundary_blocks": {
+    "freezes_with_a_transfer_in_a_boundary_block": 2,
+    "in_window": {
+     "transfers": 1,
+     "usdt": 102250.0
+    },
+    "before_submission_log": {
+     "transfers": 1,
+     "usdt": 1978.0
+    },
+    "after_execution_log": {
+     "transfers": 0,
+     "usdt": 0.0
+    },
+    "transfers": [
+     {
+      "address": "TJD3h4oLzM6rQ4Fb5UgfUJhnUYZQh8FQmg",
+      "tx_id": "3069",
+      "tx_hash": "b4d0da0fb1b78ca059dc7a37186fac1029910fcf8050725f192cca2f950bb579",
+      "block": 70754071,
+      "tx_index": 288,
+      "log_index": 83,
+      "boundary": "execution block",
+      "boundary_tx_index": 358,
+      "boundary_log_index": 101,
+      "position": "in window",
+      "usdt": 102250.0
+     },
+     {
+      "address": "TXHX2NUvcgft4zs6MkkUtdNVERPTavHDWN",
+      "tx_id": "10702",
+      "tx_hash": "f4dfe94e93990db21b395147c7481a0e0ddf49f991e9b3f92682eaa7729b5834",
+      "block": 86060860,
+      "tx_index": 156,
+      "log_index": 71,
+      "boundary": "submission block",
+      "boundary_tx_index": 162,
+      "boundary_log_index": 73,
+      "position": "before the Submission log",
+      "usdt": 1978.0
+     }
+    ]
+   },
+   "by_window_bucket": [
+    {
+     "bucket": "<1min",
+     "freezes": 149,
+     "movers": 1,
+     "mover_share": 0.006711,
+     "gross_outflow_usdt": 19.575071,
+     "transfers": 14,
+     "gross_outflow_raw": 19575071
+    },
+    {
+     "bucket": "1min-1h",
+     "freezes": 3638,
+     "movers": 102,
+     "mover_share": 0.028037,
+     "gross_outflow_usdt": 67045391.614304,
+     "transfers": 174,
+     "gross_outflow_raw": 67045391614304
+    },
+    {
+     "bucket": "1-24h",
+     "freezes": 3302,
+     "movers": 350,
+     "mover_share": 0.105996,
+     "gross_outflow_usdt": 93891894.504584,
+     "transfers": 1011,
+     "gross_outflow_raw": 93891894504584
+    },
+    {
+     "bucket": "1-7d",
+     "freezes": 970,
+     "movers": 51,
+     "mover_share": 0.052577,
+     "gross_outflow_usdt": 8337297.196529,
+     "transfers": 6382,
+     "gross_outflow_raw": 8337297196529
+    },
+    {
+     "bucket": ">7d",
+     "freezes": 214,
+     "movers": 0,
+     "mover_share": 0.0,
+     "gross_outflow_usdt": 0.0,
+     "transfers": 0,
+     "gross_outflow_raw": 0
+    }
+   ],
+   "log_partition": {
+    "fetched_in_block_range": 7662,
+    "inside_window_positive_value": {
+     "logs": 7581,
+     "raw": 169274602890488,
+     "usdt": 169274602.890488
+    },
+    "inside_window_zero_value": {
+     "logs": 80,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "boundary_block_before_submission_log": {
+     "logs": 1,
+     "raw": 1978000000,
+     "usdt": 1978.0
+    },
+    "boundary_block_after_blacklist_log": {
+     "logs": 0,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "other": {
+     "logs": 0,
+     "raw": 0,
+     "usdt": 0.0
+    },
+    "sum_of_classes": 7662,
+    "classes_sum_to_fetched": true
+   },
+   "boundary_placement": {
+    "ledger_position": {
+     "movers": 504,
+     "mover_share": 0.060921,
+     "transfers": 7581,
+     "zero_value_transfers": 80,
+     "gross_outflow_raw": 169274602890488,
+     "gross_outflow_usdt": 169274602.890488
+    },
+    "block_timestamp": {
+     "submission_block_out_execution_block_in": {
+      "rule": "submit_ts < t <= exec_ts",
+      "rule_of_the_earlier_tables": true,
+      "movers": 504,
+      "mover_share": 0.060921,
+      "transfers": 7581,
+      "zero_value_transfers": 80,
+      "gross_outflow_raw": 169274602890488,
+      "gross_outflow_usdt": 169274602.890488,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 0,
+       "transfers": 0,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 0,
+       "gross_outflow_usdt": 0.0
+      }
+     },
+     "both_boundary_blocks_in": {
+      "rule": "submit_ts <= t <= exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 504,
+      "mover_share": 0.060921,
+      "transfers": 7582,
+      "zero_value_transfers": 80,
+      "gross_outflow_raw": 169276580890488,
+      "gross_outflow_usdt": 169276580.890488,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 1,
+       "transfers": 1,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": 1978000000,
+       "gross_outflow_usdt": 1978.0
+      }
+     },
+     "both_boundary_blocks_out": {
+      "rule": "submit_ts < t < exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 504,
+      "mover_share": 0.060921,
+      "transfers": 7580,
+      "zero_value_transfers": 80,
+      "gross_outflow_raw": 169172352890488,
+      "gross_outflow_usdt": 169172352.890488,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 1,
+       "transfers": -1,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": -102250000000,
+       "gross_outflow_usdt": -102250.0
+      }
+     },
+     "submission_block_in_execution_block_out": {
+      "rule": "submit_ts <= t < exec_ts",
+      "rule_of_the_earlier_tables": false,
+      "movers": 504,
+      "mover_share": 0.060921,
+      "transfers": 7581,
+      "zero_value_transfers": 80,
+      "gross_outflow_raw": 169174330890488,
+      "gross_outflow_usdt": 169174330.890488,
+      "change_from_ledger_position": {
+       "movers": 0,
+       "freezes_gaining_mover_status": 0,
+       "freezes_losing_mover_status": 0,
+       "freezes_with_a_different_amount": 2,
+       "transfers": 0,
+       "zero_value_transfers": 0,
+       "gross_outflow_raw": -100272000000,
+       "gross_outflow_usdt": -100272.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "reconciliation": {
+  "eth": {
+   "published": {
+    "freezes": 3109,
+    "movers": 115,
+    "gross_outflow_usdt": 88547038.287604,
+    "gross_outflow_raw": 88547038287604,
+    "in_window_logs": 475
+   },
+   "exact": {
+    "freezes": 3109,
+    "movers": 122,
+    "gross_outflow_usdt": 89067851.785273,
+    "gross_outflow_raw": 89067851785273,
+    "in_window_logs": 513
+   },
+   "delta": {
+    "movers": 7,
+    "gross_outflow_usdt": 520813.497669,
+    "gross_outflow_raw": 520813497669,
+    "in_window_logs": 38
+   },
+   "freezes_changed": 7,
+   "freezes_unchanged": 3102,
+   "by_reason": {
+    "history truncated, not flagged": {
+     "freezes": 4,
+     "became_mover": 4,
+     "no_longer_mover": 0,
+     "delta_usdt": 518834.482169
+    },
+    "row cap, flagged as lower bound": {
+     "freezes": 3,
+     "became_mover": 3,
+     "no_longer_mover": 0,
+     "delta_usdt": 1979.0155
+    }
+   },
+   "sum_of_listed_deltas_usdt": 520813.497669,
+   "source_comparison": {
+    "rule": "transactions with submit_ts < t <= exec_ts in the exact logs and in the published source",
+    "freezes_identical": 3102,
+    "freezes_exact_has_tx_absent_from_published_source": 7,
+    "freezes_published_source_has_tx_absent_from_exact": 0,
+    "tx_absent_from_published_source": 38,
+    "tx_absent_from_exact": 0
+   },
+   "changed_freezes": [
+    {
+     "address": "0x69053a15b763e6094ca68f7c14cd5f72926516e7",
+     "tx_id": "2654",
+     "subset": "covered",
+     "submit_ts": 1702392059,
+     "exec_ts": 1702521995,
+     "window_s": 129936,
+     "published_usdt": 0.0,
+     "exact_usdt": 410000.0,
+     "delta_usdt": 410000.0,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 16,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 999,
+     "published_history_last_ts": 1694599271,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 16,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0x076af116e34b6f1aa2d8006b36bc3ceb08fec01c",
+     "tx_id": "4412",
+     "subset": "recovered",
+     "submit_ts": 1752593147,
+     "exec_ts": 1752600863,
+     "window_s": 7716,
+     "published_usdt": 0.0,
+     "exact_usdt": 54480.0,
+     "delta_usdt": 54480.0,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 1,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1744149647,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 1,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0x2aabf22a21d63a92216435192e93c04f113b1cc1",
+     "tx_id": "5203",
+     "subset": "recovered",
+     "submit_ts": 1773944735,
+     "exec_ts": 1773956291,
+     "window_s": 11556,
+     "published_usdt": 0.0,
+     "exact_usdt": 47700.816408,
+     "delta_usdt": 47700.816408,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 9,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1773172355,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 9,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0x84a6517497050ef784d8fbc591b8437906cc443b",
+     "tx_id": "5472",
+     "subset": "recovered",
+     "submit_ts": 1780594835,
+     "exec_ts": 1780595219,
+     "window_s": 384,
+     "published_usdt": 0.0,
+     "exact_usdt": 6653.665761,
+     "delta_usdt": 6653.665761,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 1,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1771955759,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 1,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0xc48075b833e79cb3442d513540d84ccb5333cabf",
+     "tx_id": "5050",
+     "subset": "covered",
+     "submit_ts": 1770128207,
+     "exec_ts": 1770135635,
+     "window_s": 7428,
+     "published_usdt": 0.0,
+     "exact_usdt": 1538.46,
+     "delta_usdt": 1538.46,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 2,
+     "reason": "row cap, flagged as lower bound",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1766756591,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 2,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0xc45afec45feb47b7e0263f5211462cb49e6496a4",
+     "tx_id": "2839",
+     "subset": "covered",
+     "submit_ts": 1711475315,
+     "exec_ts": 1711488155,
+     "window_s": 12840,
+     "published_usdt": 0.0,
+     "exact_usdt": 290.0,
+     "delta_usdt": 290.0,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 6,
+     "reason": "row cap, flagged as lower bound",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1703616167,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 6,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "0x270e72b1a427cdc30acff85bb20adc756f78d3e5",
+     "tx_id": "2838",
+     "subset": "covered",
+     "submit_ts": 1711475291,
+     "exec_ts": 1711488131,
+     "window_s": 12840,
+     "published_usdt": 0.0,
+     "exact_usdt": 150.5555,
+     "delta_usdt": 150.5555,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 3,
+     "reason": "row cap, flagged as lower bound",
+     "published_history_rows": 1000,
+     "published_history_last_ts": 1706337155,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 3,
+     "tx_only_in_published_source": 0
+    }
+   ],
+   "by_published_subset": {
+    "covered": {
+     "freezes": 2546,
+     "published_movers": 99,
+     "exact_movers": 103,
+     "published_usdt": 50784291.865391,
+     "exact_usdt": 51196270.880891
+    },
+    "recovered": {
+     "freezes": 563,
+     "published_movers": 16,
+     "exact_movers": 19,
+     "published_usdt": 37762746.422213,
+     "exact_usdt": 37871580.904382
+    }
+   },
+   "published_history_row_cap": {
+    "row_cap": 1000,
+    "at_cap": {
+     "freezes": 73,
+     "flagged_in_publication": 40,
+     "history_ends_before_submission": 70,
+     "published_movers": 0,
+     "exact_movers": 6,
+     "published_usdt": 0.0,
+     "exact_usdt": 110813.497669,
+     "by_subset": {
+      "covered": 40,
+      "recovered": 33
+     },
+     "detail": [
+      {
+       "address": "0x0000000000000000000000000000000000000000",
+       "tx_id": "49",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1630980274,
+       "submit_ts": 1538462257,
+       "exec_ts": 1546018584,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+       "tx_id": "61",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1590925308,
+       "submit_ts": 1545938207,
+       "exec_ts": 1546019425,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x55d398326f99059ff775485246999027b3197955",
+       "tx_id": "1166",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1722208895,
+       "submit_ts": 1614795215,
+       "exec_ts": 1616008634,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xbba2b765ce2a8bd0daf7ac6bffb11659be21b8c0",
+       "tx_id": "1772",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1653014797,
+       "submit_ts": 1653677421,
+       "exec_ts": 1653678164,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xd6e23f69df24dde628ac94053e55c5e1ec1f5be0",
+       "tx_id": "2371",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1677145379,
+       "submit_ts": 1697200487,
+       "exec_ts": 1697287235,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x82e1d4ddd636857ebcf6a0e74b9b0929c158d7fb",
+       "tx_id": "2420",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1653888337,
+       "submit_ts": 1700484479,
+       "exec_ts": 1700487095,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x212240e6a4ba1f079d5eb324ec5c5b66675a132e",
+       "tx_id": "2459",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1690298495,
+       "submit_ts": 1701453911,
+       "exec_ts": 1701462083,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xa26e9795af46d9d85762f016664b8d4fe4189a03",
+       "tx_id": "2461",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1682430131,
+       "submit_ts": 1701453935,
+       "exec_ts": 1701462119,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x02a750266ea16ad4f4d02556822503a1658cd5c4",
+       "tx_id": "2472",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1692275831,
+       "submit_ts": 1701454067,
+       "exec_ts": 1701462287,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x0836222f2b2b24a3f36f98668ed8f0b38d1a872f",
+       "tx_id": "2490",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1604939405,
+       "submit_ts": 1702121375,
+       "exec_ts": 1702139639,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x169ad27a470d064dede56a2d3ff727986b15d52b",
+       "tx_id": "2491",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1699782143,
+       "submit_ts": 1702121387,
+       "exec_ts": 1702139675,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x19aa5fe80d33a56d56c78e82ea5e50e5d80b4dff",
+       "tx_id": "2492",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1603272730,
+       "submit_ts": 1702121399,
+       "exec_ts": 1702139687,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x2f389ce8bd8ff92de3402ffce4691d17fc4f6535",
+       "tx_id": "2493",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1572278605,
+       "submit_ts": 1702121411,
+       "exec_ts": 1702139699,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x67d40ee1a85bf4a4bb7ffae16de985e8427b6b45",
+       "tx_id": "2500",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1595027082,
+       "submit_ts": 1702121495,
+       "exec_ts": 1702139807,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+       "tx_id": "2516",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1658935246,
+       "submit_ts": 1702121723,
+       "exec_ts": 1702140227,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x3d7eea656a95285669c06386d78ce53f02af0904",
+       "tx_id": "2646",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1668428063,
+       "submit_ts": 1702320071,
+       "exec_ts": 1702332035,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x270e72b1a427cdc30acff85bb20adc756f78d3e5",
+       "tx_id": "2838",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1706337155,
+       "submit_ts": 1711475291,
+       "exec_ts": 1711488131,
+       "published_usdt": 0.0,
+       "exact_usdt": 150.5555,
+       "exact_transfers": 3,
+       "zero_value": 0
+      },
+      {
+       "address": "0xc45afec45feb47b7e0263f5211462cb49e6496a4",
+       "tx_id": "2839",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1703616167,
+       "submit_ts": 1711475315,
+       "exec_ts": 1711488155,
+       "published_usdt": 0.0,
+       "exact_usdt": 290.0,
+       "exact_transfers": 6,
+       "zero_value": 0
+      },
+      {
+       "address": "0x6a1544f72a2a275715e8d5924e6d8a017f0e41ed",
+       "tx_id": "2922",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1619812787,
+       "submit_ts": 1713820547,
+       "exec_ts": 1713846947,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xde3c0800adbbaa92765f0a3f0889f1fe5eb186a8",
+       "tx_id": "2953",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1690441679,
+       "submit_ts": 1715598599,
+       "exec_ts": 1715601011,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x8935f8dd425b052be76d37540f51662c4435aba5",
+       "tx_id": "3019",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1676275667,
+       "submit_ts": 1717174571,
+       "exec_ts": 1717185407,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x29488e5fd6bf9b3cc98a9d06a25204947cccbe4d",
+       "tx_id": "3429",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1695261791,
+       "submit_ts": 1724334503,
+       "exec_ts": 1724424551,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x290b6ebbdca04ee984fb8617e1b92deea23052e3",
+       "tx_id": "3463",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1692347675,
+       "submit_ts": 1726257707,
+       "exec_ts": 1726259927,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x1999ef52700c34de7ec2b68a28aafb37db0c5ade",
+       "tx_id": "3709",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1595343003,
+       "submit_ts": 1733331443,
+       "exec_ts": 1733331683,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xc2b59cc404f76a63cf3454a772cb19e210e97ec9",
+       "tx_id": "3746",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1721887967,
+       "submit_ts": 1734359891,
+       "exec_ts": 1734370475,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xc721190538a516ee315548dbe185cd27e94423e0",
+       "tx_id": "3836",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1734338267,
+       "submit_ts": 1737154223,
+       "exec_ts": 1737156815,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xfb9dd8788bb1af2838b7de4492c47a94dec551ae",
+       "tx_id": "3838",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1732264343,
+       "submit_ts": 1737154223,
+       "exec_ts": 1737156815,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x22afa2a1f0542bfd21738514e891b38de091c4a0",
+       "tx_id": "4113",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1723831499,
+       "submit_ts": 1743791003,
+       "exec_ts": 1743806387,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x3b2324dc574dd7c025aece22209e50b40bf9c338",
+       "tx_id": "4287",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1745388755,
+       "submit_ts": 1749164879,
+       "exec_ts": 1749165287,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x53b9b72dc6f96eb4b54143b211b22e2548e4cf5c",
+       "tx_id": "4354",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1750385447,
+       "submit_ts": 1750528559,
+       "exec_ts": 1750537883,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x076af116e34b6f1aa2d8006b36bc3ceb08fec01c",
+       "tx_id": "4412",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1744149647,
+       "submit_ts": 1752593147,
+       "exec_ts": 1752600863,
+       "published_usdt": 0.0,
+       "exact_usdt": 54480.0,
+       "exact_transfers": 1,
+       "zero_value": 0
+      },
+      {
+       "address": "0x1863828d739f345b0a46ea020e1ed9775416ede2",
+       "tx_id": "4630",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1755855719,
+       "submit_ts": 1757099687,
+       "exec_ts": 1757099687,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xd599ac04a1c786972b81e0fef6fb0c3e7b52f8a7",
+       "tx_id": "4767",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1759835951,
+       "submit_ts": 1760648411,
+       "exec_ts": 1760711795,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x583317aff859976e029ef662c770ad375f910131",
+       "tx_id": "5036",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1756077743,
+       "submit_ts": 1769606999,
+       "exec_ts": 1769612471,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xc48075b833e79cb3442d513540d84ccb5333cabf",
+       "tx_id": "5050",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1766756591,
+       "submit_ts": 1770128207,
+       "exec_ts": 1770135635,
+       "published_usdt": 0.0,
+       "exact_usdt": 1538.46,
+       "exact_transfers": 2,
+       "zero_value": 0
+      },
+      {
+       "address": "0x5f63f39d1f95b7087ddeac173e197b560e558c59",
+       "tx_id": "5067",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1767501059,
+       "submit_ts": 1770760535,
+       "exec_ts": 1770798407,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x047804c08fda50ec186c2f93a50f6fe3b71acc68",
+       "tx_id": "5068",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1767551591,
+       "submit_ts": 1770906455,
+       "exec_ts": 1770911915,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xaf5d53b9682119d0b3fb2afa8bd10a28192dcd91",
+       "tx_id": "5150",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1762091327,
+       "submit_ts": 1773329579,
+       "exec_ts": 1773330779,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x782f170243ea5b322aab78f87894cea69e33e060",
+       "tx_id": "5175",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1766877119,
+       "submit_ts": 1773762671,
+       "exec_ts": 1773762671,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xfba15eae53c5263b9b272cdb76f278ee9f6e0111",
+       "tx_id": "5176",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1770328199,
+       "submit_ts": 1773773687,
+       "exec_ts": 1773773687,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x2aabf22a21d63a92216435192e93c04f113b1cc1",
+       "tx_id": "5203",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1773172355,
+       "submit_ts": 1773944735,
+       "exec_ts": 1773956291,
+       "published_usdt": 0.0,
+       "exact_usdt": 47700.816408,
+       "exact_transfers": 2,
+       "zero_value": 7
+      },
+      {
+       "address": "0xfb3a175ce3cb33d9f464a3c5ea0b834dae2aaaf6",
+       "tx_id": "5219",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1709113715,
+       "submit_ts": 1774394795,
+       "exec_ts": 1774394795,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x05ecaf39376088d7c8bf1acc06015f71e35bfe35",
+       "tx_id": "5223",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1770798527,
+       "submit_ts": 1774394795,
+       "exec_ts": 1774394795,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xe646786ba5e3de20820cdb89e9b2d8c3aa869aab",
+       "tx_id": "5229",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1724334311,
+       "submit_ts": 1774394855,
+       "exec_ts": 1774394855,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x2ce60c7abced6a24a859a8728d9278a0c5cc6625",
+       "tx_id": "5233",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1774333571,
+       "submit_ts": 1774394855,
+       "exec_ts": 1774394855,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x09231680e3ac21c18213f1c1bb9c4bc35988a213",
+       "tx_id": "5234",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1773730007,
+       "submit_ts": 1774394855,
+       "exec_ts": 1774394855,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x4ea2466cff0689dcd26c3b1ca554ca49bb22f483",
+       "tx_id": "5247",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1764450191,
+       "submit_ts": 1774394915,
+       "exec_ts": 1774394915,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x3b848ac300b9e0d260e812b628b87a03d278db95",
+       "tx_id": "5253",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1759998143,
+       "submit_ts": 1774394915,
+       "exec_ts": 1774394915,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x6b43ac16dba34950bd7a624989cddfb82eea81b2",
+       "tx_id": "5258",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1768765451,
+       "submit_ts": 1774394939,
+       "exec_ts": 1774394939,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xbfca3e2097baa1eb354e9d915180707dde1027f2",
+       "tx_id": "5259",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1713396071,
+       "submit_ts": 1774394939,
+       "exec_ts": 1774394939,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x6926408f55c4f322ebe1a3cc7e4fff380c5543df",
+       "tx_id": "5262",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1772964707,
+       "submit_ts": 1774394939,
+       "exec_ts": 1774394939,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x3584887728d869cc5d3522fe04df25bedca77766",
+       "tx_id": "5264",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1771876787,
+       "submit_ts": 1774394939,
+       "exec_ts": 1774394939,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xb781d13efb4dec7b9dd1285ace100919dd21c434",
+       "tx_id": "5267",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1764319823,
+       "submit_ts": 1774394975,
+       "exec_ts": 1774394975,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x355da2de8f9d7da89d92f392e517406a158c90ed",
+       "tx_id": "5293",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1764545111,
+       "submit_ts": 1774990619,
+       "exec_ts": 1774990619,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x693243a75b6fa13995ca7aec56ab5c5dbef23c37",
+       "tx_id": "5294",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1759288715,
+       "submit_ts": 1774990619,
+       "exec_ts": 1774990619,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x5ae2663949af4756710934cc528c0f0f7d9e5e7e",
+       "tx_id": "5295",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1695976283,
+       "submit_ts": 1774990619,
+       "exec_ts": 1774990619,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x480a825bed6cdba9da81cc01faacd12166761dec",
+       "tx_id": "5299",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1749127595,
+       "submit_ts": 1775150891,
+       "exec_ts": 1775150891,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xa8b2553f32304176be624bc4f58c18ec01051018",
+       "tx_id": "5300",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1766608883,
+       "submit_ts": 1775150891,
+       "exec_ts": 1775150891,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x45dddbf8b699d462044c12e6e71c31c2a0e929ad",
+       "tx_id": "5321",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1775087879,
+       "submit_ts": 1775850491,
+       "exec_ts": 1775854067,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xfbca88eb33788fb700a392d781f09c916d68e1ef",
+       "tx_id": "5337",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1761863951,
+       "submit_ts": 1776694271,
+       "exec_ts": 1776697991,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xb59a08c3887a250f9f26252bf638d69a8381a76b",
+       "tx_id": "5348",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1688595851,
+       "submit_ts": 1776947759,
+       "exec_ts": 1776962183,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xbf47b5291ca3ab3ee57d5bede1c4831b592e63cc",
+       "tx_id": "5380",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1777881707,
+       "submit_ts": 1778243003,
+       "exec_ts": 1778246027,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x7a93af474843c4acdbd39579fa7282bf5c58556c",
+       "tx_id": "5436",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1771137395,
+       "submit_ts": 1778929691,
+       "exec_ts": 1778946455,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x748cd46ce6f8881725047684f8b8202649086b23",
+       "tx_id": "5438",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1778806415,
+       "submit_ts": 1779052067,
+       "exec_ts": 1779052067,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xf3b00d6bd974cccb2dfdca8075559b28307b7509",
+       "tx_id": "5441",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1779108383,
+       "submit_ts": 1779201311,
+       "exec_ts": 1779201311,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x6bf98d8e351ca6456df540de0f5aff97ab5e5df2",
+       "tx_id": "5442",
+       "subset": "covered",
+       "history_rows": 1000,
+       "history_last_ts": 1778752343,
+       "submit_ts": 1779201311,
+       "exec_ts": 1779201311,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x0aa1ef24958f30583dca65e3cceccb91a96aa282",
+       "tx_id": "5456",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1779397967,
+       "submit_ts": 1780059755,
+       "exec_ts": 1780065287,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x6926408f55c4f322ebe1a3cc7e4fff380c5543df",
+       "tx_id": "5471",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1772964707,
+       "submit_ts": 1780594835,
+       "exec_ts": 1780595219,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x84a6517497050ef784d8fbc591b8437906cc443b",
+       "tx_id": "5472",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1771955759,
+       "submit_ts": 1780594835,
+       "exec_ts": 1780595219,
+       "published_usdt": 0.0,
+       "exact_usdt": 6653.665761,
+       "exact_transfers": 1,
+       "zero_value": 0
+      },
+      {
+       "address": "0x4b2b102daebefaeb0034fc655173fc7533fb3229",
+       "tx_id": "5487",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1774641959,
+       "submit_ts": 1781420627,
+       "exec_ts": 1781423051,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xa855c51cb3eccddae8910567e770407fde498f59",
+       "tx_id": "5522",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1774530767,
+       "submit_ts": 1782236999,
+       "exec_ts": 1782245003,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x21d7473e65cd780663bcad46eb7b29926b7aa201",
+       "tx_id": "5556",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1776537515,
+       "submit_ts": 1783370759,
+       "exec_ts": 1783370759,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xbb69e01921b17cd22080968bcc96ba6115da6062",
+       "tx_id": "5629",
+       "subset": "recovered",
+       "history_rows": 1000,
+       "history_last_ts": 1702448303,
+       "submit_ts": 1786132667,
+       "exec_ts": 1786139411,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      }
+     ]
+    },
+    "within_2_of_cap": {
+     "freezes": 8,
+     "flagged_in_publication": 0,
+     "history_ends_before_submission": 8,
+     "published_movers": 0,
+     "exact_movers": 1,
+     "published_usdt": 0.0,
+     "exact_usdt": 410000.0,
+     "by_subset": {
+      "covered": 8
+     },
+     "detail": [
+      {
+       "address": "0x8569167ee0ba79cfafd2501aeec1c4de5127085c",
+       "tx_id": "2399",
+       "subset": "covered",
+       "history_rows": 999,
+       "history_last_ts": 1694831219,
+       "submit_ts": 1699298579,
+       "exec_ts": 1699299635,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xa6173a4128bb9adef4fbe4d858363fbcda23c089",
+       "tx_id": "2652",
+       "subset": "covered",
+       "history_rows": 999,
+       "history_last_ts": 1694012507,
+       "submit_ts": 1702320167,
+       "exec_ts": 1702332131,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x69053a15b763e6094ca68f7c14cd5f72926516e7",
+       "tx_id": "2654",
+       "subset": "covered",
+       "history_rows": 999,
+       "history_last_ts": 1694599271,
+       "submit_ts": 1702392059,
+       "exec_ts": 1702521995,
+       "published_usdt": 0.0,
+       "exact_usdt": 410000.0,
+       "exact_transfers": 16,
+       "zero_value": 0
+      },
+      {
+       "address": "0x5f039d8ad22376aaa63f1b075a1fc4e4070b901c",
+       "tx_id": "2990",
+       "subset": "covered",
+       "history_rows": 998,
+       "history_last_ts": 1709715455,
+       "submit_ts": 1716317543,
+       "exec_ts": 1716350471,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xf241d389e53e7505503c09c7143c1177936177b4",
+       "tx_id": "3018",
+       "subset": "covered",
+       "history_rows": 999,
+       "history_last_ts": 1678355447,
+       "submit_ts": 1717174559,
+       "exec_ts": 1717185395,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xea273e95b46fbf6695fea0813e8530f7724c3f36",
+       "tx_id": "4829",
+       "subset": "covered",
+       "history_rows": 998,
+       "history_last_ts": 1760319743,
+       "submit_ts": 1762176827,
+       "exec_ts": 1762209275,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0x2254369f71b175c4b4123bfdc043447e8afb7bd7",
+       "tx_id": "5014",
+       "subset": "covered",
+       "history_rows": 999,
+       "history_last_ts": 1767690875,
+       "submit_ts": 1768843547,
+       "exec_ts": 1768844327,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      },
+      {
+       "address": "0xf62c01085cb20db61de6ac295332e2fadc7b26d6",
+       "tx_id": "5172",
+       "subset": "covered",
+       "history_rows": 998,
+       "history_last_ts": 1772702675,
+       "submit_ts": 1773744515,
+       "exec_ts": 1773744515,
+       "published_usdt": 0.0,
+       "exact_usdt": 0.0,
+       "exact_transfers": 0,
+       "zero_value": 0
+      }
+     ]
+    }
+   },
+   "published_claim": {
+    "source": "results/eth_coverage_gap_recovered.json outflow_summary.combined_observed",
+    "movers": 115,
+    "gross_outflow_usdt": 88547038.287604,
+    "reproduced_from_per_freeze_tables": true
+   }
+  },
+  "tron": {
+   "published": {
+    "freezes": 8273,
+    "movers": 502,
+    "gross_outflow_usdt": 169263581.455417,
+    "gross_outflow_raw": 169263581455417,
+    "in_window_logs": 7640
+   },
+   "exact": {
+    "freezes": 8273,
+    "movers": 504,
+    "gross_outflow_usdt": 169274602.890488,
+    "gross_outflow_raw": 169274602890488,
+    "in_window_logs": 7661
+   },
+   "delta": {
+    "movers": 2,
+    "gross_outflow_usdt": 11021.435071,
+    "gross_outflow_raw": 11021435071,
+    "in_window_logs": 21
+   },
+   "freezes_changed": 2,
+   "freezes_unchanged": 8271,
+   "by_reason": {
+    "history truncated, not flagged": {
+     "freezes": 2,
+     "became_mover": 2,
+     "no_longer_mover": 0,
+     "delta_usdt": 11021.435071
+    }
+   },
+   "sum_of_listed_deltas_usdt": 11021.435071,
+   "source_comparison": {
+    "rule": "transactions with submit_ts < t <= exec_ts in the exact logs and in the published source",
+    "freezes_identical": 8271,
+    "freezes_exact_has_tx_absent_from_published_source": 2,
+    "freezes_published_source_has_tx_absent_from_exact": 0,
+    "tx_absent_from_published_source": 21,
+    "tx_absent_from_exact": 0
+   },
+   "changed_freezes": [
+    {
+     "address": "TNVaKWQzau7xL9bcnvLmF9KSEQkWEs4Ug8",
+     "tx_id": "1620",
+     "subset": "window_pull",
+     "submit_ts": 1720826349,
+     "exec_ts": 1720826496,
+     "window_s": 147,
+     "published_usdt": 0.0,
+     "exact_usdt": 11001.86,
+     "delta_usdt": 11001.86,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 7,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 8200,
+     "published_history_last_ts": 1720777860,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 7,
+     "tx_only_in_published_source": 0
+    },
+    {
+     "address": "TCNTdakbmgSZasagGy7iBtB3awRs9uJya6",
+     "tx_id": "5830",
+     "subset": "window_pull",
+     "submit_ts": 1758704844,
+     "exec_ts": 1758704889,
+     "window_s": 45,
+     "published_usdt": 0.0,
+     "exact_usdt": 19.575071,
+     "delta_usdt": 19.575071,
+     "published_mover": 0,
+     "exact_mover": 1,
+     "published_transfers": 0,
+     "exact_transfers": 14,
+     "reason": "history truncated, not flagged",
+     "published_history_rows": 8200,
+     "published_history_last_ts": 1758664527,
+     "boundary_block_transfers_in_window": 0,
+     "transfers_before_submission_log": 0,
+     "transfers_after_execution_log": 0,
+     "tx_only_in_exact": 14,
+     "tx_only_in_published_source": 0
+    }
+   ],
+   "by_published_subset": {
+    "window_pull": {
+     "freezes": 8273,
+     "published_movers": 502,
+     "exact_movers": 504,
+     "published_usdt": 169263581.455417,
+     "exact_usdt": 169274602.890488
+    }
+   },
+   "published_history_row_cap": {
+    "row_cap": 8200,
+    "at_cap": {
+     "freezes": 2,
+     "flagged_in_publication": 0,
+     "history_ends_before_submission": 2,
+     "published_movers": 0,
+     "exact_movers": 2,
+     "published_usdt": 0.0,
+     "exact_usdt": 11021.435071,
+     "by_subset": {
+      "window_pull": 2
+     },
+     "detail": [
+      {
+       "address": "TNVaKWQzau7xL9bcnvLmF9KSEQkWEs4Ug8",
+       "tx_id": "1620",
+       "subset": "window_pull",
+       "history_rows": 8200,
+       "history_last_ts": 1720777860,
+       "submit_ts": 1720826349,
+       "exec_ts": 1720826496,
+       "published_usdt": 0.0,
+       "exact_usdt": 11001.86,
+       "exact_transfers": 7,
+       "zero_value": 0
+      },
+      {
+       "address": "TCNTdakbmgSZasagGy7iBtB3awRs9uJya6",
+       "tx_id": "5830",
+       "subset": "window_pull",
+       "history_rows": 8200,
+       "history_last_ts": 1758664527,
+       "submit_ts": 1758704844,
+       "exec_ts": 1758704889,
+       "published_usdt": 0.0,
+       "exact_usdt": 19.575071,
+       "exact_transfers": 14,
+       "zero_value": 0
+      }
+     ]
+    },
+    "within_2_of_cap": {
+     "freezes": 0,
+     "flagged_in_publication": 0,
+     "history_ends_before_submission": 0,
+     "published_movers": 0,
+     "exact_movers": 0,
+     "published_usdt": 0.0,
+     "exact_usdt": 0.0,
+     "by_subset": {},
+     "detail": []
+    }
+   },
+   "published_claim": {
+    "source": "results/drain_classified.json tron.taxonomy[*].n and tron.principal.gross",
+    "movers": 502,
+    "gross_outflow_usdt": 169263581.46,
+    "repeated_rows_dropped_usd": 133854.43,
+    "reproduced_from_per_freeze_tables": true
+   }
+  }
+ },
+ "rounding": {
+  "rule": "Every amount is an integer number of base units (10^-6 USDT). Sums and differences are taken in base units; only the result is converted to USDT and rounded to 6 decimals. Components rounded further for display need not add to the rounded total.",
+  "eth": {
+   "gross_outflow_raw": 89067851785273,
+   "by_window_bucket_raw": {
+    "<1min": 3827956899000,
+    "1min-1h": 50424315554915,
+    "1-24h": 5552602842269,
+    "1-7d": 29192345214200,
+    ">7d": 70631274889
+   },
+   "sum_of_buckets_raw": 89067851785273,
+   "buckets_add_to_total_in_base_units": true,
+   "million_usdt_2dp": {
+    "by_window_bucket": {
+     "<1min": 3.83,
+     "1min-1h": 50.42,
+     "1-24h": 5.55,
+     "1-7d": 29.19,
+     ">7d": 0.07
+    },
+    "sum_of_rounded_buckets": 89.06,
+    "rounded_total": 89.07,
+    "difference": -0.01
+   }
+  },
+  "tron": {
+   "gross_outflow_raw": 169274602890488,
+   "by_window_bucket_raw": {
+    "<1min": 19575071,
+    "1min-1h": 67045391614304,
+    "1-24h": 93891894504584,
+    "1-7d": 8337297196529,
+    ">7d": 0
+   },
+   "sum_of_buckets_raw": 169274602890488,
+   "buckets_add_to_total_in_base_units": true,
+   "million_usdt_2dp": {
+    "by_window_bucket": {
+     "<1min": 0.0,
+     "1min-1h": 67.05,
+     "1-24h": 93.89,
+     "1-7d": 8.34,
+     ">7d": 0.0
+    },
+    "sum_of_rounded_buckets": 169.28,
+    "rounded_total": 169.27,
+    "difference": 0.01
+   }
+  }
+ },
+ "independent_provider": {
+  "tron": {
+   "provider": "Tronscan",
+   "endpoint": "https://apilist.tronscanapi.com/api/transfer/trc20 (address, trc20Id = USDT, direction = 1, start_timestamp and end_timestamp = the two boundary block timestamps, both inclusive; start, limit = 50), read without a key",
+   "independence": "Tronscan is the block explorer's interface: another host and network front end than TronGrid, another API and another row schema, with fields TronGrid's indexer does not return. Both serve the TRON network; whether they share an operator, full nodes or ingestion code was not established. Agreement rules out an error private to TronGrid's node filter or indexer, not one in data both would derive from.",
+   "compared_on": "transaction hash, block, block timestamp, recipient and raw amount of every transfer of the address in the freeze's block range. The provider gives no position inside a block, so a transfer in a boundary block is confirmed to be in that block and no further.",
+   "role": "Authoritative second-source comparison: every paired Tron freeze, re-read from another provider. This is the comparison to cite.",
+   "freezes": 8273,
+   "freezes_checked": 8273,
+   "coverage": 1.0,
+   "freezes_not_checked": [],
+   "freezes_agreeing_exactly": 8273,
+   "freezes_differing": 0,
+   "freezes_checked_with_transfers": 505,
+   "freezes_checked_empty_in_both": 7768,
+   "transfers_compared": 7662,
+   "transfers_in_provider": 7662,
+   "transfers_matched": 7662,
+   "transfers_only_in_exact": [],
+   "transfers_only_in_provider": [],
+   "in_window": {
+    "logs": 7661,
+    "matched_in_provider": 7661
+   },
+   "boundary_blocks": {
+    "freezes_compared_as_the_ledger_window": 8271,
+    "freezes_with_a_transfer_in_a_boundary_block": 2,
+    "transfers": [
+     {
+      "address": "TJD3h4oLzM6rQ4Fb5UgfUJhnUYZQh8FQmg",
+      "tx_id": "3069",
+      "tx_hash": "b4d0da0fb1b78ca059dc7a37186fac1029910fcf8050725f192cca2f950bb579",
+      "block": 70754071,
+      "inside_window_by_ledger_position": true,
+      "usdt": 102250.0,
+      "in_provider_in_that_block": true
+     },
+     {
+      "address": "TXHX2NUvcgft4zs6MkkUtdNVERPTavHDWN",
+      "tx_id": "10702",
+      "tx_hash": "f4dfe94e93990db21b395147c7481a0e0ddf49f991e9b3f92682eaa7729b5834",
+      "block": 86060860,
+      "inside_window_by_ledger_position": false,
+      "usdt": 1978.0,
+      "in_provider_in_that_block": true
+     }
+    ]
+   },
+   "requests": 17175,
+   "attempts": 17772,
+   "paging": {
+    "page_size": 50,
+    "rule": "A page of this listing can be short without being the last (seen on this endpoint: 47 rows at offset 0, then 8 more at offset 50), so a short page ends nothing. Each window is read at successive offsets of one page size until two pages in a row are empty; two, so that an empty page is not trusted to be the last on the assumption that failed for a short one.",
+    "empty_pages_required_at_the_end": 2,
+    "windows_read_to_the_end": 8273,
+    "pages_with_rows": 629,
+    "windows_with_rows_after_a_short_page": 0,
+    "short_pages_followed_by_rows": 0,
+    "rows_after_a_short_page": 0,
+    "windows_with_rows_after_an_empty_page": 0,
+    "rows_after_an_empty_page": 0,
+    "provider_rows": 7662,
+    "provider_rows_not_successful_transfers": 0,
+    "provider_transfers_by_label": {
+     "Transfer": {
+      "rows": 7533,
+      "matched": 7533
+     },
+     "unlabelled": {
+      "rows": 129,
+      "matched": 129
+     }
+    },
+    "largest_window": {
+     "address": "TM3W9m6tT81jpnbtNrzJdywXtu6istrULN",
+     "tx_id": "77",
+     "rows": 6213,
+     "requests": 127
+    }
+   }
+  }
+ }
+}

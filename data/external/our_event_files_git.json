@@ -1,0 +1,42 @@
+{
+  "note": "Written by scripts/external_validation.py --record-git from `git log -1` per file.",
+  "remotes_configured": 0,
+  "files": {
+    "data/eth_added.csv": {
+      "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+      "committed_at": "2026-09-09T20:53:22+03:00",
+      "authored_at": "2026-09-09T20:53:22+03:00",
+      "sha256_at_that_commit": "d3e69c5ff4e5bb1fc6aeefdc9854b8fe91f92becba571760d8531e5a3a2deaac"
+    },
+    "data/eth_removed.csv": {
+      "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+      "committed_at": "2026-09-09T20:53:22+03:00",
+      "authored_at": "2026-09-09T20:53:22+03:00",
+      "sha256_at_that_commit": "d651bb98f8cc4380db35bb1eb6460f06c40628bed384857e5735c4ff82fda661"
+    },
+    "data/eth_destroyed.csv": {
+      "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+      "committed_at": "2026-09-09T20:53:22+03:00",
+      "authored_at": "2026-09-09T20:53:22+03:00",
+      "sha256_at_that_commit": "8eef5453400ba85a943ee2d947cd518c5078d8f0ebae3f5a4341feb102b61c3f"
+    },
+    "data/tron_blacklist_events.csv": {
+      "last_commit": "f09a7cc56c5a87375ffc2541bbdd53c324bb3d82",
+      "committed_at": "2026-09-09T16:30:08+03:00",
+      "authored_at": "2026-09-09T16:30:08+03:00",
+      "sha256_at_that_commit": "1ad2ad8edfad451dcfa00efb7cf9ca2d7268df47e9e0b0db79a526ec99b8adca"
+    },
+    "data/eth_multisig_events.csv": {
+      "last_commit": "8e0cf2ef220946f47979eb65ea607735f709c6b2",
+      "committed_at": "2026-09-09T23:34:38+03:00",
+      "authored_at": "2026-09-09T23:34:38+03:00",
+      "sha256_at_that_commit": "3fd3bdbe5ac6e1ca01e61b6557a7049f0175a0a90b941a120d917eb5ea840e07"
+    },
+    "data/tron_multisig_events.csv": {
+      "last_commit": "f09a7cc56c5a87375ffc2541bbdd53c324bb3d82",
+      "committed_at": "2026-09-09T16:30:08+03:00",
+      "authored_at": "2026-09-09T16:30:08+03:00",
+      "sha256_at_that_commit": "a483773cac4b699ea5626ec063e3080bb816a6a6e0826c6f24c0f17797bfafea"
+    }
+  }
+}

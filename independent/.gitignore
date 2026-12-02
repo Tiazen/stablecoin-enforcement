@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+/*.pdf
+
+data/raw/tron/export_histories.json.gz
+data/raw/eth/histories.json.gz
+data/raw/*/donor_histories.json.gz

@@ -1,0 +1,170 @@
+{
+ "export": {
+  "file": "transfers_202609031459.csv",
+  "sha256": "e6c7f936a46449a9514cc6f02ced8c3a3f64316bf5ba6b2b18784d90247713e0",
+  "bytes": 85286710,
+  "columns": [
+   "address",
+   "block_number",
+   "ts",
+   "hash",
+   "nonce",
+   "block_hash",
+   "from_address",
+   "contract_address",
+   "to_address",
+   "value",
+   "token_name",
+   "token_symbol",
+   "token_decimal",
+   "transaction_index",
+   "gas",
+   "gas_price",
+   "gas_used",
+   "cumulative_gas_used",
+   "input",
+   "method_id",
+   "function_name",
+   "confirmations",
+   "chain"
+  ],
+  "usdt_rows": 176603,
+  "rows_of_other_tokens": 0,
+  "addresses": 2609,
+  "first_block": 5595834,
+  "last_block": 25894902,
+  "first_ts": 1526055524,
+  "last_ts": 1788415871,
+  "most_rows_for_one_address": 1000,
+  "addresses_at_row_cap": 42,
+  "fetch_addresses_equal_spec": true
+ },
+ "store": {
+  "directory": "data/eth_histories",
+  "end_block": 25894902,
+  "parts": {
+   "part-00.csv.gz": "8d4ac556e8fd575ac97d6a37d94038b7ac114f4ebc7b07c32ae0d8f59609adc4"
+  },
+  "addresses": 2609,
+  "rows": 308273,
+  "complete_addresses": 2609,
+  "incomplete_addresses": []
+ },
+ "row_cap": 1000,
+ "compared_on": [
+  "block",
+  "transaction index",
+  "timestamp",
+  "transaction hash",
+  "sender",
+  "recipient",
+  "value in base units"
+ ],
+ "rule": "multiset comparison per fetch address; capped = the export holds row_cap rows for the address",
+ "by_class": {
+  "capped": {
+   "addresses": 42,
+   "export_rows": 42000,
+   "matched": 42000,
+   "export_only": 0,
+   "store_only_repeats_within_cap": 0,
+   "store_only_other_within_cap": 0,
+   "store_only_past_cap": 118293,
+   "store_rows": 160293,
+   "store_complete": 42,
+   "store_full_first_page": 42,
+   "first_reading_equals_export": 42
+  },
+  "uncapped": {
+   "addresses": 2567,
+   "export_rows": 134603,
+   "matched": 134603,
+   "export_only": 0,
+   "store_only_repeats_within_cap": 205,
+   "store_only_other_within_cap": 0,
+   "store_only_past_cap": 13172,
+   "store_rows": 147980,
+   "store_complete": 2567,
+   "store_full_first_page": 10,
+   "first_reading_equals_export": 2567
+  }
+ },
+ "all": {
+  "addresses": 2609,
+  "export_rows": 176603,
+  "matched": 176603,
+  "export_only": 0,
+  "store_only_repeats_within_cap": 205,
+  "store_only_other_within_cap": 0,
+  "store_only_past_cap": 131465,
+  "store_rows": 308273,
+  "store_complete": 2609,
+  "store_full_first_page": 52,
+  "first_reading_equals_export": 2609
+ },
+ "export_rows_found_in_store": "176603 of 176603",
+ "first_reading": {
+  "rule": "first 1000 store rows of an address in stored order, rows equal on (transaction hash, sender, recipient, value) kept once",
+  "addresses_equal_to_export": 2609,
+  "addresses": 2609,
+  "repeated_rows_kept_once": 205,
+  "differing_addresses": 0,
+  "differing_listed": []
+ },
+ "full_first_page_not_at_cap_in_export": {
+  "meaning": "the address fills its first page in the store, so the export's history of it is cut, but the export holds fewer than row_cap rows because repeated rows were kept once; a row count below the cap did not show the cut",
+  "addresses": 10,
+  "listed": [
+   {
+    "address": "0x0b2f200760ce91dfa423c970003e674dd497453f",
+    "export_rows": 998,
+    "store_rows": 1748
+   },
+   {
+    "address": "0x2254369f71b175c4b4123bfdc043447e8afb7bd7",
+    "export_rows": 999,
+    "store_rows": 1177
+   },
+   {
+    "address": "0x3067cba034483b6de217e9863411faa082675c94",
+    "export_rows": 998,
+    "store_rows": 6484
+   },
+   {
+    "address": "0x5f039d8ad22376aaa63f1b075a1fc4e4070b901c",
+    "export_rows": 998,
+    "store_rows": 1202
+   },
+   {
+    "address": "0x69053a15b763e6094ca68f7c14cd5f72926516e7",
+    "export_rows": 999,
+    "store_rows": 4918
+   },
+   {
+    "address": "0x8569167ee0ba79cfafd2501aeec1c4de5127085c",
+    "export_rows": 999,
+    "store_rows": 2018
+   },
+   {
+    "address": "0xa6173a4128bb9adef4fbe4d858363fbcda23c089",
+    "export_rows": 999,
+    "store_rows": 1352
+   },
+   {
+    "address": "0xea273e95b46fbf6695fea0813e8530f7724c3f36",
+    "export_rows": 998,
+    "store_rows": 1116
+   },
+   {
+    "address": "0xf241d389e53e7505503c09c7143c1177936177b4",
+    "export_rows": 999,
+    "store_rows": 2106
+   },
+   {
+    "address": "0xf62c01085cb20db61de6ac295332e2fadc7b26d6",
+    "export_rows": 998,
+    "store_rows": 1051
+   }
+  ]
+ }
+}

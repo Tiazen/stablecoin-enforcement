@@ -1,0 +1,6 @@
+bucket,freezes,covered,funded_at_submission,pre_active,drain_events_pre_active,exposure_active_h,drained_pct_of_funded,drained_pct_of_pre_active,per_100_active_h,usd_m
+<1min,120,41,40,14,1,0.01,2.5,7.1,7500.0,3.8
+1min-1h,715,537,492,196,10,77.97,2.0,5.1,12.82,13.5
+1-24h,1600,1315,1166,312,50,1908.43,5.0,16.0,2.62,4.9
+1-7d,305,284,272,41,15,1850.21,9.6,36.6,0.81,28.5
+>7d,369,369,368,3,0,1213.36,0.5,0.0,0.0,0.1

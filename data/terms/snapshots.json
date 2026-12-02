@@ -1,0 +1,415 @@
+{
+ "what_this_is": "references to the issuer terms the audit cites as documentary evidence: address, dates, checksum and length of each snapshot as held by the authors, and each cited clause as a short verbatim excerpt with its place in the snapshot and its own checksum. The full texts are not redistributed",
+ "generated_by": "scripts/coalition_audit.py --excerpts",
+ "documents": {
+  "circle-usdc-terms": {
+   "issuer": "Circle",
+   "title": "Circle, USDC Terms",
+   "url": "https://www.circle.com/legal/usdc-terms",
+   "document_date": "last updated 12 December 2025",
+   "document_date_line": {
+    "text": "Last Updated:\n\nDecember 12, 2025",
+    "sha256": "97fc8aede004db12ab76afc5fcd3d2d65456f7264193d3eb759dd021b6a934f7",
+    "characters": [
+     4177,
+     4209
+    ],
+    "lines": [
+     90,
+     92
+    ]
+   },
+   "fetched": "2026-09-09",
+   "fetch_method": "reader-mode text extraction, inline images stripped",
+   "bib_key": "circle25",
+   "snapshot": {
+    "file": "data/terms/usdc_terms_20260909.txt",
+    "redistributed": false,
+    "sha256": "ff54b57d26e6620c692d80ac412b7979985bcf57db0efe01d05b3953b8161b8a",
+    "bytes": 38849,
+    "lines": 298,
+    "locations": "characters are offsets in the UTF-8 decoded file, end exclusive; lines are numbered from 1"
+   },
+   "excerpts": [
+    {
+     "text": "Section 26 of these Terms governs how these Terms may be changed over time",
+     "sha256": "3bbad5814a69d3ef0b12154a89694cc1032e4270541c9cec00db559d09f50d39",
+     "characters": [
+      5983,
+      6057
+     ],
+     "lines": [
+      102,
+      102
+     ],
+     "cited_by": [
+      "USDC.redeem"
+     ]
+    },
+    {
+     "text": "You may not redeem USDC with Circle unless and until you open a Circle Mint account",
+     "sha256": "94a4b3d3d70ce3951d1e61470e2361a90e8fda523b505aeb946a693377653472",
+     "characters": [
+      8807,
+      8890
+     ],
+     "lines": [
+      120,
+      120
+     ],
+     "cited_by": [
+      "USDC.redeem"
+     ]
+    },
+    {
+     "text": "you may forfeit any rights associated with your USDC, including the ability to redeem USDC for USD",
+     "sha256": "56c19a24ff018c5543dbb1d08a302e5002163446cb6059b9e3d81d3b950798de",
+     "characters": [
+      26532,
+      26630
+     ],
+     "lines": [
+      221,
+      221
+     ],
+     "cited_by": [
+      "USDC.redeem"
+     ]
+    },
+    {
+     "text": "no action, pending or otherwise, by a regulator, law enforcement or a court of competent jurisdiction that would restrict redemption",
+     "sha256": "7f7ba674f571340056e6b775914f76fdc8d65c223518bedb3a5a7704a86f1540",
+     "characters": [
+      29902,
+      30034
+     ],
+     "lines": [
+      249,
+      249
+     ],
+     "cited_by": [
+      "USDC.redeem"
+     ]
+    },
+    {
+     "text": "decline to process any issuance or redemption without prior notice and may limit or suspend your use of one or more USDC Services at any time, in our sole discretion",
+     "sha256": "22cefca1f2832a383ecd472fa1ea9c1e738a751df4e5803057c839094cf13e3e",
+     "characters": [
+      34892,
+      35057
+     ],
+     "lines": [
+      281,
+      281
+     ],
+     "cited_by": [
+      "USDC.redeem"
+     ]
+    }
+   ],
+   "archived_copy": {
+    "archive": "Internet Archive",
+    "lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.circle.com%2Flegal%2Fusdc-terms&timestamp=20260909",
+    "looked_up_utc": "2026-12-02T07:55:11Z",
+    "found": true,
+    "url": "https://web.archive.org/web/20260906220150/https://www.circle.com/legal/usdc-terms",
+    "timestamp": "20260906220150",
+    "http_status": "200",
+    "utc": "2026-09-06T22:01:50Z",
+    "page_file": "data/terms/archived/circle-usdc-terms_20260906220150.raw",
+    "page_sha256": "66b30ec31768621654ba53837b59f5d8d8bc4b6a8b5e4e9de86e4940132606a5",
+    "page_bytes": 70257,
+    "page_redistributed": false,
+    "comparison": "the excerpt, with white space collapsed, occurs in the page's text after markup is removed and entities are decoded",
+    "excerpts_found": {
+     "3bbad5814a69d3ef0b12154a89694cc1032e4270541c9cec00db559d09f50d39": true,
+     "94a4b3d3d70ce3951d1e61470e2361a90e8fda523b505aeb946a693377653472": true,
+     "56c19a24ff018c5543dbb1d08a302e5002163446cb6059b9e3d81d3b950798de": true,
+     "7f7ba674f571340056e6b775914f76fdc8d65c223518bedb3a5a7704a86f1540": true,
+     "22cefca1f2832a383ecd472fa1ea9c1e738a751df4e5803057c839094cf13e3e": true,
+     "97fc8aede004db12ab76afc5fcd3d2d65456f7264193d3eb759dd021b6a934f7": true
+    }
+   }
+  },
+  "circle-eurc-terms": {
+   "issuer": "Circle",
+   "title": "Circle, EURC Terms",
+   "url": "https://www.circle.com/legal/eurc-terms",
+   "document_date": "last updated 12 December 2025",
+   "document_date_line": {
+    "text": "Last Updated:\n\nDecember 12, 2025",
+    "sha256": "97fc8aede004db12ab76afc5fcd3d2d65456f7264193d3eb759dd021b6a934f7",
+    "characters": [
+     4156,
+     4188
+    ],
+    "lines": [
+     90,
+     92
+    ]
+   },
+   "fetched": "2026-09-09",
+   "fetch_method": "reader-mode text extraction, inline images stripped",
+   "bib_key": "circleeurc25",
+   "snapshot": {
+    "file": "data/terms/eurc_terms_20260909.txt",
+    "redistributed": false,
+    "sha256": "1bc7fca24b321a1cfd4f983a82e8e9d79df52d146415ccfe302f51c9873dddce",
+    "bytes": 38580,
+    "lines": 298,
+    "locations": "characters are offsets in the UTF-8 decoded file, end exclusive; lines are numbered from 1"
+   },
+   "excerpts": [
+    {
+     "text": "Section 26 of these Terms governs how these Terms may be changed over time",
+     "sha256": "3bbad5814a69d3ef0b12154a89694cc1032e4270541c9cec00db559d09f50d39",
+     "characters": [
+      5793,
+      5867
+     ],
+     "lines": [
+      100,
+      100
+     ],
+     "cited_by": [
+      "EURC.redeem"
+     ]
+    },
+    {
+     "text": "You may not sell EURC to Circle unless and until you open a Circle Mint account",
+     "sha256": "d85e53936245ddf19781ef81b9a09c71851d825acbea4527eeaf838ffd75c2f3",
+     "characters": [
+      8405,
+      8484
+     ],
+     "lines": [
+      116,
+      116
+     ],
+     "cited_by": [
+      "EURC.redeem"
+     ]
+    },
+    {
+     "text": "you may forfeit any rights associated with your EURC, including the ability to redeem EURC for euro",
+     "sha256": "72fc0416f4000f7564925aa97d32dda542799c7fa0dea1bdda0a69fefa07c039",
+     "characters": [
+      25913,
+      26012
+     ],
+     "lines": [
+      215,
+      215
+     ],
+     "cited_by": [
+      "EURC.redeem"
+     ]
+    },
+    {
+     "text": "no action, pending or otherwise, by a regulator, law enforcement or a court of competent jurisdiction that would restrict redemption",
+     "sha256": "7f7ba674f571340056e6b775914f76fdc8d65c223518bedb3a5a7704a86f1540",
+     "characters": [
+      29167,
+      29299
+     ],
+     "lines": [
+      243,
+      243
+     ],
+     "cited_by": [
+      "EURC.redeem"
+     ]
+    },
+    {
+     "text": "decline to process any purchase or sale without prior notice and may limit or suspend your use of one or more EURC Services at any time, in our sole discretion",
+     "sha256": "15992cb3bf8fea3296034bb8a52425467e82909446f8e7eb120871128200f04d",
+     "characters": [
+      34167,
+      34326
+     ],
+     "lines": [
+      275,
+      275
+     ],
+     "cited_by": [
+      "EURC.redeem"
+     ]
+    }
+   ],
+   "archived_copy": {
+    "archive": "Internet Archive",
+    "lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Fwww.circle.com%2Flegal%2Feurc-terms&timestamp=20260909",
+    "looked_up_utc": "2026-12-02T07:55:19Z",
+    "found": true,
+    "url": "https://web.archive.org/web/20260915062429/https://www.circle.com/legal/eurc-terms",
+    "timestamp": "20260915062429",
+    "http_status": "200",
+    "utc": "2026-09-15T06:24:29Z",
+    "page_file": "data/terms/archived/circle-eurc-terms_20260915062429.raw",
+    "page_sha256": "5d3deb47f7acafda129dd1419b003786dc47b3043c24b28ffea686f75366c341",
+    "page_bytes": 69972,
+    "page_redistributed": false,
+    "comparison": "the excerpt, with white space collapsed, occurs in the page's text after markup is removed and entities are decoded",
+    "excerpts_found": {
+     "3bbad5814a69d3ef0b12154a89694cc1032e4270541c9cec00db559d09f50d39": true,
+     "d85e53936245ddf19781ef81b9a09c71851d825acbea4527eeaf838ffd75c2f3": true,
+     "72fc0416f4000f7564925aa97d32dda542799c7fa0dea1bdda0a69fefa07c039": true,
+     "7f7ba674f571340056e6b775914f76fdc8d65c223518bedb3a5a7704a86f1540": true,
+     "15992cb3bf8fea3296034bb8a52425467e82909446f8e7eb120871128200f04d": true,
+     "97fc8aede004db12ab76afc5fcd3d2d65456f7264193d3eb759dd021b6a934f7": true
+    }
+   }
+  },
+  "tether-tos": {
+   "issuer": "Tether",
+   "title": "Tether, Token Terms of Sale and Service",
+   "url": "https://tether.to/en/legal/",
+   "document_date": "last updated 26 February 2026",
+   "document_date_line": {
+    "text": "Last updated: February 26, 2026",
+    "sha256": "8daed4877de108008b711158528fbe9ffc6b526916c66bd8f34311d3d8367974",
+    "characters": [
+     877,
+     908
+    ],
+    "lines": [
+     41,
+     41
+    ]
+   },
+   "fetched": "2026-09-09",
+   "fetch_method": "reader-mode text extraction, inline images stripped",
+   "bib_key": "tetherterms26",
+   "snapshot": {
+    "file": "data/terms/tether_tos_20260909.txt",
+    "redistributed": false,
+    "sha256": "6a540132e93dba03855ecde476f7e708a63d49cde6af62cbc110f057aa7da121",
+    "bytes": 59799,
+    "lines": 310,
+    "locations": "characters are offsets in the UTF-8 decoded file, end exclusive; lines are numbered from 1"
+   },
+   "excerpts": [
+    {
+     "text": "These Terms may be amended, changed, or updated by Tether at any time and without prior notice to you",
+     "sha256": "b4169b3d5e747e6481085ae5e859de2b1a5b9e19fab45055d6bed17502ca4d09",
+     "characters": [
+      1512,
+      1613
+     ],
+     "lines": [
+      43,
+      43
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    },
+    {
+     "text": "Tether may suspend or terminate your access to the Site or any of the Services, freeze any Tether Tokens held by you, or terminate your Tether Token Wallet",
+     "sha256": "007ce12a2c7b45d3aaca317726ec377cbb066b1c48e4d29f28b50a78eb48f21e",
+     "characters": [
+      26211,
+      26366
+     ],
+     "lines": [
+      205,
+      205
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    },
+    {
+     "text": "In order to cause Tether Tokens to be issued or redeemed by Tether, you must be a verified customer of Tether",
+     "sha256": "cf731c68187ec6c898fbbbe11b024e8332f37c6d74114982a44dae065da8a514",
+     "characters": [
+      30030,
+      30139
+     ],
+     "lines": [
+      217,
+      217
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    },
+    {
+     "text": "The right to purchase Tether Tokens or have Tether Tokens redeemed is a contractual right personal to you",
+     "sha256": "7c3d58a47ac51d2681503e910375ba0e5e6477dde2b32907306b1b778d7de73b",
+     "characters": [
+      30141,
+      30246
+     ],
+     "lines": [
+      217,
+      217
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    },
+    {
+     "text": "on the Omni, Bitcoin Cash SLP, Kusama, EOS, and Algorand blockchains effective as of September 1, 2025",
+     "sha256": "96bd67f212fc338755bc95a59f0e8abebf319d89cf6232ca8c15330cf1db6a5d",
+     "characters": [
+      30665,
+      30767
+     ],
+     "lines": [
+      217,
+      217
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    },
+    {
+     "text": "Tether may delay or suspend your access to the Site or the Services (including in respect of purchases and redemptions), and through that your ability to interact with the Site or the Services at its sole discretion",
+     "sha256": "0489b7443da06b789afa6e5c0369037ecbeda96d515888f90d859c3009d302ea",
+     "characters": [
+      35989,
+      36204
+     ],
+     "lines": [
+      233,
+      233
+     ],
+     "cited_by": [
+      "USDT-ETH.redeem",
+      "USDT-TRON.redeem"
+     ]
+    }
+   ],
+   "archived_copy": {
+    "archive": "Internet Archive",
+    "lookup": "https://archive.org/wayback/available?url=https%3A%2F%2Ftether.to%2Fen%2Flegal%2F&timestamp=20260909",
+    "looked_up_utc": "2026-12-02T07:55:26Z",
+    "found": true,
+    "url": "https://web.archive.org/web/20260907233213/https://tether.to/en/legal/",
+    "timestamp": "20260907233213",
+    "http_status": "200",
+    "utc": "2026-09-07T23:32:13Z",
+    "page_file": "data/terms/archived/tether-tos_20260907233213.raw",
+    "page_sha256": "da630b07e760a6222239c9610716cac54f9c9f03324840180f06e85ace15df55",
+    "page_bytes": 34109,
+    "page_redistributed": false,
+    "comparison": "the excerpt, with white space collapsed, occurs in the page's text after markup is removed and entities are decoded",
+    "excerpts_found": {
+     "b4169b3d5e747e6481085ae5e859de2b1a5b9e19fab45055d6bed17502ca4d09": true,
+     "007ce12a2c7b45d3aaca317726ec377cbb066b1c48e4d29f28b50a78eb48f21e": true,
+     "cf731c68187ec6c898fbbbe11b024e8332f37c6d74114982a44dae065da8a514": true,
+     "7c3d58a47ac51d2681503e910375ba0e5e6477dde2b32907306b1b778d7de73b": true,
+     "96bd67f212fc338755bc95a59f0e8abebf319d89cf6232ca8c15330cf1db6a5d": true,
+     "0489b7443da06b789afa6e5c0369037ecbeda96d515888f90d859c3009d302ea": true,
+     "8daed4877de108008b711158528fbe9ffc6b526916c66bd8f34311d3d8367974": true
+    }
+   }
+  }
+ }
+}

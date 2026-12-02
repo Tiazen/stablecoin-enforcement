@@ -1,0 +1,873 @@
+{
+  "generated_by": "scripts/contribution_summary.py",
+  "inputs_sha256": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1fc6aeefdc9854b8fe91f92becba571760d8531e5a3a2deaac",
+    "data/eth_destroyed.csv": "8eef5453400ba85a943ee2d947cd518c5078d8f0ebae3f5a4341feb102b61c3f",
+    "data/eth_removed.csv": "d651bb98f8cc4380db35bb1eb6460f06c40628bed384857e5735c4ff82fda661",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451dcfa00efb7cf9ca2d7268df47e9e0b0db79a526ec99b8adca",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df0973e9ea8d8c34b71d629b271418fd50b62169ff6262952560f",
+    "data/tx_cache.json": "69dfa2caddbda886603b007911cdd24f7c58aa392510a546749236c82f24ad31",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9d95203b0657134e98b3a8c1b423be1c005ab4736b712d6d7",
+    "results/cross_issuer_aux.json": "4c9ae685e91060bbe4b25f6bd97c56a5b84216f24b538c90853dbeea7e98e06f",
+    "results/cross_issuer_survey.json": "a56f275a08d10be401c2737ac9d1a6228afa08213606190f5d6e1444f70e3bf9",
+    "results/cross_issuer_windows.json": "ae586016c7270e9b57eec9eae0f6a3efb4e9fff3cbc11da4b2fb2f02ec6fac59",
+    "results/lifecycle_cohort_ethereum.csv": "210b6410a3eb44c9fd75a51ee5c268ccbacac8bab0c8008203a4dd74e0c82e82",
+    "results/lifecycle_cohort_tron.csv": "110ee0287533b65725c5ed4e422b2ca6639f50bc082ca3ca65d932368d1507cc",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7d9390bbfcb0fac87af449fbd92378e8f1d2796393f4a6e00",
+    "results/logs/BUSD_AddressFrozen.csv": "59e6723f7b1c14ca23b453cd0e05e90076466eee9abede27825f1c6ddf9f0f5d",
+    "results/logs/EURC_Blacklisted.csv": "0f978a89ae9565ad9a95218d093847fa7ac02e6cf02181e5fdc8f39b579a266e",
+    "results/logs/PAXG_FreezeAddress.csv": "a320c99f0e63eb05163a84f0fcf8c62805c063820243b4fc29f67cec76fb7cca",
+    "results/logs/PYUSD_FreezeAddress.csv": "cd1689e0245a3fc7c4dd1e563595dd26e60bbbb48e084f788568085da05e80aa",
+    "results/logs/RLUSD_AccountPaused.csv": "d0831e02c1b0b4d0d1935ab844a34d419e6340fae660c37bcd83361b7ba7ed48",
+    "results/logs/TUSD_Blacklisted.csv": "52cea7a324f936ab66be821b8ac375d55bb61014106d8a6be6d5bf04fae20e36",
+    "results/logs/USDC_Blacklisted.csv": "aefd14e6703b6e88b17032deb3e97d747b3698bcad9252ab32e95b7a98adc4bc",
+    "results/logs/USDP_FreezeAddress.csv": "2edac1c2b89f1cb6e421591a7560d2ea8fc3a5201a1c413faf86908e70d739e0",
+    "results/logs/USDT_AddedBlackList.csv": "025c08b29c535f4d8c3cc9c15079e7b6fcb9b77bca8ab4cd97c9a42d800538f2",
+    "results/logs/USDY-blocklist_BlockedAddressesAdded.csv": "7c498272d8af44417f0eaadabe3290142609c004e57effd2f1287e9f0c1cad3b",
+    "scripts/contribution_summary.py": "7901f2acdeafe6c496189cfd84e39437f722c81576a104d1387965d1cd1c515f",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1eed9ba5a71905810e7c5c620d2d699409f00141dc549a1adf3",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501c2073cec66ef78e3a9cc3465e0e7f43d8fafa5bbf7ff6e82",
+    "scripts/survey_issuers.py": "01383533b5492b52231dc5f8bdb09388cd0a0b46284d37d56cdb13b4d3fda0a1"
+  },
+  "workflow": {
+    "ethereum_gate_log_cutoff_block": 25941326,
+    "scope": "Purposive deployments share issuers and infrastructure. Gate counts cover all recorded gate operations up to the cutoff block, not just freezes; the log pages behind them are cached and replay offline. Zero monitored pre-execution topics does not establish zero off-chain or mempool notice.",
+    "transaction_coverage_rule": "The destination of every distinct freeze transaction is read; none is sampled. A destination is the `to` address of the outer transaction, so a freeze reached through a nested call is attributed to the outermost contract called.",
+    "freeze_population": {
+      "rule": "A surveyed Ethereum deployment has a row when the event by which its per-address freeze primitive marks an address has at least one log up to the census block. The event is logged by the token or, where the token delegates its list, by the registry it consults. An event that carries an array counts one freeze per address in it. Releases, balance destructions, global pauses, role or list-pointer changes and entries on a third-party sanctions list are not per-address freezes by the issuer and are not counted.",
+      "census_block": 25940896,
+      "census_block_rule": "every freeze census is one log query from block 0 to this block, the same block for all deployments; events between it and the pinned read block are counted and not added",
+      "pinned_block": 25941326,
+      "later_events_to_pinned_block": {
+        "USDT": 0,
+        "USDC": 18,
+        "EURC": 20,
+        "PYUSD": 0,
+        "USDP": 0,
+        "BUSD": 0,
+        "TUSD": 0,
+        "RLUSD": 0,
+        "PAXG": 0,
+        "USDY": 0
+      },
+      "freeze_event_without_a_log": {
+        "FDUSD": {
+          "event": "Freeze",
+          "signature": "Freeze(address,address)",
+          "emitted_by": [
+            {
+              "function": "freeze",
+              "file": "src/Stablecoin.sol",
+              "line": 64
+            }
+          ],
+          "logs": 0,
+          "logs_to_block": 25940896,
+          "implementation": "0xa6b2c3d2910246fb0adb02e5f6b39e29026e6d50",
+          "not_covered": "a freeze under an earlier implementation of the proxy that logged a different event or none"
+        }
+      },
+      "surveyed_ethereum_deployments": 15,
+      "deployments_with_a_freeze": [
+        "BUSD",
+        "EURC",
+        "PAXG",
+        "PYUSD",
+        "RLUSD",
+        "TUSD",
+        "USDC",
+        "USDP",
+        "USDT",
+        "USDY"
+      ],
+      "deployments_without_a_freeze": {
+        "DAI": "the vocabulary scan of the deployed source finds no per-address freeze function and no per-address freeze event",
+        "FDUSD": "the deployed source emits Freeze in freeze at src/Stablecoin.sol:64; 0 such logs up to block 25940896, so no freeze through that function is recorded up to that block",
+        "GUSD": "the vocabulary scan of the deployed source finds no per-address freeze function and no per-address freeze event",
+        "USDe": "the vocabulary scan of the deployed source finds no per-address freeze function and no per-address freeze event",
+        "WBTC": "the vocabulary scan of the deployed source finds no per-address freeze function and no per-address freeze event"
+      },
+      "deployments_without_a_freeze_kind": {
+        "DAI": "no_per_address_freeze_found",
+        "FDUSD": "emitted_event_without_a_log",
+        "GUSD": "no_per_address_freeze_found",
+        "USDe": "no_per_address_freeze_found",
+        "WBTC": "no_per_address_freeze_found"
+      },
+      "freeze_events": 5379,
+      "freeze_transactions": 4936,
+      "censused_events_not_counted": {
+        "per-address release": {
+          "BUSD.AddressUnfrozen": 1,
+          "EURC.UnBlacklisted": 95,
+          "USDC.UnBlacklisted": 224,
+          "USDT.RemovedBlackList": 347,
+          "USDY-blocklist.BlockedAddressesRemoved": 6
+        },
+        "balance destruction": {
+          "BUSD.FrozenAddressWiped": 1,
+          "PAXG.FrozenAddressWiped": 10,
+          "PYUSD.FrozenAddressWiped": 1,
+          "TUSD.DestroyedBlackFunds": 2,
+          "USDP.FrozenAddressWiped": 1,
+          "USDT.DestroyedBlackFunds": 1276
+        },
+        "global pause": {
+          "PAXG.Pause": 1,
+          "PAXG.Unpause": 1
+        },
+        "role or list pointer change": {
+          "EURC.BlacklisterChanged": 2,
+          "EURC.PauserChanged": 1,
+          "USDC.BlacklisterChanged": 3,
+          "USDC.PauserChanged": 3,
+          "USDY.BlocklistSet": 1,
+          "USDY.SanctionsListSet": 1
+        },
+        "controller operation": {
+          "TUSD-owner.AllMintsPaused": 6,
+          "TUSD-owner.MintPaused": 7,
+          "TUSD-owner.RequestReclaimContract": 2,
+          "WBTC-controller.CalledReclaimToken": 1
+        }
+      },
+      "pointer_events_without_a_log": [
+        "PAXG.SanctionedAddressListUpdate",
+        "PYUSD.SanctionedAddressListUpdate",
+        "USDP.SanctionedAddressListUpdate"
+      ]
+    },
+    "transaction_shapes": [
+      {
+        "deployment": "USDT",
+        "freeze_events": 3109,
+        "freeze_transactions": 3109,
+        "checked_transactions": 3109,
+        "direct_token_calls": 0,
+        "other_destination_calls": 3109,
+        "call_destinations": {
+          "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828": 3109
+        },
+        "call_destination_periods": {
+          "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828": {
+            "first_ts": 1511887150,
+            "last_ts": 1788875519
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/USDT_AddedBlackList.csv",
+        "freeze_event": "AddedBlackList",
+        "freeze_logs": 3109,
+        "freeze_contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+        "freeze_contract_record": "USDT",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "USDC",
+        "freeze_events": 866,
+        "freeze_transactions": 866,
+        "checked_transactions": 866,
+        "direct_token_calls": 866,
+        "other_destination_calls": 0,
+        "call_destinations": {
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": 866
+        },
+        "call_destination_periods": {
+          "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+            "first_ts": 1592282348,
+            "last_ts": 1788969851
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 18,
+        "source": "results/logs/USDC_Blacklisted.csv",
+        "freeze_event": "Blacklisted",
+        "freeze_logs": 866,
+        "freeze_contract": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "freeze_contract_record": "USDC",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "EURC",
+        "freeze_events": 604,
+        "freeze_transactions": 604,
+        "checked_transactions": 604,
+        "direct_token_calls": 604,
+        "other_destination_calls": 0,
+        "call_destinations": {
+          "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c": 604
+        },
+        "call_destination_periods": {
+          "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c": {
+            "first_ts": 1656386248,
+            "last_ts": 1788969911
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 20,
+        "source": "results/logs/EURC_Blacklisted.csv",
+        "freeze_event": "Blacklisted",
+        "freeze_logs": 604,
+        "freeze_contract": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+        "freeze_contract_record": "EURC",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "PYUSD",
+        "freeze_events": 144,
+        "freeze_transactions": 45,
+        "checked_transactions": 45,
+        "direct_token_calls": 32,
+        "other_destination_calls": 13,
+        "call_destinations": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 13,
+          "0x6c3ea9036406852006290770bedfcaba0e23a0e8": 32
+        },
+        "call_destination_periods": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+            "first_ts": 1731355739,
+            "last_ts": 1754340947
+          },
+          "0x6c3ea9036406852006290770bedfcaba0e23a0e8": {
+            "first_ts": 1754669579,
+            "last_ts": 1787349503
+          }
+        },
+        "maximum_events_per_transaction": 51,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/PYUSD_FreezeAddress.csv",
+        "freeze_event": "FreezeAddress",
+        "freeze_logs": 144,
+        "freeze_contract": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+        "freeze_contract_record": "PYUSD",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "USDP",
+        "freeze_events": 78,
+        "freeze_transactions": 17,
+        "checked_transactions": 17,
+        "direct_token_calls": 15,
+        "other_destination_calls": 2,
+        "call_destinations": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 2,
+          "0x8e870d67f660d95d5be530380d0ec0bd388289e1": 15
+        },
+        "call_destination_periods": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+            "first_ts": 1740779207,
+            "last_ts": 1751994995
+          },
+          "0x8e870d67f660d95d5be530380d0ec0bd388289e1": {
+            "first_ts": 1764194507,
+            "last_ts": 1787349947
+          }
+        },
+        "maximum_events_per_transaction": 51,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/USDP_FreezeAddress.csv",
+        "freeze_event": "FreezeAddress",
+        "freeze_logs": 78,
+        "freeze_contract": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+        "freeze_contract_record": "USDP",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "BUSD",
+        "freeze_events": 246,
+        "freeze_transactions": 246,
+        "checked_transactions": 246,
+        "direct_token_calls": 28,
+        "other_destination_calls": 218,
+        "call_destinations": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 218,
+          "0x4fabb145d64652a948d72533023f6e7a623c7c53": 28
+        },
+        "call_destination_periods": {
+          "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+            "first_ts": 1701274739,
+            "last_ts": 1751995067
+          },
+          "0x4fabb145d64652a948d72533023f6e7a623c7c53": {
+            "first_ts": 1586139018,
+            "last_ts": 1787349947
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/BUSD_AddressFrozen.csv",
+        "freeze_event": "AddressFrozen",
+        "freeze_logs": 246,
+        "freeze_contract": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+        "freeze_contract_record": "BUSD",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "TUSD",
+        "freeze_events": 6,
+        "freeze_transactions": 6,
+        "checked_transactions": 6,
+        "direct_token_calls": 0,
+        "other_destination_calls": 6,
+        "call_destinations": {
+          "0x0000000000075efbee23fe2de1bd0b7690883cc9": 2,
+          "0x93fde11c8107127a80ce95100df611790e4413c9": 4
+        },
+        "call_destination_periods": {
+          "0x0000000000075efbee23fe2de1bd0b7690883cc9": {
+            "first_ts": 1726114751,
+            "last_ts": 1726114787
+          },
+          "0x93fde11c8107127a80ce95100df611790e4413c9": {
+            "first_ts": 1688710151,
+            "last_ts": 1714275923
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/TUSD_Blacklisted.csv",
+        "freeze_event": "Blacklisted",
+        "freeze_logs": 6,
+        "freeze_contract": "0x0000000000085d4780b73119b644ae5ecd22b376",
+        "freeze_contract_record": "TUSD",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "RLUSD",
+        "freeze_events": 213,
+        "freeze_transactions": 23,
+        "checked_transactions": 23,
+        "direct_token_calls": 0,
+        "other_destination_calls": 23,
+        "call_destinations": {
+          "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9": 23
+        },
+        "call_destination_periods": {
+          "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9": {
+            "first_ts": 1723222583,
+            "last_ts": 1787874647
+          }
+        },
+        "maximum_events_per_transaction": 151,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/RLUSD_AccountPaused.csv",
+        "freeze_event": "AccountPaused",
+        "freeze_logs": 213,
+        "freeze_contract": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+        "freeze_contract_record": "RLUSD",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "PAXG",
+        "freeze_events": 7,
+        "freeze_transactions": 7,
+        "checked_transactions": 7,
+        "direct_token_calls": 7,
+        "other_destination_calls": 0,
+        "call_destinations": {
+          "0x45804880de22913dafe09f4980848ece6ecbaf78": 7
+        },
+        "call_destination_periods": {
+          "0x45804880de22913dafe09f4980848ece6ecbaf78": {
+            "first_ts": 1784234351,
+            "last_ts": 1787349947
+          }
+        },
+        "maximum_events_per_transaction": 1,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/PAXG_FreezeAddress.csv",
+        "freeze_event": "FreezeAddress",
+        "freeze_logs": 7,
+        "freeze_contract": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+        "freeze_contract_record": "PAXG",
+        "freeze_contract_is_token": true
+      },
+      {
+        "deployment": "USDY",
+        "freeze_events": 106,
+        "freeze_transactions": 13,
+        "checked_transactions": 13,
+        "direct_token_calls": 0,
+        "other_destination_calls": 13,
+        "call_destinations": {
+          "0x1a694a09494e214a3be3652e4b343b7b81a73ad7": 5,
+          "0x40a2accbd92bca938b02010e17a5b8929b49130d": 1,
+          "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": 1,
+          "0xae8224d6439b7bdcc97b97190183acd23c895416": 6
+        },
+        "call_destination_periods": {
+          "0x1a694a09494e214a3be3652e4b343b7b81a73ad7": {
+            "first_ts": 1695312995,
+            "last_ts": 1738679879
+          },
+          "0x40a2accbd92bca938b02010e17a5b8929b49130d": {
+            "first_ts": 1738354511,
+            "last_ts": 1738354511
+          },
+          "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": {
+            "first_ts": 1778808611,
+            "last_ts": 1778808611
+          },
+          "0xae8224d6439b7bdcc97b97190183acd23c895416": {
+            "first_ts": 1754071643,
+            "last_ts": 1755539747
+          }
+        },
+        "maximum_events_per_transaction": 93,
+        "event_census_to_block": 25940896,
+        "later_events_to_pinned_block": 0,
+        "source": "results/logs/USDY-blocklist_BlockedAddressesAdded.csv",
+        "freeze_event": "BlockedAddressesAdded",
+        "freeze_logs": 13,
+        "freeze_contract": "0xd8c8174691d936e2c80114ec449037b13421b0a8",
+        "freeze_contract_record": "USDY-blocklist",
+        "freeze_contract_is_token": false
+      }
+    ],
+    "gates": [
+      {
+        "deployment_label": "USDT",
+        "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 5693,
+          "Confirmation(address,uint256)": 16389,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 5338,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 22082,
+        "executions": 5338
+      },
+      {
+        "deployment_label": "WBTC",
+        "address": "0x972eed35781f09987a5c40f761f6a24623c570de",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 4,
+          "Confirmation(address,uint256)": 19,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 3,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 23,
+        "executions": 3
+      },
+      {
+        "deployment_label": "FDUSD",
+        "address": "0xfa771871d3d5c85e156d3d379e2ff7699c4d6a66",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 2175,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 0,
+        "executions": 2175
+      },
+      {
+        "deployment_label": "TUSD",
+        "address": "0x93fde11c8107127a80ce95100df611790e4413c9",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 42,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 0,
+        "executions": 42
+      },
+      {
+        "deployment_label": "USDY",
+        "address": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 8,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 0,
+        "executions": 8
+      },
+      {
+        "deployment_label": "USDP/PYUSD (historical)",
+        "address": "0x0644Bd0248d5F89e4F6E845a91D15c23591e5D33",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 0,
+        "executions": 0
+      },
+      {
+        "deployment_label": "PAXG",
+        "address": "0x6d8B8f7EbD9860e80694665f05033Df06ddC3acC",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 2,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 2,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 2,
+        "executions": 2
+      },
+      {
+        "deployment_label": "USDe",
+        "address": "0xe8DC0FAB349Ea169283C48CcFD09d797E6dB7C94",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 136,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 102,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 136,
+        "executions": 102
+      },
+      {
+        "deployment_label": "RLUSD",
+        "address": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 0,
+          "CustodianChangeRequested(bytes32,address,address)": 0
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 61,
+          "ImplChangeConfirmed(bytes32,address)": 0,
+          "CustodianChangeConfirmed(bytes32,address)": 0
+        },
+        "pre_execution_records": 0,
+        "executions": 61
+      },
+      {
+        "deployment_label": "GUSD",
+        "address": "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd",
+        "pre_execution_topic_counts": {
+          "Submission(uint256)": 0,
+          "Confirmation(address,uint256)": 0,
+          "ApproveHash(bytes32,address)": 0,
+          "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": 0,
+          "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": 0,
+          "ImplChangeRequested(bytes32,address,address)": 3,
+          "CustodianChangeRequested(bytes32,address,address)": 10
+        },
+        "execution_topic_counts": {
+          "Execution(uint256)": 0,
+          "ExecutionSuccess(bytes32,uint256)": 0,
+          "CallExecuted(bytes32,uint256,address,uint256,bytes)": 0,
+          "Execute(address,uint256,bytes,uint256)": 0,
+          "DestinationCalled(address,bytes,uint256)": 0,
+          "ImplChangeConfirmed(bytes32,address)": 1,
+          "CustodianChangeConfirmed(bytes32,address)": 2
+        },
+        "pre_execution_records": 13,
+        "executions": 3
+      }
+    ]
+  },
+  "lifecycle": {
+    "cutoff_rule": "Each chain is censored at its own snapshot block, recorded per chain below and verified against the chain in results/lifecycle_survival.json (snapshot_verification). The two cutoffs are not a shared timestamp.",
+    "estimand": "First removal or balance-destruction event after the first observed freeze of each address. These are terminal outcomes of the first-event analysis, not necessarily permanent address states; later freezes or removals can occur.",
+    "scope": "Administrative right censoring retained. Cumulative incidence is an Aalen-Johansen point estimate requiring independent censoring for population interpretation; calendar-cohort differences may violate that assumption. Completed-event medians condition on observed exits. Confidence intervals for these incidences are in results/lifecycle_survival.json (cif_ci, per outcome and horizon) and are not restated here. No legal disposition or eventual recovery claim is made.",
+    "chains": [
+      {
+        "chain": "Ethereum",
+        "event_counts": {
+          "add": 3109,
+          "des": 1276,
+          "rem": 347
+        },
+        "addresses": 3099,
+        "released_first": 335,
+        "destroyed_first": 1179,
+        "censored": 1585,
+        "censored_fraction": 0.5114553081639238,
+        "day_zero_first_exits": 17,
+        "completed_first_release_median_days": 351.36082175925924,
+        "completed_first_destruction_median_days": 43.9425,
+        "horizons_days": {
+          "30": {
+            "at_risk_immediately_before": 2422,
+            "censored_before": 44,
+            "release_cumulative_incidence": 0.020201127380833264,
+            "observed_release_events_by_horizon": 62,
+            "destruction_cumulative_incidence": 0.18426636375590577,
+            "observed_destruction_events_by_horizon": 571
+          },
+          "365": {
+            "at_risk_immediately_before": 1394,
+            "censored_before": 514,
+            "release_cumulative_incidence": 0.0571456953766338,
+            "observed_release_events_by_horizon": 168,
+            "destruction_cumulative_incidence": 0.34844581390837276,
+            "observed_destruction_events_by_horizon": 1023
+          }
+        },
+        "last_recorded_lifecycle_timestamp": 1788875519,
+        "snapshot_block": 25936089,
+        "snapshot_block_hash": "0x3660dd55c01b26296278fc9918fb832f9266de19678751831b0988cc5dd8be81",
+        "snapshot_timestamp": 1788911999,
+        "snapshot_utc": "2026-09-08T23:59:59+00:00",
+        "snapshot_rule": "last block with a timestamp before 2026-09-09T00:00:00+00:00"
+      },
+      {
+        "chain": "Tron",
+        "event_counts": {
+          "add": 8302,
+          "des": 1174,
+          "rem": 966
+        },
+        "addresses": 8272,
+        "released_first": 964,
+        "destroyed_first": 1129,
+        "censored": 6179,
+        "censored_fraction": 0.746977756286267,
+        "day_zero_first_exits": 2,
+        "completed_first_release_median_days": 49.117586805555554,
+        "completed_first_destruction_median_days": 145.22038194444445,
+        "horizons_days": {
+          "30": {
+            "at_risk_immediately_before": 7443,
+            "censored_before": 333,
+            "release_cumulative_incidence": 0.02735344684146539,
+            "observed_release_events_by_horizon": 222,
+            "destruction_cumulative_incidence": 0.03312380621751181,
+            "observed_destruction_events_by_horizon": 274
+          },
+          "365": {
+            "at_risk_immediately_before": 3528,
+            "censored_before": 2879,
+            "release_cumulative_incidence": 0.11781299224619499,
+            "observed_release_events_by_horizon": 892,
+            "destruction_cumulative_incidence": 0.1443257666865541,
+            "observed_destruction_events_by_horizon": 973
+          }
+        },
+        "last_recorded_lifecycle_timestamp": 1788904221,
+        "snapshot_block": 86080021,
+        "snapshot_block_hash": "0000000005217a1578c0ede213e70cb57b9a3d340c7bf324d1ef83735a52bcf5",
+        "snapshot_timestamp": 1788911997,
+        "snapshot_utc": "2026-09-08T23:59:57+00:00",
+        "snapshot_rule": "last block with a timestamp before 2026-09-09T00:00:00+00:00"
+      }
+    ]
+  },
+  "deployment_examples": {
+    "snapshot_scope": "Role, storage and code probes were read at one Ethereum block, 25941326 (2026-09-09T17:32:11Z), which is also the gate-log cutoff. Each value was returned identically by two archive endpoints; per-read records are in results/authority_pinned_reads.json.",
+    "state_read": {
+      "chain": "ethereum",
+      "block": 25941326,
+      "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+      "block_timestamp": 1788975131,
+      "block_utc": "2026-09-09T17:32:11Z",
+      "scope": "survey:USDT",
+      "ledger": "results/authority_pinned_reads.json"
+    },
+    "USDT_ETH": {
+      "token": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "only_owner_declaration": {
+        "name": "addBlackList",
+        "decl": "function addBlackList (address _evilUser) public onlyOwner",
+        "file": "<flat>",
+        "line": 277,
+        "modifiers": "public onlyOwner",
+        "confiscation": false
+      },
+      "owner": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+      "required": 3,
+      "owner_keys": [
+        "0xac3b242e2e561da9f4ce34746e67d004e6341fa0",
+        "0xee5207d3c88562fc814496af0845b34cfd4afc8c",
+        "0x61d5a4d5bd270e59e9320243e574288e2a199fed",
+        "0x25bb61643e4881147e6aabb65e6dd45cf2904155",
+        "0x4096a34e582664f969753b34da6e72d55b3c85c1",
+        "0x4d915dd2c56814bd3db51a1da35b302bcc9c8973"
+      ],
+      "wallet_interface": [
+        {
+          "name": "submitTransaction",
+          "decl": "function submitTransaction(address destination, uint value, bytes data) public returns (uint transactionId)",
+          "file": "<flat>",
+          "line": 184,
+          "modifiers": "public returns (uint transactionId)"
+        },
+        {
+          "name": "confirmTransaction",
+          "decl": "function confirmTransaction(uint transactionId) public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)",
+          "file": "<flat>",
+          "line": 194,
+          "modifiers": "public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)"
+        },
+        {
+          "name": "revokeConfirmation",
+          "decl": "function revokeConfirmation(uint transactionId) public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)",
+          "file": "<flat>",
+          "line": 207,
+          "modifiers": "public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)"
+        },
+        {
+          "name": "executeTransaction",
+          "decl": "function executeTransaction(uint transactionId) public notExecuted(transactionId)",
+          "file": "<flat>",
+          "line": 219,
+          "modifiers": "public notExecuted(transactionId)"
+        }
+      ],
+      "wallet_state_declarations": [
+        "mapping (uint => Transaction) public transactions;",
+        "mapping (uint => mapping (address => bool)) public confirmations;",
+        "mapping (address => bool) public isOwner;",
+        "address[] public owners;",
+        "uint public required;",
+        "uint public transactionCount;"
+      ],
+      "claim_scope": "Recorded three-key authorization route through the owner wallet; not an exhaustive minimal blocking family, a historical constant quorum, or a count of organizations. Transfer and wallet execution bodies are not captured by these source extracts."
+    },
+    "USDe_redemption": {
+      "token": "0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",
+      "minting_contract": "0xe3490297a08d6fc8DA46EDb7B6142E4F461b62D3",
+      "redeem": {
+        "name": "redeem",
+        "decl": "function redeem(Order calldata order, Signature calldata signature) external override nonReentrant onlyRole(REDEEMER_ROLE) belowMaxRedeemPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxRedeemPerBlock(order.usde_amount)",
+        "file": "contracts/EthenaMinting.sol",
+        "line": 304,
+        "body": "{\n    if (order.order_type != OrderType.REDEEM) revert InvalidOrder();\n    verifyOrder(order, signature);\n    _deduplicateOrder(order.benefactor, order.nonce);\n    // Add to the redeemed amount in this block\n    totalPerBlockPerAsset[block.number][order.collateral_asset].redeemedPerBlock += order.usde_amount;\n    totalPerBlock[block.number].redeemedPerBlock += order.usde_amount;\n    usde.burnFrom(order.benefactor, order.usde_amount);\n    _transferToBeneficiary(order.beneficiary, order.collateral_asset, order.collateral_amount);\n    emit Redeem(\n      order.order_id,\n      order.benefactor,\n      order.beneficiary,\n      msg.sender,\n      order.collateral_asset,\n      order.collateral_amount,\n      order.usde_amount\n    );\n  }",
+        "modifiers": "external override nonReentrant onlyRole(REDEEMER_ROLE) belowMaxRedeemPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxRedeemPerBlock(order.usde_amount)"
+      },
+      "disable_mint_redeem": {
+        "name": "disableMintRedeem",
+        "decl": "function disableMintRedeem() external onlyRole(GATEKEEPER_ROLE)",
+        "file": "contracts/EthenaMinting.sol",
+        "line": 342,
+        "body": "{\n    globalConfig.globalMaxMintPerBlock = 0;\n    globalConfig.globalMaxRedeemPerBlock = 0;\n  }",
+        "modifiers": "external onlyRole(GATEKEEPER_ROLE)"
+      },
+      "gatekeeper_role": {
+        "hash": "0x3c63e605be3290ab6b04cfc46c6e1516e626d43236b034f09d7ede1d017beb0c",
+        "count": 4,
+        "members": [
+          "0x0f566cc38677239bed459047065925654b6d5bd9",
+          "0x496011675b197cc136b48bc19d848fe26d3a8996",
+          "0xab9110d36b030bae812cd3bb7b9de805a64aa7dc",
+          "0xb6ecae7413a3e78a3e10f15afe3066e79566cca3"
+        ],
+        "source": "RoleGranted/RoleRevoked logs",
+        "logs_complete": true,
+        "logs_to_block": 25941326
+      },
+      "claim_scope": "Each of four recorded EOA role members can invoke the captured cap-zeroing function. The captured redeem function names the global-cap guard and calls burnFrom then collateral transfer. The guard's body is not archived; this is a supported recorded control route, not a complete proof over every possible redemption or transfer path."
+    }
+  }
+}

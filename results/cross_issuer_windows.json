@@ -1,0 +1,1525 @@
+{
+ "measured_at_block": 25941326,
+ "gates": [
+  {
+   "gate": "Tether MultiSigWallet (Ethereum)",
+   "address": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+   "issuer": "USDT",
+   "gates": "addBlackList / destroyBlackFunds (onlyOwner)",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 5693,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 16389,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 5338,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "multisig_submission_to_execution_s": {
+    "n": 5338,
+    "min": 0,
+    "median": 21222.0,
+    "p90": 1981101.0,
+    "max": 58572252,
+    "same_block_share": 0.02454102660172349
+   },
+   "total_pre_execution_records": 22082,
+   "total_executions": 5338,
+   "advance_notice_on_chain": true
+  },
+  {
+   "gate": "WBTC Controller owner MultiSigWalletWithDailyLimit",
+   "address": "0x972eed35781f09987a5c40f761f6a24623c570de",
+   "issuer": "WBTC",
+   "gates": "Controller.pause -> WBTC.pause (onlyOwner)",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 4,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 19,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 3,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "multisig_submission_to_execution_s": {
+    "n": 3,
+    "min": 165600,
+    "median": 1958688.0,
+    "p90": 1958947.2,
+    "max": 1959012,
+    "same_block_share": 0.0
+   },
+   "total_pre_execution_records": 23,
+   "total_executions": 3,
+   "advance_notice_on_chain": true
+  },
+  {
+   "gate": "FDUSD owner Safe",
+   "address": "0xfa771871d3d5c85e156d3d379e2ff7699c4d6a66",
+   "issuer": "FDUSD",
+   "gates": "freeze / unfreeze (onlyOwner)",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 2175,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "total_pre_execution_records": 0,
+   "total_executions": 2175,
+   "advance_notice_on_chain": false
+  },
+  {
+   "gate": "TrueUSD TokenController owner Safe",
+   "address": "0x93fde11c8107127a80ce95100df611790e4413c9",
+   "issuer": "TUSD",
+   "gates": "TokenControllerV3.addBlacklist -> TrueUSD.setBlacklisted",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 42,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "total_pre_execution_records": 0,
+   "total_executions": 42,
+   "advance_notice_on_chain": false
+  },
+  {
+   "gate": "Ondo Blocklist owner Safe",
+   "address": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+   "issuer": "USDY",
+   "gates": "Blocklist.addToBlocklist (onlyOwner)",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 8,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "total_pre_execution_records": 0,
+   "total_executions": 8,
+   "advance_notice_on_chain": false
+  },
+  {
+   "gate": "Paxos SimpleMultiSig (deprecated owner / AP role)",
+   "address": "0x0644Bd0248d5F89e4F6E845a91D15c23591e5D33",
+   "issuer": "USDP/PYUSD (historical)",
+   "gates": "owner / assetProtectionRole before the AccessControl migration",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "total_pre_execution_records": 0,
+   "total_executions": 0,
+   "advance_notice_on_chain": false
+  },
+  {
+   "gate": "PAXG TimelockController (DEFAULT_ADMIN_ROLE + proxy admin)",
+   "address": "0x6d8B8f7EbD9860e80694665f05033Df06ddC3acC",
+   "issuer": "PAXG",
+   "gates": "upgrade and role administration, NOT freeze",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 2,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 2,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "timelock_schedule_to_execute_s": {
+    "n": 2,
+    "min": 88416,
+    "median": 88428.0,
+    "p90": 88437.6,
+    "max": 88440,
+    "same_block_share": 0.0
+   },
+   "total_pre_execution_records": 2,
+   "total_executions": 2,
+   "advance_notice_on_chain": true
+  },
+  {
+   "gate": "Ethena TimelockController (USDe owner)",
+   "address": "0xe8DC0FAB349Ea169283C48CcFD09d797E6dB7C94",
+   "issuer": "USDe",
+   "gates": "setMinter; USDe has no freeze primitive",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 136,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 102,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "timelock_schedule_to_execute_s": {
+    "n": 102,
+    "min": 86628,
+    "median": 168036.0,
+    "p90": 627120.0,
+    "max": 694464,
+    "same_block_share": 0.0
+   },
+   "total_pre_execution_records": 136,
+   "total_executions": 102,
+   "advance_notice_on_chain": true
+  },
+  {
+   "gate": "Ripple MultiSign (RLUSD PAUSER_ROLE + CLAWBACKER_ROLE)",
+   "address": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+   "issuer": "RLUSD",
+   "gates": "pauseAccounts / clawback",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 61,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "total_pre_execution_records": 0,
+   "total_executions": 61,
+   "advance_notice_on_chain": false
+  },
+  {
+   "gate": "Gemini ERC20Proxy request/confirm upgrade path",
+   "address": "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd",
+   "issuer": "GUSD",
+   "gates": "implementation swap -- GUSD's only route to a freeze",
+   "pre_execution_events": {
+    "Submission(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet proposal stored on chain"
+    },
+    "Confirmation(address,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet signature recorded on chain"
+    },
+    "ApproveHash(bytes32,address)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe signature recorded on chain (opt-in)"
+    },
+    "CallScheduled(bytes32,uint256,address,uint256,bytes,bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock queue"
+    },
+    "QueueTransaction(bytes32,address,uint256,string,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Compound timelock queue"
+    },
+    "ImplChangeRequested(bytes32,address,address)": {
+     "count": 3,
+     "complete": true,
+     "meaning": "Gemini pending implementation swap"
+    },
+    "CustodianChangeRequested(bytes32,address,address)": {
+     "count": 10,
+     "complete": true,
+     "meaning": "Gemini pending custodian swap"
+    }
+   },
+   "execution_events": {
+    "Execution(uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "MultiSigWallet execution"
+    },
+    "ExecutionSuccess(bytes32,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Safe execution"
+    },
+    "CallExecuted(bytes32,uint256,address,uint256,bytes)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Timelock execution"
+    },
+    "Execute(address,uint256,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "SimpleMultiSig execution"
+    },
+    "DestinationCalled(address,bytes,uint256)": {
+     "count": 0,
+     "complete": true,
+     "meaning": "Ripple MultiSign execution"
+    },
+    "ImplChangeConfirmed(bytes32,address)": {
+     "count": 1,
+     "complete": true,
+     "meaning": "Gemini implementation swap applied"
+    },
+    "CustodianChangeConfirmed(bytes32,address)": {
+     "count": 2,
+     "complete": true,
+     "meaning": "Gemini custodian swap applied"
+    }
+   },
+   "gemini_impl_request_to_confirm_s": {
+    "n": 1,
+    "min": 0,
+    "median": 0.0,
+    "p90": 0.0,
+    "max": 0,
+    "same_block_share": 1.0
+   },
+   "gemini_custodian_request_to_confirm_s": {
+    "n": 2,
+    "min": 0,
+    "median": 1084518.0,
+    "p90": 1952132.4000000001,
+    "max": 2169036,
+    "same_block_share": 0.5
+   },
+   "total_pre_execution_records": 13,
+   "total_executions": 3,
+   "advance_notice_on_chain": true
+  }
+ ],
+ "freeze_transaction_shape": [
+  {
+   "key": "USDT",
+   "event": "AddedBlackList",
+   "emitter": "USDT",
+   "logs": 3109,
+   "events": 3109,
+   "transactions": 3109,
+   "checked_transactions": 3109,
+   "freeze_tx_to_token_directly": 0,
+   "freeze_tx_to_role_contract": 3109,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1511887150,
+   "last_ts": 1788875519,
+   "distinct_senders": 6,
+   "call_targets": {
+    "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828": 3109
+   },
+   "call_target_periods": {
+    "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828": {
+     "first_ts": 1511887150,
+     "last_ts": 1788875519
+    }
+   },
+   "senders": {
+    "0xac3b242e2e561da9f4ce34746e67d004e6341fa0": 1575,
+    "0x61d5a4d5bd270e59e9320243e574288e2a199fed": 1066,
+    "0xf4b51b14b9ee30dc37ec970b50a486f37686e2a8": 465,
+    "0x36928500bc1dcd7af6a2b4008875cc336b927d57": 1,
+    "0x4d915dd2c56814bd3db51a1da35b302bcc9c8973": 1,
+    "0xee5207d3c88562fc814496af0845b34cfd4afc8c": 1
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0xac3b242e2e561da9f4ce34746e67d004e6341fa0",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 1575
+    },
+    {
+     "sender": "0x61d5a4d5bd270e59e9320243e574288e2a199fed",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 1066
+    },
+    {
+     "sender": "0xf4b51b14b9ee30dc37ec970b50a486f37686e2a8",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 465
+    },
+    {
+     "sender": "0x36928500bc1dcd7af6a2b4008875cc336b927d57",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 1
+    },
+    {
+     "sender": "0x4d915dd2c56814bd3db51a1da35b302bcc9c8973",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 1
+    },
+    {
+     "sender": "0xee5207d3c88562fc814496af0845b34cfd4afc8c",
+     "destination": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+     "transactions": 1
+    }
+   ]
+  },
+  {
+   "key": "USDC",
+   "event": "Blacklisted",
+   "emitter": "USDC",
+   "logs": 866,
+   "events": 866,
+   "transactions": 866,
+   "checked_transactions": 866,
+   "freeze_tx_to_token_directly": 866,
+   "freeze_tx_to_role_contract": 0,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1592282348,
+   "last_ts": 1788969851,
+   "distinct_senders": 3,
+   "call_targets": {
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": 866
+   },
+   "call_target_periods": {
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": {
+     "first_ts": 1592282348,
+     "last_ts": 1788969851
+    }
+   },
+   "senders": {
+    "0x0a06be16275b95a7d2567fbdae118b36c7da78f9": 557,
+    "0x5db0115f3b72d19cea34dd697cf412ff86dc7e1b": 175,
+    "0x10df6b6fe66dd319b1f82bab2d054cbb61cdad2e": 134
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x0a06be16275b95a7d2567fbdae118b36c7da78f9",
+     "destination": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "transactions": 557
+    },
+    {
+     "sender": "0x5db0115f3b72d19cea34dd697cf412ff86dc7e1b",
+     "destination": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "transactions": 175
+    },
+    {
+     "sender": "0x10df6b6fe66dd319b1f82bab2d054cbb61cdad2e",
+     "destination": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "transactions": 134
+    }
+   ]
+  },
+  {
+   "key": "EURC",
+   "event": "Blacklisted",
+   "emitter": "EURC",
+   "logs": 604,
+   "events": 604,
+   "transactions": 604,
+   "checked_transactions": 604,
+   "freeze_tx_to_token_directly": 604,
+   "freeze_tx_to_role_contract": 0,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1656386248,
+   "last_ts": 1788969911,
+   "distinct_senders": 3,
+   "call_targets": {
+    "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c": 604
+   },
+   "call_target_periods": {
+    "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c": {
+     "first_ts": 1656386248,
+     "last_ts": 1788969911
+    }
+   },
+   "senders": {
+    "0x601c97ed567253bf09a51998d53c5aa73290bd73": 405,
+    "0x55ee0ea6d26c1430b15cdcf6ee6ed165c2d6f39b": 173,
+    "0x2ee14fc486f055f00ca3b8cb42f4bfc99e56ff88": 26
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x601c97ed567253bf09a51998d53c5aa73290bd73",
+     "destination": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+     "transactions": 405
+    },
+    {
+     "sender": "0x55ee0ea6d26c1430b15cdcf6ee6ed165c2d6f39b",
+     "destination": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+     "transactions": 173
+    },
+    {
+     "sender": "0x2ee14fc486f055f00ca3b8cb42f4bfc99e56ff88",
+     "destination": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+     "transactions": 26
+    }
+   ]
+  },
+  {
+   "key": "PYUSD",
+   "event": "FreezeAddress",
+   "emitter": "PYUSD",
+   "logs": 144,
+   "events": 144,
+   "transactions": 45,
+   "checked_transactions": 45,
+   "freeze_tx_to_token_directly": 32,
+   "freeze_tx_to_role_contract": 13,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 51,
+   "targets_per_transaction_mean": 3.2,
+   "first_ts": 1731355739,
+   "last_ts": 1787349503,
+   "distinct_senders": 3,
+   "call_targets": {
+    "0x6c3ea9036406852006290770bedfcaba0e23a0e8": 32,
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 13
+   },
+   "call_target_periods": {
+    "0x6c3ea9036406852006290770bedfcaba0e23a0e8": {
+     "first_ts": 1754669579,
+     "last_ts": 1787349503
+    },
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+     "first_ts": 1731355739,
+     "last_ts": 1754340947
+    }
+   },
+   "senders": {
+    "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b": 32,
+    "0x33172af007be3be0999c5921f8c5d01e32f2549f": 8,
+    "0x75cad9d719b1109d6fb987a863d41e7a7df13c8d": 5
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+     "destination": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+     "transactions": 32
+    },
+    {
+     "sender": "0x33172af007be3be0999c5921f8c5d01e32f2549f",
+     "destination": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+     "transactions": 8
+    },
+    {
+     "sender": "0x75cad9d719b1109d6fb987a863d41e7a7df13c8d",
+     "destination": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+     "transactions": 5
+    }
+   ]
+  },
+  {
+   "key": "USDP",
+   "event": "FreezeAddress",
+   "emitter": "USDP",
+   "logs": 78,
+   "events": 78,
+   "transactions": 17,
+   "checked_transactions": 17,
+   "freeze_tx_to_token_directly": 15,
+   "freeze_tx_to_role_contract": 2,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 51,
+   "targets_per_transaction_mean": 4.59,
+   "first_ts": 1740779207,
+   "last_ts": 1787349947,
+   "distinct_senders": 2,
+   "call_targets": {
+    "0x8e870d67f660d95d5be530380d0ec0bd388289e1": 15,
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 2
+   },
+   "call_target_periods": {
+    "0x8e870d67f660d95d5be530380d0ec0bd388289e1": {
+     "first_ts": 1764194507,
+     "last_ts": 1787349947
+    },
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+     "first_ts": 1740779207,
+     "last_ts": 1751994995
+    }
+   },
+   "senders": {
+    "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b": 15,
+    "0x33172af007be3be0999c5921f8c5d01e32f2549f": 2
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+     "destination": "0x8e870d67f660d95d5be530380d0ec0bd388289e1",
+     "transactions": 15
+    },
+    {
+     "sender": "0x33172af007be3be0999c5921f8c5d01e32f2549f",
+     "destination": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+     "transactions": 2
+    }
+   ]
+  },
+  {
+   "key": "BUSD",
+   "event": "AddressFrozen",
+   "emitter": "BUSD",
+   "logs": 246,
+   "events": 246,
+   "transactions": 246,
+   "checked_transactions": 246,
+   "freeze_tx_to_token_directly": 28,
+   "freeze_tx_to_role_contract": 0,
+   "freeze_tx_to_other_target": 218,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1586139018,
+   "last_ts": 1787349947,
+   "distinct_senders": 4,
+   "call_targets": {
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": 218,
+    "0x4fabb145d64652a948d72533023f6e7a623c7c53": 28
+   },
+   "call_target_periods": {
+    "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33": {
+     "first_ts": 1701274739,
+     "last_ts": 1751995067
+    },
+    "0x4fabb145d64652a948d72533023f6e7a623c7c53": {
+     "first_ts": 1586139018,
+     "last_ts": 1787349947
+    }
+   },
+   "senders": {
+    "0x33172af007be3be0999c5921f8c5d01e32f2549f": 213,
+    "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b": 26,
+    "0x75cad9d719b1109d6fb987a863d41e7a7df13c8d": 5,
+    "0xb87cec7baa2ce4a055f8563e9cc5a210cedc329f": 2
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x33172af007be3be0999c5921f8c5d01e32f2549f",
+     "destination": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+     "transactions": 213
+    },
+    {
+     "sender": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+     "destination": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+     "transactions": 26
+    },
+    {
+     "sender": "0x75cad9d719b1109d6fb987a863d41e7a7df13c8d",
+     "destination": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+     "transactions": 5
+    },
+    {
+     "sender": "0xb87cec7baa2ce4a055f8563e9cc5a210cedc329f",
+     "destination": "0x4fabb145d64652a948d72533023f6e7a623c7c53",
+     "transactions": 2
+    }
+   ]
+  },
+  {
+   "key": "TUSD",
+   "event": "Blacklisted",
+   "emitter": "TUSD",
+   "logs": 6,
+   "events": 6,
+   "transactions": 6,
+   "checked_transactions": 6,
+   "freeze_tx_to_token_directly": 0,
+   "freeze_tx_to_role_contract": 2,
+   "freeze_tx_to_other_target": 4,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1688710151,
+   "last_ts": 1726114787,
+   "distinct_senders": 2,
+   "call_targets": {
+    "0x93fde11c8107127a80ce95100df611790e4413c9": 4,
+    "0x0000000000075efbee23fe2de1bd0b7690883cc9": 2
+   },
+   "call_target_periods": {
+    "0x0000000000075efbee23fe2de1bd0b7690883cc9": {
+     "first_ts": 1726114751,
+     "last_ts": 1726114787
+    },
+    "0x93fde11c8107127a80ce95100df611790e4413c9": {
+     "first_ts": 1688710151,
+     "last_ts": 1714275923
+    }
+   },
+   "senders": {
+    "0x382d7a2a4847bd6c7d333bfa420b70db63b869de": 4,
+    "0x825b04f6f77c2e121db411b10a35a4fe8996dc9a": 2
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x382d7a2a4847bd6c7d333bfa420b70db63b869de",
+     "destination": "0x93fde11c8107127a80ce95100df611790e4413c9",
+     "transactions": 4
+    },
+    {
+     "sender": "0x825b04f6f77c2e121db411b10a35a4fe8996dc9a",
+     "destination": "0x0000000000075efbee23fe2de1bd0b7690883cc9",
+     "transactions": 2
+    }
+   ]
+  },
+  {
+   "key": "RLUSD",
+   "event": "AccountPaused",
+   "emitter": "RLUSD",
+   "logs": 213,
+   "events": 213,
+   "transactions": 23,
+   "checked_transactions": 23,
+   "freeze_tx_to_token_directly": 0,
+   "freeze_tx_to_role_contract": 23,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 151,
+   "targets_per_transaction_mean": 9.26,
+   "first_ts": 1723222583,
+   "last_ts": 1787874647,
+   "distinct_senders": 2,
+   "call_targets": {
+    "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9": 23
+   },
+   "call_target_periods": {
+    "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9": {
+     "first_ts": 1723222583,
+     "last_ts": 1787874647
+    }
+   },
+   "senders": {
+    "0x3baf6263ad9c9d0854405b4cfe4310c556a3e6ab": 14,
+    "0xa00e5aee3fb82158ab4d6a1d2d8494813efae4af": 9
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x3baf6263ad9c9d0854405b4cfe4310c556a3e6ab",
+     "destination": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+     "transactions": 14
+    },
+    {
+     "sender": "0xa00e5aee3fb82158ab4d6a1d2d8494813efae4af",
+     "destination": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+     "transactions": 9
+    }
+   ]
+  },
+  {
+   "key": "PAXG",
+   "event": "FreezeAddress",
+   "emitter": "PAXG",
+   "logs": 7,
+   "events": 7,
+   "transactions": 7,
+   "checked_transactions": 7,
+   "freeze_tx_to_token_directly": 7,
+   "freeze_tx_to_role_contract": 0,
+   "freeze_tx_to_other_target": 0,
+   "targets_per_transaction_max": 1,
+   "targets_per_transaction_mean": 1.0,
+   "first_ts": 1784234351,
+   "last_ts": 1787349947,
+   "distinct_senders": 1,
+   "call_targets": {
+    "0x45804880de22913dafe09f4980848ece6ecbaf78": 7
+   },
+   "call_target_periods": {
+    "0x45804880de22913dafe09f4980848ece6ecbaf78": {
+     "first_ts": 1784234351,
+     "last_ts": 1787349947
+    }
+   },
+   "senders": {
+    "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b": 7
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+     "destination": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+     "transactions": 7
+    }
+   ]
+  },
+  {
+   "key": "USDY",
+   "event": "BlockedAddressesAdded",
+   "emitter": "USDY-blocklist",
+   "logs": 13,
+   "events": 106,
+   "transactions": 13,
+   "checked_transactions": 13,
+   "freeze_tx_to_token_directly": 0,
+   "freeze_tx_to_role_contract": 6,
+   "freeze_tx_to_other_target": 7,
+   "targets_per_transaction_max": 93,
+   "targets_per_transaction_mean": 8.15,
+   "first_ts": 1695312995,
+   "last_ts": 1778808611,
+   "distinct_senders": 4,
+   "call_targets": {
+    "0xae8224d6439b7bdcc97b97190183acd23c895416": 6,
+    "0x1a694a09494e214a3be3652e4b343b7b81a73ad7": 5,
+    "0x40a2accbd92bca938b02010e17a5b8929b49130d": 1,
+    "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": 1
+   },
+   "call_target_periods": {
+    "0xae8224d6439b7bdcc97b97190183acd23c895416": {
+     "first_ts": 1754071643,
+     "last_ts": 1755539747
+    },
+    "0x40a2accbd92bca938b02010e17a5b8929b49130d": {
+     "first_ts": 1738354511,
+     "last_ts": 1738354511
+    },
+    "0x1a694a09494e214a3be3652e4b343b7b81a73ad7": {
+     "first_ts": 1695312995,
+     "last_ts": 1738679879
+    },
+    "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": {
+     "first_ts": 1778808611,
+     "last_ts": 1778808611
+    }
+   },
+   "senders": {
+    "0x4a15f6bdefbe6320809fe0d3f087e233e24da2d7": 10,
+    "0x26621f75cecad3501202961e81f74b648f9dce80": 1,
+    "0x72bb40789689fd27c9edc6b2ba6ffcdb2a509afd": 1,
+    "0x8cc5e5e8e2ea561db672f8eb1191336bd5c11bc7": 1
+   },
+   "sender_by_destination": [
+    {
+     "sender": "0x4a15f6bdefbe6320809fe0d3f087e233e24da2d7",
+     "destination": "0xae8224d6439b7bdcc97b97190183acd23c895416",
+     "transactions": 6
+    },
+    {
+     "sender": "0x4a15f6bdefbe6320809fe0d3f087e233e24da2d7",
+     "destination": "0x1a694a09494e214a3be3652e4b343b7b81a73ad7",
+     "transactions": 4
+    },
+    {
+     "sender": "0x26621f75cecad3501202961e81f74b648f9dce80",
+     "destination": "0x40a2accbd92bca938b02010e17a5b8929b49130d",
+     "transactions": 1
+    },
+    {
+     "sender": "0x72bb40789689fd27c9edc6b2ba6ffcdb2a509afd",
+     "destination": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+     "transactions": 1
+    },
+    {
+     "sender": "0x8cc5e5e8e2ea561db672f8eb1191336bd5c11bc7",
+     "destination": "0x1a694a09494e214a3be3652e4b343b7b81a73ad7",
+     "transactions": 1
+    }
+   ]
+  }
+ ],
+ "paired_windows": [
+  {
+   "label": "USDT Ethereum Submission->Execution",
+   "n": 3109,
+   "median_s": 14184.0,
+   "p25_s": 3120.0,
+   "p75_s": 62616.0,
+   "p90_s": 1288552.6,
+   "max_s": 58572252.0,
+   "share_under_60s": 0.03859761981344484,
+   "share_over_24h": 0.2167899646188485,
+   "same_block_share": 0.03827597298166613
+  },
+  {
+   "label": "USDT Tron Submission->Execution",
+   "n": 8273,
+   "median_s": 4878.0,
+   "p25_s": 651.0,
+   "p75_s": 25041.0,
+   "p90_s": 130127.4,
+   "max_s": 5034426.0,
+   "share_under_60s": 0.018010395261694668,
+   "share_over_24h": 0.14311616100568114,
+   "same_block_share": null
+  }
+ ],
+ "freeze_registry_owners": [
+  {
+   "key": "USDY",
+   "registry": "USDY-blocklist",
+   "address": "0xd8c8174691d936e2c80114ec449037b13421b0a8",
+   "event": "OwnershipTransferred(address,address)",
+   "logs": 4,
+   "logs_complete": true,
+   "logs_to_block": 25940896,
+   "later_events_to_pinned_block": 0,
+   "owner_at_read_block": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+   "periods": [
+    {
+     "owner": "0x05b137452a3531d2611616db1a797e7b0177b2e7",
+     "from_block": 17671270,
+     "from_utc": "2023-07-11T15:29:47Z",
+     "until_block": 17671706,
+     "transaction": "0xbd31cd2bc4737a59366cf2cee12b57b4fe917d5795624d8f22ebeb26a6b05de0",
+     "is_contract": false,
+     "kind": "EOA",
+     "contract_name": null,
+     "threshold": "not applicable: externally owned account",
+     "signers": "not applicable: externally owned account",
+     "configuration_read_at_block": 25941326,
+     "freeze_transactions": 0,
+     "freeze_addresses": 0,
+     "freeze_transactions_sent_to_owner": 0,
+     "destinations": {}
+    },
+    {
+     "owner": "0x1a694a09494e214a3be3652e4b343b7b81a73ad7",
+     "from_block": 17671706,
+     "from_utc": "2023-07-11T16:58:23Z",
+     "until_block": 22976446,
+     "transaction": "0x83e03a31ad4a30fb15258268a3df8f28a88f30ca25c9f8179544591cc6825e11",
+     "is_contract": true,
+     "kind": "Gnosis Safe (off-chain signatures)",
+     "contract_name": "GnosisSafeProxy",
+     "threshold": 4,
+     "signers": 7,
+     "configuration_read_at_block": 25941326,
+     "freeze_transactions": 6,
+     "freeze_addresses": 98,
+     "freeze_transactions_sent_to_owner": 5,
+     "destinations": {
+      "0x1a694a09494e214a3be3652e4b343b7b81a73ad7": 5,
+      "0x40a2accbd92bca938b02010e17a5b8929b49130d": 1
+     }
+    },
+    {
+     "owner": "0xae8224d6439b7bdcc97b97190183acd23c895416",
+     "from_block": 22976446,
+     "from_utc": "2025-07-22T18:16:35Z",
+     "until_block": 24550322,
+     "transaction": "0x7f9538300d1d1c59b84627ac3157b8491643f173da41908f0a7cf91b493f4f51",
+     "is_contract": true,
+     "kind": "Gnosis Safe (off-chain signatures)",
+     "contract_name": "SafeProxy",
+     "threshold": 2,
+     "signers": 6,
+     "configuration_read_at_block": 25941326,
+     "freeze_transactions": 6,
+     "freeze_addresses": 7,
+     "freeze_transactions_sent_to_owner": 6,
+     "destinations": {
+      "0xae8224d6439b7bdcc97b97190183acd23c895416": 6
+     }
+    },
+    {
+     "owner": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+     "from_block": 24550322,
+     "from_utc": "2026-02-27T19:20:59Z",
+     "until_block": null,
+     "transaction": "0x32495e075591bc04672b4f1009464c857df1a545423f129d9518c7a769f2f853",
+     "is_contract": true,
+     "kind": "Gnosis Safe (off-chain signatures)",
+     "contract_name": "SafeProxy",
+     "threshold": 1,
+     "signers": 2,
+     "configuration_read_at_block": 25941326,
+     "freeze_transactions": 1,
+     "freeze_addresses": 1,
+     "freeze_transactions_sent_to_owner": 1,
+     "destinations": {
+      "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": 1
+     }
+    }
+   ],
+   "freeze_transactions": 13,
+   "freeze_transactions_sent_to_gate_at_read_block": 1,
+   "freeze_transactions_under_earlier_owners": 12,
+   "statement": "gate at the read block 1-of-2; 1 of 13 freeze transactions were sent to it; 12 were sent under earlier owners"
+  }
+ ]
+}

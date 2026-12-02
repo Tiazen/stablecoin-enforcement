@@ -1,0 +1,1487 @@
+{
+ "artefacts": {
+  "data/authority/tron_source": {
+   "digest": "c3b3375709a3e453",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "data/eth_balance_at_freeze.csv": {
+   "digest": "4d4f3661a216d3bc",
+   "generator": "scripts/balance_at_freeze.py",
+   "recorded_utc": "2026-12-02T09:05:13+00:00",
+   "upstream": {
+    "data/balance_at_freeze/eth_rpc.jsonl.gz": "cadc4bb134ba4465",
+    "data/balance_at_freeze/tron_events_after_snapshot.csv": "ff40593a00efda93",
+    "data/balance_at_freeze/tron_events_after_snapshot.json": "907655c58971118d",
+    "data/balance_at_freeze/tron_head.jsonl.gz": "6ae0016e1e3dd03e",
+    "data/balance_at_freeze/tron_history.csv": "3c9381527e304853",
+    "data/balance_at_freeze/tron_history_at_destroy.csv": "467660537be314c2",
+    "data/balance_at_freeze/tron_history_meta.json": "f684ac69f50221fd",
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "data/tron_history_completeness.csv": "c41fb50baef4f88d",
+    "data/tron_history_differences.csv": "634c09f56b051aaf",
+    "data/tron_later_inflows.csv": "6ed059259ea22f86",
+    "data/tron_later_inflows_status.csv": "5883388014ccec3e",
+    "scripts/balance_at_freeze.py": "7e588bf7cdae417e",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc",
+    "scripts/fetch_balances_at_freeze.py": "3b51e2198da7c5ee"
+   }
+  },
+  "data/eth_submission_calls.csv": {
+   "digest": "fa3f0e27f7d325fc",
+   "generator": "scripts/fetch_submission_calls.py",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "scripts/fetch_submission_calls.py": "817294787c14357b"
+   }
+  },
+  "data/submission_calls_fetch_status.json": {
+   "digest": "3196ad2d6b96bb2a",
+   "generator": "scripts/fetch_submission_calls.py",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "scripts/fetch_submission_calls.py": "817294787c14357b"
+   }
+  },
+  "data/token_events_outside_wallet.csv": {
+   "digest": "a0022af2cfef1c4c",
+   "generator": "scripts/fetch_submission_calls.py",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "scripts/fetch_submission_calls.py": "817294787c14357b"
+   }
+  },
+  "data/token_owner_calls_before_wallet.csv": {
+   "digest": "998c12bcd50dca83",
+   "generator": "scripts/fetch_submission_calls.py",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "scripts/fetch_submission_calls.py": "817294787c14357b"
+   }
+  },
+  "data/tron_balance_at_freeze.csv": {
+   "digest": "dbc1d8615ae018b5",
+   "generator": "scripts/balance_at_freeze.py",
+   "recorded_utc": "2026-12-02T09:05:13+00:00",
+   "upstream": {
+    "data/balance_at_freeze/eth_rpc.jsonl.gz": "cadc4bb134ba4465",
+    "data/balance_at_freeze/tron_events_after_snapshot.csv": "ff40593a00efda93",
+    "data/balance_at_freeze/tron_events_after_snapshot.json": "907655c58971118d",
+    "data/balance_at_freeze/tron_head.jsonl.gz": "6ae0016e1e3dd03e",
+    "data/balance_at_freeze/tron_history.csv": "3c9381527e304853",
+    "data/balance_at_freeze/tron_history_at_destroy.csv": "467660537be314c2",
+    "data/balance_at_freeze/tron_history_meta.json": "f684ac69f50221fd",
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "data/tron_history_completeness.csv": "c41fb50baef4f88d",
+    "data/tron_history_differences.csv": "634c09f56b051aaf",
+    "data/tron_later_inflows.csv": "6ed059259ea22f86",
+    "data/tron_later_inflows_status.csv": "5883388014ccec3e",
+    "scripts/balance_at_freeze.py": "7e588bf7cdae417e",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc",
+    "scripts/fetch_balances_at_freeze.py": "3b51e2198da7c5ee"
+   }
+  },
+  "data/tron_submission_calls.csv": {
+   "digest": "883dd26c5e7369b6",
+   "generator": "scripts/fetch_submission_calls.py",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "scripts/fetch_submission_calls.py": "817294787c14357b"
+   }
+  },
+  "latex/figures/rolling-scores.tex": {
+   "digest": "a023f9227a79e104",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/generated-results.tex": {
+   "digest": "339cb1e781fd8d3d",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/supp-model-specification.tex": {
+   "digest": "53a15f39d901bc70",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-atstake.tex": {
+   "digest": "cfba9f8b3195e071",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-bysize.tex": {
+   "digest": "27a690d2dc6087d5",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-calibration.tex": {
+   "digest": "959da2756a944355",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-calltype.tex": {
+   "digest": "b3a200875dbd5753",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-cohorts.tex": {
+   "digest": "29d18a28e1254796",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-gaps.tex": {
+   "digest": "73b498aa24ebc4d8",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-lifecycle.tex": {
+   "digest": "f2f5a8cf08060cea",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-outflows.tex": {
+   "digest": "0a30a5a4290c8a53",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-periods.tex": {
+   "digest": "d73190526f49464d",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-sixmodel.tex": {
+   "digest": "3db8fac8109b153f",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-authority-matrix.tex": {
+   "digest": "3bc4fd6ac40c54a1",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-bitok-windows.tex": {
+   "digest": "ebe914e59a2f9c48",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-blocksec-differences.tex": {
+   "digest": "fc86ae67400141de",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-bysize-blocks.tex": {
+   "digest": "87e66d02719a674b",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-calltype-periods.tex": {
+   "digest": "fe6ea3fee2fccf8a",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-cohort-tests.tex": {
+   "digest": "44a66b36449449d2",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-decomposition.tex": {
+   "digest": "90c1e0afb4258c80",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-fit-resolution.tex": {
+   "digest": "4d8838a5a4f8fb4a",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-models.tex": {
+   "digest": "52a6133e6e9e301c",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-native-rolling.tex": {
+   "digest": "6e2ba90e1da2f153",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-refit-eth.tex": {
+   "digest": "006ccfb62258ba56",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-refit-tron.tex": {
+   "digest": "939ecdb03984a8fa",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-supp-tron-write-sites.tex": {
+   "digest": "5314fb80c5aceb65",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-transfer-gates.tex": {
+   "digest": "7c3aaadc4278ff43",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-validation.tex": {
+   "digest": "45a9859dab3580f0",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-windows-year.tex": {
+   "digest": "8d4354202d46df20",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "latex/table-workflows.tex": {
+   "digest": "dcf84c13b07dd325",
+   "generator": "scripts/make_paper_assets.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/external_validation.json": "b8a686d606db58b1",
+    "results/lifecycle_by_cohort.json": "715ba41bbb11757d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/make_paper_assets.py": "dbe5f0c137fa6a10"
+   }
+  },
+  "results/approval_signers.csv": {
+   "digest": "bf84d319e2c76f26",
+   "generator": "scripts/approval_model.py --stage estimate --timing-only",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/outputs.json": "5beab9d34662d09e",
+    "scripts/approval_model.py": "5fe2059c5dca952b"
+   }
+  },
+  "results/authority_pinned_reads.json": {
+   "digest": "6450e78a8584a0a9",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/balance_at_freeze.json": {
+   "digest": "23d59cfe02273df5",
+   "generator": "scripts/balance_at_freeze.py",
+   "recorded_utc": "2026-12-02T09:05:13+00:00",
+   "upstream": {
+    "data/balance_at_freeze/eth_rpc.jsonl.gz": "cadc4bb134ba4465",
+    "data/balance_at_freeze/tron_events_after_snapshot.csv": "ff40593a00efda93",
+    "data/balance_at_freeze/tron_events_after_snapshot.json": "907655c58971118d",
+    "data/balance_at_freeze/tron_head.jsonl.gz": "6ae0016e1e3dd03e",
+    "data/balance_at_freeze/tron_history.csv": "3c9381527e304853",
+    "data/balance_at_freeze/tron_history_at_destroy.csv": "467660537be314c2",
+    "data/balance_at_freeze/tron_history_meta.json": "f684ac69f50221fd",
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "data/tron_history_completeness.csv": "c41fb50baef4f88d",
+    "data/tron_history_differences.csv": "634c09f56b051aaf",
+    "data/tron_later_inflows.csv": "6ed059259ea22f86",
+    "data/tron_later_inflows_status.csv": "5883388014ccec3e",
+    "scripts/balance_at_freeze.py": "7e588bf7cdae417e",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc",
+    "scripts/fetch_balances_at_freeze.py": "3b51e2198da7c5ee"
+   }
+  },
+  "results/balance_at_freeze.md": {
+   "digest": "b6d90578aeb75df6",
+   "generator": "scripts/balance_at_freeze.py",
+   "recorded_utc": "2026-12-02T09:05:13+00:00",
+   "upstream": {
+    "data/balance_at_freeze/eth_rpc.jsonl.gz": "cadc4bb134ba4465",
+    "data/balance_at_freeze/tron_events_after_snapshot.csv": "ff40593a00efda93",
+    "data/balance_at_freeze/tron_events_after_snapshot.json": "907655c58971118d",
+    "data/balance_at_freeze/tron_head.jsonl.gz": "6ae0016e1e3dd03e",
+    "data/balance_at_freeze/tron_history.csv": "3c9381527e304853",
+    "data/balance_at_freeze/tron_history_at_destroy.csv": "467660537be314c2",
+    "data/balance_at_freeze/tron_history_meta.json": "f684ac69f50221fd",
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "data/tron_history_completeness.csv": "c41fb50baef4f88d",
+    "data/tron_history_differences.csv": "634c09f56b051aaf",
+    "data/tron_later_inflows.csv": "6ed059259ea22f86",
+    "data/tron_later_inflows_status.csv": "5883388014ccec3e",
+    "scripts/balance_at_freeze.py": "7e588bf7cdae417e",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc",
+    "scripts/fetch_balances_at_freeze.py": "3b51e2198da7c5ee"
+   }
+  },
+  "results/coalition_audit.json": {
+   "digest": "6596f1b682e32632",
+   "generator": "scripts/coalition_audit.py",
+   "recorded_utc": "2026-12-02T09:05:13+00:00",
+   "upstream": {
+    "data/authority/tron_source": "c3b3375709a3e453",
+    "data/terms/snapshots.json": "dd931b299b3be8cf",
+    "latex/references.bib": "d0b387b99adb59f4",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/cross_issuer.md": "8610865d005ecf30",
+    "results/cross_issuer_aux.json": "4c9ae685e91060bb",
+    "results/cross_issuer_survey.json": "a56f275a08d10be4",
+    "results/cross_issuer_tron.json": "92961c1655dd3042",
+    "results/cross_issuer_windows.json": "ae586016c7270e9b",
+    "scripts/coalition_audit.py": "8413d84c7ff184b5"
+   }
+  },
+  "results/contribution_summary.json": {
+   "digest": "72a0e7d619e7ee8e",
+   "generator": "scripts/contribution_summary.py",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/cross_issuer_aux.json": "4c9ae685e91060bb",
+    "results/cross_issuer_survey.json": "a56f275a08d10be4",
+    "results/cross_issuer_windows.json": "ae586016c7270e9b",
+    "results/lifecycle_cohort_ethereum.csv": "210b6410a3eb44c9",
+    "results/lifecycle_cohort_tron.csv": "110ee0287533b657",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/logs": "f5cbe324555736e3",
+    "scripts/contribution_summary.py": "7901f2acdeafe6c4",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/cross_issuer_aux.json": {
+   "digest": "4c9ae685e91060bb",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/cross_issuer_survey.json": {
+   "digest": "a56f275a08d10be4",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/cross_issuer_tron.json": {
+   "digest": "92961c1655dd3042",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/cross_issuer_windows.json": {
+   "digest": "ae586016c7270e9b",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/eth_burn_latency.csv": {
+   "digest": "46ade67230d683ef",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/eth_coverage_gap_recovered.csv": {
+   "digest": "baa77c3966a30e98",
+   "generator": "scripts/analyse_coverage_gap.py",
+   "recorded_utc": "2026-09-10T14:22:30+00:00",
+   "upstream": {
+    "data/eth_coverage_gap_history.ndjson": "fdcb3f454a246a81",
+    "data/eth_coverage_gap_status.csv": "f86da7c47b4b6b46",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/eth_coverage_gap.csv": "3caa712654f1f8ac"
+   }
+  },
+  "results/eth_coverage_gap_recovered.json": {
+   "digest": "edfe1dd95b3d4b02",
+   "generator": "scripts/analyse_coverage_gap.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_coverage_gap_history.ndjson": "fdcb3f454a246a81",
+    "data/eth_coverage_gap_status.csv": "f86da7c47b4b6b46",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/eth_coverage_gap.csv": "3caa712654f1f8ac"
+   }
+  },
+  "results/eth_unban_latency.csv": {
+   "digest": "4da4ee14c3878bab",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/eth_windows_derived.csv": {
+   "digest": "6b5c2a5d46824ce4",
+   "generator": "scripts/derive_eth_windows.py",
+   "recorded_utc": "2026-09-10T14:22:30+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca"
+   }
+  },
+  "results/exact_outflows.json": {
+   "digest": "e5fc8c0c9b2d308d",
+   "generator": "scripts/exact_outflows.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_coverage_gap_history.ndjson": "fdcb3f454a246a81",
+    "data/eth_histories": "c7e4bc7d33d197a6",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/exact_outflows_tronscan.csv": "42eabb1a50a78cb2",
+    "data/exact_outflows_tronscan_status.csv": "aeaa4f22c81f7eed",
+    "data/tron_drain_transfers.csv": "cbff145ff02b8b81",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_classified.json": "4a97f0ba380c3d45",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "results/eth_coverage_gap_recovered.csv": "baa77c3966a30e98",
+    "results/eth_coverage_gap_recovered.json": "edfe1dd95b3d4b02",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/eth_histories.py": "38fbd07d4d00ce71",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc"
+   }
+  },
+  "results/exact_outflows.md": {
+   "digest": "bd7b624e1fe7457d",
+   "generator": "scripts/exact_outflows.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_coverage_gap_history.ndjson": "fdcb3f454a246a81",
+    "data/eth_histories": "c7e4bc7d33d197a6",
+    "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3",
+    "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a",
+    "data/exact_outflows_tron.csv": "8fd5a0bb820cb179",
+    "data/exact_outflows_tronscan.csv": "42eabb1a50a78cb2",
+    "data/exact_outflows_tronscan_status.csv": "aeaa4f22c81f7eed",
+    "data/tron_drain_transfers.csv": "cbff145ff02b8b81",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_classified.json": "4a97f0ba380c3d45",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "results/eth_coverage_gap_recovered.csv": "baa77c3966a30e98",
+    "results/eth_coverage_gap_recovered.json": "edfe1dd95b3d4b02",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/eth_histories.py": "38fbd07d4d00ce71",
+    "scripts/exact_outflows.py": "d5c76122081a3dfc"
+   }
+  },
+  "results/external_validation.json": {
+   "digest": "b8a686d606db58b1",
+   "generator": "scripts/external_validation.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external": "ef32982955a9bd9e",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/outputs.json": "5beab9d34662d09e",
+    "scripts/external_validation.py": "838f52707ccecadd"
+   }
+  },
+  "results/external_validation.md": {
+   "digest": "8ea4c8feadf82a17",
+   "generator": "scripts/external_validation.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/external": "ef32982955a9bd9e",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/outputs.json": "5beab9d34662d09e",
+    "scripts/external_validation.py": "838f52707ccecadd"
+   }
+  },
+  "results/independent_agreement.json": {
+   "digest": "4122f4c14c46bbd6",
+   "generator": "scripts/compare_independent.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_histories": "c7e4bc7d33d197a6",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/compare_eth_export.py": "1e542dd9e8129cf4",
+    "scripts/compare_independent.py": "ea63ed9fa327e24b",
+    "scripts/eth_histories.py": "38fbd07d4d00ce71"
+   }
+  },
+  "results/independent_agreement.md": {
+   "digest": "a67f0736928274f3",
+   "generator": "scripts/compare_independent.py",
+   "recorded_utc": "2026-12-02T09:31:54+00:00",
+   "upstream": {
+    "data/eth_histories": "c7e4bc7d33d197a6",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/authority_pinned_reads.json": "6450e78a8584a0a9",
+    "results/coalition_audit.json": "6596f1b682e32632",
+    "results/contribution_summary.json": "72a0e7d619e7ee8e",
+    "results/exact_outflows.json": "e5fc8c0c9b2d308d",
+    "results/lifecycle_survival.json": "3e7113d51ccf46b7",
+    "results/outputs.json": "5beab9d34662d09e",
+    "results/timing_model.json": "4fb98ee606782145",
+    "results/timing_robustness.json": "f78d4a2674aa3eb5",
+    "scripts/compare_eth_export.py": "1e542dd9e8129cf4",
+    "scripts/compare_independent.py": "ea63ed9fa327e24b",
+    "scripts/eth_histories.py": "38fbd07d4d00ce71"
+   }
+  },
+  "results/lifecycle_by_cohort.json": {
+   "digest": "715ba41bbb11757d",
+   "generator": "scripts/lifecycle_survival.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/lifecycle_snapshot": "fe1514b942b30fd3",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501"
+   }
+  },
+  "results/lifecycle_cohort_ethereum.csv": {
+   "digest": "210b6410a3eb44c9",
+   "generator": "scripts/lifecycle_survival.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/lifecycle_snapshot": "fe1514b942b30fd3",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501"
+   }
+  },
+  "results/lifecycle_cohort_tron.csv": {
+   "digest": "110ee0287533b657",
+   "generator": "scripts/lifecycle_survival.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/lifecycle_snapshot": "fe1514b942b30fd3",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501"
+   }
+  },
+  "results/lifecycle_survival.json": {
+   "digest": "3e7113d51ccf46b7",
+   "generator": "scripts/lifecycle_survival.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/lifecycle_snapshot": "fe1514b942b30fd3",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501"
+   }
+  },
+  "results/lifecycle_survival.md": {
+   "digest": "dbfad6b92decc6ca",
+   "generator": "scripts/lifecycle_survival.py",
+   "recorded_utc": "2026-12-01T18:29:28+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/lifecycle_snapshot": "fe1514b942b30fd3",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_blacklist_tx_index.csv": "d74dc91a137df097",
+    "results/balance_at_freeze.json": "23d59cfe02273df5",
+    "results/drain_classified_eth.csv": "d14ba25bf1b3f921",
+    "results/drain_classified_tron.csv": "2c1aa82de28d0330",
+    "scripts/lifecycle_order.py": "8b0758e6eb18a1ee",
+    "scripts/lifecycle_survival.py": "fa62d8b561c16501"
+   }
+  },
+  "results/logs": {
+   "digest": "f5cbe324555736e3",
+   "generator": "scripts/survey_issuers.py --offline, then --aux, --windows and --tron",
+   "recorded_utc": "2026-12-02T00:56:51+00:00",
+   "upstream": {
+    "data/authority/pinned": "a680a88327d6432d",
+    "data/authority/unpinned_capture": "5835a4f5995c0549",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tx_cache.json": "69dfa2caddbda886",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "scripts/survey_issuers.py": "01383533b5492b52"
+   }
+  },
+  "results/outputs.json": {
+   "digest": "5beab9d34662d09e",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/table_gradient.csv": {
+   "digest": "43effe6c13f863a9",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/table_lifecycle.csv": {
+   "digest": "b6155e6724cbfabd",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/table_lifecycle_by_year.csv": {
+   "digest": "12b40d2a1d937d36",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/table_windows.csv": {
+   "digest": "1b80178559a4a4fb",
+   "generator": "scripts/make_outputs.py",
+   "recorded_utc": "2026-11-30T00:09:13+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de558",
+    "results/drain_summary.json": "0783fea086ee5c21",
+    "results/drain_tron_final.csv": "3cea2cc68edf71ed",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/tron_windows_derived.csv": "7c2c8bd694a705aa"
+   }
+  },
+  "results/timing_model.json": {
+   "digest": "4fb98ee606782145",
+   "generator": "scripts/approval_model.py --stage estimate --timing-only",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/outputs.json": "5beab9d34662d09e",
+    "scripts/approval_model.py": "5fe2059c5dca952b"
+   }
+  },
+  "results/timing_model.md": {
+   "digest": "3bdb6375f8fd1a61",
+   "generator": "scripts/approval_model.py --stage estimate --timing-only",
+   "recorded_utc": "2026-12-01T11:33:14+00:00",
+   "upstream": {
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4",
+    "results/outputs.json": "5beab9d34662d09e",
+    "scripts/approval_model.py": "5fe2059c5dca952b"
+   }
+  },
+  "results/timing_robustness.json": {
+   "digest": "f78d4a2674aa3eb5",
+   "generator": "scripts/timing_robustness.py",
+   "recorded_utc": "2026-12-01T17:43:51+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/eth_submission_calls.csv": "fa3f0e27f7d325fc",
+    "data/token_events_outside_wallet.csv": "a0022af2cfef1c4c",
+    "data/token_owner_calls_before_wallet.csv": "998c12bcd50dca83",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tron_submission_calls.csv": "883dd26c5e7369b6",
+    "scripts/approval_model.py": "5fe2059c5dca952b",
+    "scripts/timing_robustness.py": "c05d936267eb2ced"
+   }
+  },
+  "results/timing_robustness.md": {
+   "digest": "5b5556fd531be344",
+   "generator": "scripts/timing_robustness.py",
+   "recorded_utc": "2026-12-01T17:43:51+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/eth_submission_calls.csv": "fa3f0e27f7d325fc",
+    "data/token_events_outside_wallet.csv": "a0022af2cfef1c4c",
+    "data/token_owner_calls_before_wallet.csv": "998c12bcd50dca83",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tron_submission_calls.csv": "883dd26c5e7369b6",
+    "scripts/approval_model.py": "5fe2059c5dca952b",
+    "scripts/timing_robustness.py": "c05d936267eb2ced"
+   }
+  },
+  "results/timing_robustness_periods.csv": {
+   "digest": "165caf70ba02845c",
+   "generator": "scripts/timing_robustness.py",
+   "recorded_utc": "2026-12-01T17:43:51+00:00",
+   "upstream": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1f",
+    "data/eth_destroyed.csv": "8eef5453400ba85a",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca",
+    "data/eth_removed.csv": "d651bb98f8cc4380",
+    "data/eth_submission_calls.csv": "fa3f0e27f7d325fc",
+    "data/token_events_outside_wallet.csv": "a0022af2cfef1c4c",
+    "data/token_owner_calls_before_wallet.csv": "998c12bcd50dca83",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451d",
+    "data/tron_multisig_confirmations.csv": "ca1ac41009c7a7b9",
+    "data/tron_multisig_events.csv": "a483773cac4b699e",
+    "data/tron_submission_calls.csv": "883dd26c5e7369b6",
+    "scripts/approval_model.py": "5fe2059c5dca952b",
+    "scripts/timing_robustness.py": "c05d936267eb2ced"
+   }
+  }
+ },
+ "note": "digest of each artefact and of every upstream as it stood when the artefact was last generated; sha256 truncated to 16 hex characters, as in results/MANIFEST.md"
+}

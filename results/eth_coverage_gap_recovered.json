@@ -1,0 +1,82 @@
+{
+ "uncovered_freezes": 563,
+ "distinct_addresses": 560,
+ "addresses_with_any_usdt_history": 404,
+ "addresses_with_no_usdt_history_ever": 156,
+ "freeze_observations_with_usdt_history": 406,
+ "freeze_observations_without_usdt_history": 157,
+ "recovery": {
+  "attempted": 560,
+  "failed": 0,
+  "truncated": 0,
+  "request_rows": 1000,
+  "histories_filling_one_request": 32
+ },
+ "covered_freezes": 2546,
+ "covered_drained": 99,
+ "drained_uncovered": 16,
+ "share_covered": 0.038884524744697564,
+ "share_uncovered": 0.028419182948490232,
+ "share_population": 0.0369893856545513,
+ "covered_minus_population_pp": 0.18951390901462625,
+ "no_assumption_bounds_before_recovery": {
+  "lower": 0.031843036346091994,
+  "upper": 0.212930202637504,
+  "width": 0.18108716629141203,
+  "n_total": 3109,
+  "assumption": "Treats original covered histories as complete; ignores their caps."
+ },
+ "cap_aware_bounds_before_recovery": {
+  "lower": 0.031843036346091994,
+  "upper": 0.2257960759086523,
+  "width": 0.1939530395625603,
+  "n_total": 3109
+ },
+ "mechanism_test": {
+  "scope": "recovered subset only; descriptive, not a causal mechanism test",
+  "share_uncovered_released": 0.03498542274052478,
+  "n_uncovered_released": 343,
+  "share_uncovered_not_released": 0.01818181818181818,
+  "n_uncovered_not_released": 220,
+  "released_drain_more": true
+ },
+ "balance_recovered": {
+  "aggregate_at_submission_usd": 504071767.281183,
+  "freezes_with_balance_over_1usd": 349,
+  "aggregate_in_window_outflow_usd": 37762746.422213
+ },
+ "drained_uncovered_detail": {
+  "released": 12,
+  "burned": 1
+ },
+ "outflow_summary": {
+  "covered_subset": {
+   "freezes": 2546,
+   "movers": 99,
+   "observed_gross_outflow_usd": 50784291.865391
+  },
+  "recovered_subset": {
+   "freezes": 563,
+   "movers": 16,
+   "observed_gross_outflow_usd": 37762746.422213
+  },
+  "combined_observed": {
+   "freezes": 3109,
+   "movers": 115,
+   "observed_gross_outflow_usd": 88547038.287604,
+   "observed_mover_share": 0.0369893856545513
+  },
+  "rich_classes_scope": "original covered subset only; recovered rows not classified",
+  "covered_lower_bound_histories": 40,
+  "capped_rows_with_unknown_mover_status": 40,
+  "incidence_bounds_after_recovery": {
+   "lower": 0.0369893856545513,
+   "upper": 0.04985525892569958,
+   "width": 0.012865873271148279,
+   "n_total": 3109,
+   "scope": "Conditional on the two stated interval conventions; capped zero-observed-flow rows may hide outflows."
+  },
+  "boundary_caveat": "Covered rows use submit_block < block <= exec_block; recovered rows use submit_ts < timestamp <= exec_ts. Recovered source lacks block/log ordering. Counts and gross are observed under these conventions, not exact evasion or unique principal.",
+  "coverage_caveat": "Original covered histories marked lower_bound remain capped; recovering previously absent histories does not repair those caps."
+ }
+}

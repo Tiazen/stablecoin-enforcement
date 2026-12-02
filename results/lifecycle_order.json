@@ -1,0 +1,69 @@
+{
+ "snapshot": 1788904221,
+ "ethereum": {
+  "ties": {
+   "events": 4732,
+   "distinct_ts": 3901,
+   "ts_values_with_multiple_events": 425,
+   "events_sharing_a_ts": 1256,
+   "same_address_same_ts_groups": 17,
+   "same_address_same_ts_kinds": {
+    "add+des": 17
+   },
+   "chain_order_contradicting_contract_precedence": 0,
+   "unresolved_intra_block_ties": 0
+  },
+  "ts_keyed_losses": {
+   "release": {
+    "events": 347,
+    "dropped_same_ts": 0,
+    "hidden_by_min": 1
+   },
+   "destruction": {
+    "events": 1276,
+    "dropped_same_ts": 17,
+    "hidden_by_min": 0
+   }
+  },
+  "cohort": {
+   "addresses": 3099,
+   "released": 335,
+   "destroyed": 1179,
+   "censored": 1585,
+   "exits_at_day_zero": 17
+  }
+ },
+ "tron": {
+  "ties": {
+   "events": 10442,
+   "distinct_ts": 8442,
+   "ts_values_with_multiple_events": 1360,
+   "events_sharing_a_ts": 3360,
+   "same_address_same_ts_groups": 2,
+   "same_address_same_ts_kinds": {
+    "add+des": 2
+   },
+   "chain_order_contradicting_contract_precedence": 0,
+   "unresolved_intra_block_ties": 0
+  },
+  "ts_keyed_losses": {
+   "release": {
+    "events": 966,
+    "dropped_same_ts": 0,
+    "hidden_by_min": 0
+   },
+   "destruction": {
+    "events": 1174,
+    "dropped_same_ts": 2,
+    "hidden_by_min": 0
+   }
+  },
+  "cohort": {
+   "addresses": 8272,
+   "released": 964,
+   "destroyed": 1129,
+   "censored": 6179,
+   "exits_at_day_zero": 2
+  }
+ }
+}

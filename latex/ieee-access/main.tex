@@ -1,0 +1,75 @@
+% IEEE Access variant. Build with scripts/build_ieee_access.py.
+% The publisher class, fonts and graphics are extracted unchanged from its archive.
+% The class defines a publication-year setter named \year. PGF needs TeX's
+% numeric primitive of that name; preserve both without editing the class.
+\let\TeXyear\year
+\documentclass{ieeeaccess}
+\let\AccessPublicationYear\year
+\let\year\TeXyear
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{cite,amsmath,amssymb,amsfonts,amsthm}
+\usepackage{booktabs,array,xurl,graphicx,stfloats,tikz,pgfplots,etoolbox}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\hypersetup{pdftitle={Measuring Stablecoin Enforcement: Authority, Approval Performance and Post-Freeze Outcomes},pdfauthor={Artem Barger, Georgi Danilov, Vladimir Gorgadze and Nezer J. Zaidenberg}}
+% PGF loads xcolor; restate the template's identical CMYK colour in its syntax.
+\definecolor{accessblue}{cmyk}{1,0.3,0,0.2}
+\definecolor{greycolor}{cmyk}{0,0,0,0.8}
+\definecolor{grey}{cmyk}{0,0,0,0.1}
+\definecolor{black}{cmyk}{0,0,0,1}
+\makeatletter
+\input{t1pcr.fd}
+\makeatother
+\DeclareFontShape{T1}{pcr}{n}{n}{<->ssub*pcr/m/n}{}
+\hyphenation{de-cen-tral-i-sa-tion}
+% The class aliases abstractwidth to titlewidth, then prints a bullet and gap
+% outside that shared width. Give the text an independent, correctly inset box.
+\newlength{\accessabstracttextwidth}
+\setlength{\accessabstracttextwidth}{\dimexpr\titlewidth-5pt-1.5mm\relax}
+\let\abstractwidth\accessabstracttextwidth
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\definecolor{navy}{RGB}{30,58,95}
+\definecolor{accent}{RGB}{185,50,40}
+\input{generated-results}
+
+% Submission-only metadata adaptation: retain the official geometry and fonts,
+% but do not present the class's sample volume/year or an unassigned DOI as facts.
+\makeatletter
+\patchcmd{\@maketitle}
+  {{\vss\doifont Digital Object Identifier\space\@doi\vss}\vspace*{7.4mm}\par}
+  {}{}{\PackageError{access-submission}{Publisher DOI block changed}{Check the official template.}}
+\newcommand{\submissionfooters}{%
+  \def\@oddfoot{\hbox to \textwidth{\footervolfont Submission manuscript\hfil\footerpagefont\thepage}}%
+  \def\@evenfoot{\hbox to \textwidth{\footerpagefont\thepage\hfil\footervolfont Submission manuscript}}}
+\let\accessoriginalheadings\ps@headings
+\let\accessoriginaltitlepage\ps@titlepage
+\def\ps@headings{\accessoriginalheadings\submissionfooters}
+\def\ps@titlepage{\accessoriginaltitlepage\submissionfooters}
+\makeatother
+\pagestyle{headings}
+
+\begin{document}
+\input{authors}
+\doi{}
+\title{Measuring Stablecoin Enforcement: Authority, Approval Performance and Post-Freeze Outcomes}
+\markboth{Measuring Stablecoin Enforcement}{Measuring Stablecoin Enforcement}
+\input{abstract}
+\begin{keywords}
+Asset freezing, blockchain, governance, multisignature wallets, reproducibility, stablecoins, survival analysis.
+\end{keywords}
+\titlepgskip=-21pt
+\maketitle
+\input{body}
+% The repository address breaks only after a slash; the reference list keeps the default.
+\let\ReferenceUrlBreaks\UrlBreaks\def\UrlBreaks{\do\/}
+\input{availability}
+\let\UrlBreaks\ReferenceUrlBreaks
+\input{acknowledgment}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\input{biographies}
+\EOD
+\vfill
+\end{document}

@@ -1,0 +1,33 @@
+% Bounded source-level example, conditional on the recorded role relationship.
+% Dashed arrows denote enforcement dependencies.
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ font=\fontsize{9}{11}\selectfont,
+ control/.style={draw=navy,rounded corners=2pt,fill=navy!4,
+ align=center,minimum height=11mm,inner sep=4pt},
+ attempt/.style={control,fill=white,text width=3.0cm,minimum height=12mm},
+ action/.style={->,thick,draw=navy},
+ dependency/.style={->,thick,dashed,draw=navy}]
+\node[control,text width=2.2cm] (owners) at (1.3,0)
+ {Recorded quorum\\\USDTGateThreshold{} of \USDTGateOwners{} owners};
+\node[control,text width=2.7cm] (wallet) at (4.65,0)
+ {Owner wallet\\\texttt{isConfirmed}\\then external call};
+\node[control,text width=2.9cm] (token) at (8.3,0)
+ {Token\\\texttt{onlyOwner}\\\texttt{addBlackList(h)}};
+\node[control,text width=2.1cm] (flag) at (11.65,0)
+ {Blacklist entry\\for $h$ is set};
+\node[attempt] (direct) at (15.6,0.85)
+ {\texttt{transfer}\\source $h$ blocked\\before dispatch};
+\node[attempt] (delegated) at (15.6,-0.85)
+ {\texttt{transferFrom}\\source $h$ blocked\\before dispatch};
+\draw[action] (owners) -- (wallet);
+\draw[action] (wallet) -- (token);
+\draw[action] (token) -- (flag);
+\coordinate (branch) at (13.25,0);
+\draw[thick,dashed,navy] (flag.east) -- (branch);
+\draw[dependency] (branch) |- (direct.west);
+\draw[dependency] (branch) |- (delegated.west);
+\node[anchor=north west,align=left,text width=17.0cm,
+ font=\fontsize{9}{10.5}\selectfont] at (0,-1.58)
+ {Solid arrows: authorisation and state write. Dashed arrows: enforcement while the entry remains set.\\
+ Both source checks precede normal or deprecated-token dispatch; authorised removal can clear the entry.};
+\end{tikzpicture}

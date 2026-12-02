@@ -1,0 +1,21 @@
+# Pinned to the interpreter and versions the reported numbers were produced under.
+# Verified on CPython 3.10.6 (macOS arm64). Python >= 3.10 is required: the scripts use
+# structural typing and dict-ordering assumptions introduced there.
+#
+#   python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+#
+# Core analysis — needed by every stage of scripts/run_all.sh
+pandas==2.2.2
+numpy==1.24.3
+matplotlib==3.6.3
+
+# Statistical tests and distributions used by the analysis scripts
+scipy==1.14.0
+
+# scripts/survey_issuers.py only: keccak for EIP-1967 slot addressing and ABI selectors,
+# base58check for Tron address conversion.
+pycryptodome==3.21.0
+base58==2.1.1
+
+# scripts/lifecycle_survival.py: Aalen-Johansen cross-check of the analytic incidence intervals.
+lifelines==0.30.0

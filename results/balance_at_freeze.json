@@ -1,0 +1,3103 @@
+{
+ "definitions": {
+  "window": "as in results/exact_outflows.json: strictly after the Submission log of the proposal and strictly before the AddedBlackList log that executes it, compared on (block, transaction index, log index)",
+  "outflow": "sum of the positive-value USDT Transfer logs sent by the frozen address inside the window (results/exact_outflows.json)",
+  "mover": "freeze with a positive in-window outflow",
+  "balance_before_submission": "token balance of the address at the end of the block that precedes the block of the Submission log",
+  "balance_at_execution_block": "token balance of the address at the end of the block that holds the AddedBlackList log",
+  "frozen_balance": "balance_at_execution_block plus any amount destroyed from the address in that block after the AddedBlackList log. Without the second term a freeze destroyed in its own block would read as a freeze of nothing",
+  "funds_at_stake": "outflow + frozen_balance, per freeze",
+  "share_left": "outflow / funds_at_stake; undefined for a freeze with funds_at_stake = 0",
+  "share_left_overall": "sum of outflow / sum of funds_at_stake over the freezes named; among movers both sums run over movers only",
+  "moved_everything": "mover with frozen_balance = 0, i.e. share_left = 1",
+  "variant_balance_before_submission": "outflow / balance_before_submission, the same numerator over the balance held before the proposal",
+  "difference_between_denominators": "funds_at_stake - balance_before_submission = transfers received in the blocks from the submission block to the execution block, less outflows in the submission block ahead of the Submission log, less amounts destroyed in those blocks before the AddedBlackList log. With no inflow during the window the two denominators are equal; an inflow that is sent on inside the window raises funds_at_stake and not balance_before_submission, so the variant can exceed 1",
+  "first_freeze": "the freeze that is the first AddedBlackList event of its address",
+  "raw": "fields ending _raw are integers in base units, 10^-6 USDT; sums are taken in base units and converted once"
+ },
+ "size_classes": {
+  "basis": "frozen_balance of the address's first freeze",
+  "classes": [
+   {
+    "label": "zero",
+    "rule": "frozen_balance = 0"
+   },
+   {
+    "label": "<1e3",
+    "rule": "0 < frozen_balance < 1,000 USDT"
+   },
+   {
+    "label": "1e3-1e5",
+    "rule": "1,000 <= frozen_balance < 100,000 USDT"
+   },
+   {
+    "label": "1e5-1e6",
+    "rule": "100,000 <= frozen_balance < 1,000,000 USDT"
+   },
+   {
+    "label": ">=1e6",
+    "rule": "frozen_balance >= 1,000,000 USDT"
+   }
+  ],
+  "fixed": "The boundaries are round USDT thresholds held as constants of the generator. A class is a function of the frozen balance alone; no release or destruction outcome enters it.",
+  "not_exact": "A freeze without an exact frozen balance has no size_class. Where a lower and an upper bound fall in one class, that class is given apart in size_class_from_bounds."
+ },
+ "exactness": {
+  "exact_archive": "Ethereum: balanceOf read from archive state at the two blocks, the same answer from at least two endpoints",
+  "exact_history": "Tron: the fetch records of the address show a transfer history paged back until the provider returned no further page and forward to the execution block or later; the balance it reconstructs is never negative at the end of any second up to the freeze; and its outflows in the freeze's block range equal the exact outflow logs",
+  "bounded": "Tron: not exact, but bounded. A lower bound is the net flow of a history that reaches forward to the execution block and was cut off at its old end, since the balance at the start of the retained span is not negative; or the balance of a complete history that ends inside the window, less the exact outflows after its end. An upper bound is the amount of the first DestroyedBlackFunds event after the freeze when no RemovedBlackList event lies between: a blacklisted address cannot send, so the balance can only have grown from the freeze to the destruction",
+  "unknown": "Tron: no exact balance, no lower bound above zero and no upper bound"
+ },
+ "method": {
+  "eth": {
+   "contract": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "call": "balanceOf(address)",
+   "endpoints": [
+    "https://eth-mainnet.public.blastapi.io",
+    "https://rpc.mevblocker.io",
+    "https://mainnet.gateway.tenderly.co"
+   ],
+   "rule": "each read and each block header answered identically by at least two endpoints; the header's timestamp equals the timestamp of the event files",
+   "cache": "data/balance_at_freeze/eth_rpc.jsonl.gz"
+  },
+  "tron": {
+   "history_table": "data/balance_at_freeze/tron_history.csv",
+   "built_by": "scripts/fetch_balances_at_freeze.py --tron-histories from the stores named in coverage.tron.history_stores",
+   "merge": "a (transaction, sender, recipient, value) counts as often as the store that holds it most often",
+   "boundaries": "a block timestamp identifies a Tron block, so transfers before the submission block and up to the end of the execution block are selected by timestamp",
+   "head_endpoints": [
+    "https://tron-evm-rpc.publicnode.com",
+    "https://trx.mytokenpocket.vip/jsonrpc"
+   ],
+   "historical_read": "On Tron no historical read was obtained through the documented interface and the tested endpoints: the probes are those of `results/authority_pinned_reads.json` (`.tron.historical_read_probe_summary`), which asked for a contract counter at past blocks. No balance read at a past block was attempted for this artefact; it reads Tron balances at the head only."
+  },
+  "bootstrap": {
+   "replicates": 2000,
+   "first_freeze_block": "freezes are grouped by the block of their address's first freeze"
+  },
+  "reproduction": [
+   "`python3 scripts/balance_at_freeze.py` is offline and deterministic. It reads the files listed under `inputs` and nothing else: the event and outflow CSVs, the four Tron listing CSVs under `data/`, and every file of `data/balance_at_freeze/` except the two Tronscan page caches.",
+   "Neither the generator nor `tests/test_balance_at_freeze.py` reads the Tronscan page caches (`data/balance_at_freeze/tronscan_later_inflows.jsonl.gz`, `data/balance_at_freeze/tronscan_histories.jsonl.gz`) or the Tron history stores; both run in a tree without them.",
+   "`python3 scripts/fetch_balances_at_freeze.py --eth --offline` checks that every Ethereum read is in `data/balance_at_freeze/eth_rpc.jsonl.gz`.",
+   "`python3 scripts/fetch_balances_at_freeze.py --tronscan --offline` rewrites the four Tron listing CSVs from the two page caches. Only this replay needs the page caches; its history comparison also needs the Tron history stores named in `coverage.tron.history_stores`. Where a page cache or the stores are absent, as in a tree that leaves out `tronscan_histories.jsonl.gz`, it says so and leaves the CSVs as they are.",
+   "`--tron-histories` needs the history stores. `--tron-head` reads head state at the time it runs. No read at a past block was obtained on Tron, so its answers were not read again at the same blocks; they are kept in `data/balance_at_freeze/tron_head.jsonl.gz`."
+  ]
+ },
+ "inputs": {
+  "data/exact_outflows_fetch_status.csv": "9e265c383ce7551a104a1d191d5038d84d86c0ce1e7b0b23ceb1f88b8eeceaee",
+  "data/exact_outflows_eth.csv": "8b0a4eb06632ecd3acf9eb749c945f82cde7d4389d72f72e649f05903783916c",
+  "data/exact_outflows_tron.csv": "8fd5a0bb820cb179b72d3553eb0baebb1750efc9944b2435c31d7ee8870a7713",
+  "data/eth_added.csv": "d3e69c5ff4e5bb1fc6aeefdc9854b8fe91f92becba571760d8531e5a3a2deaac",
+  "data/eth_destroyed.csv": "8eef5453400ba85a943ee2d947cd518c5078d8f0ebae3f5a4341feb102b61c3f",
+  "data/eth_removed.csv": "d651bb98f8cc4380db35bb1eb6460f06c40628bed384857e5735c4ff82fda661",
+  "data/tron_blacklist_events.csv": "1ad2ad8edfad451dcfa00efb7cf9ca2d7268df47e9e0b0db79a526ec99b8adca",
+  "data/tron_blacklist_tx_index.csv": "d74dc91a137df0973e9ea8d8c34b71d629b271418fd50b62169ff6262952560f",
+  "data/balance_at_freeze/eth_rpc.jsonl.gz": "cadc4bb134ba4465d17fce7adf92fd2ef73d78d8cb2a966b41e19952d92c8d51",
+  "data/balance_at_freeze/tron_history.csv": "3c9381527e30485302089c06fbe6060ccd667a89836f9500d854d739230011f4",
+  "data/balance_at_freeze/tron_history_at_destroy.csv": "467660537be314c2cc07bb1b24435cb6d5e5a1799409cafefd96101858eca28e",
+  "data/balance_at_freeze/tron_history_meta.json": "f684ac69f50221fddb2895ff14ef839c3a878005d291a3a9eefdf494dd04a119",
+  "data/balance_at_freeze/tron_head.jsonl.gz": "6ae0016e1e3dd03ea761e50333dd5ce105086a7b5b0193e88697298b7bcd79f8",
+  "data/balance_at_freeze/tron_events_after_snapshot.csv": "ff40593a00efda93f634dddd390e40997a7b30f033ccf6bcf0baf38416dcb926",
+  "data/balance_at_freeze/tron_events_after_snapshot.json": "907655c58971118d1154f396efb3804d1d40b9723a1a97baec8cd2d2022ce284",
+  "data/tron_later_inflows.csv": "6ed059259ea22f86b56a0f63f23339f260943a7e10219c3606023dadfb639ed3",
+  "data/tron_later_inflows_status.csv": "5883388014ccec3ee9bce6973b6038790fe22cc4652f296b38d8f8b2075539bc",
+  "data/tron_history_completeness.csv": "c41fb50baef4f88dfdd481fa78aa9bd9f511c74f9999add596612cebb7423940",
+  "data/tron_history_differences.csv": "634c09f56b051aafaddc69a4b48338c6f994f56a732225d513fd41e01119c06f"
+ },
+ "coverage": {
+  "eth": {
+   "paired_freezes": 3109,
+   "paired_freezes_with_both_balances": 3109,
+   "first_freeze_addresses": 3099,
+   "first_freeze_addresses_without_a_paired_proposal": 0,
+   "by_exactness": {
+    "exact_archive": 3109
+   },
+   "reads": {
+    "distinct": 11358,
+    "by_method": {
+     "eth_call": 6217,
+     "eth_getBlockByNumber": 5141
+    },
+    "served_identically_by": {
+     "https://eth-mainnet.public.blastapi.io + https://rpc.mevblocker.io": 11358
+    },
+    "answered_by_fewer_than_two_endpoints": 0,
+    "disagreements": 0,
+    "blocks_with_number_and_hash": 5141,
+    "first_answer_utc": "2026-11-30T11:55:49Z",
+    "last_answer_utc": "2026-11-30T12:07:01Z"
+   }
+  },
+  "tron": {
+   "paired_freezes": 8273,
+   "by_exactness": {
+    "bounded": 57,
+    "exact_history": 8118,
+    "unknown": 98
+   },
+   "first_freeze_addresses": 8272,
+   "first_freeze_addresses_without_a_paired_proposal": 26,
+   "first_freeze_by_exactness": {
+    "bounded": 75,
+    "exact_history": 8093,
+    "unknown": 104
+   },
+   "unpaired_first_freeze_by_exactness": {
+    "bounded": 18,
+    "unknown": 8
+   },
+   "history_flags_of_paired_freezes": {
+    "complete": 8122,
+    "gapped": 7,
+    "none": 6,
+    "truncated": 138
+   },
+   "complete_by_flags_but_not_exact": {
+    "reconstructed balance negative before the freeze": 4
+   },
+   "bounded_by_kind": {
+    "lower: history ending inside the window and upper: later destruction": 6,
+    "lower: truncated history": 44,
+    "lower: truncated history and upper: later destruction": 4,
+    "upper: later destruction": 21
+   },
+   "exact_with_an_empty_history": 843,
+   "exact_coverage": {
+    "all": {
+     "freezes": 8273,
+     "exact": 8118,
+     "exact_share": 0.981264,
+     "outflow_usdt": 169274602.890488,
+     "outflow_of_exact_usdt": 154769752.642903,
+     "outflow_share_of_exact": 0.914312
+    },
+    "movers": {
+     "freezes": 504,
+     "exact": 480,
+     "exact_share": 0.952381,
+     "outflow_usdt": 169274602.890488,
+     "outflow_of_exact_usdt": 154769752.642903,
+     "outflow_share_of_exact": 0.914312
+    },
+    "non_movers": {
+     "freezes": 7769,
+     "exact": 7638,
+     "exact_share": 0.983138,
+     "outflow_usdt": 0.0,
+     "outflow_of_exact_usdt": 0.0,
+     "outflow_share_of_exact": null
+    },
+    "by_window_bucket": [
+     {
+      "bucket": "<1min",
+      "freezes": 149,
+      "exact": 143,
+      "exact_share": 0.959732,
+      "outflow_usdt": 19.575071,
+      "outflow_of_exact_usdt": 0.0,
+      "outflow_share_of_exact": 0.0
+     },
+     {
+      "bucket": "1min-1h",
+      "freezes": 3638,
+      "exact": 3538,
+      "exact_share": 0.972512,
+      "outflow_usdt": 67045391.614304,
+      "outflow_of_exact_usdt": 66467139.432604,
+      "outflow_share_of_exact": 0.991375
+     },
+     {
+      "bucket": "1-24h",
+      "freezes": 3302,
+      "exact": 3267,
+      "exact_share": 0.9894,
+      "outflow_usdt": 93891894.504584,
+      "outflow_of_exact_usdt": 80007073.835484,
+      "outflow_share_of_exact": 0.852119
+     },
+     {
+      "bucket": "1-7d",
+      "freezes": 970,
+      "exact": 962,
+      "exact_share": 0.991753,
+      "outflow_usdt": 8337297.196529,
+      "outflow_of_exact_usdt": 8295539.374815,
+      "outflow_share_of_exact": 0.994991
+     },
+     {
+      "bucket": ">7d",
+      "freezes": 214,
+      "exact": 208,
+      "exact_share": 0.971963,
+      "outflow_usdt": 0.0,
+      "outflow_of_exact_usdt": 0.0,
+      "outflow_share_of_exact": null
+     }
+    ]
+   },
+   "history_stores": {
+    "stores": [
+     {
+      "label": "ident",
+      "transfers": "data/ident_history_tron.ndjson",
+      "status": "data/ident_history_tron_status.csv",
+      "bytes": 1111622158,
+      "sha256": "87b1a39e6884a482eb8453c57db623d2db3aa729fe4251a41b809e8936269b57",
+      "status_sha256": "c64fa44c4cd8710e7fa481778a7001b8dff4dc50a6e0c72c002c0116661708a8",
+      "rows_of_frozen_addresses": 1973978,
+      "frozen_addresses_with_rows": 7256,
+      "stale_rows_dropped": 0
+     },
+     {
+      "label": "deep",
+      "transfers": "data/drain_balance_tron.ndjson",
+      "status": "data/drain_balance_tron_status.csv",
+      "bytes": 475590910,
+      "sha256": "f009ce5670f649c70b3cd6fc4d7100fb0a9863f1490bd52edb6c7123083542c9",
+      "status_sha256": "c6d9ec4349c044d3815d3f973c128d989b4537c409cb283c4a75a412f453584d",
+      "rows_of_frozen_addresses": 1990951,
+      "frozen_addresses_with_rows": 774,
+      "stale_rows_dropped": 10706
+     }
+    ],
+    "merged_rows_of_frozen_addresses": 3957594,
+    "addresses_in_both_stores": 627,
+    "deep_pull_holds_a_row_at_its_cutoff_second": 601,
+    "freezes": 8299,
+    "addresses": 8272,
+    "addresses_without_a_fetch_record": 26,
+    "destructions": 1174
+   }
+  }
+ },
+ "checks": {
+  "eth": {
+   "frozen_balance_at_least_balance_before_minus_outflow": {
+    "freezes": 3109,
+    "hold": 3108,
+    "fail": 1,
+    "failures_explained_by_ledger": 1,
+    "failures": [
+     {
+      "address": "0x38f2c464701f9fba24b878b33feef91c4108c5db",
+      "tx_id": "3949",
+      "balance_before_submission_usdt": 4470.999999,
+      "outflow_usdt": 3277.999998,
+      "frozen_balance_usdt": 1e-06,
+      "outflow_before_submission_log_usdt": 1193.0,
+      "destroyed_before_blacklist_log_usdt": 0.0,
+      "implied_inflow_usdt": 0.0,
+      "explained": true
+     }
+    ]
+   },
+   "ledger_identity": {
+    "rule": "frozen_balance - balance_before_submission + every outflow of the address in the blocks from the submission block to the execution block + amounts destroyed there before the AddedBlackList log = transfers received in those blocks, which cannot be negative",
+    "freezes": 3109,
+    "hold": 3109,
+    "fail": 0,
+    "failures": []
+   },
+   "implied_inflow": {
+    "freezes_with_inflow": 97,
+    "usdt": 14341247.037447,
+    "distribution_usdt": {
+     "n": 97,
+     "min": 0.0001,
+     "p05": 0.000193,
+     "p10": 0.001485,
+     "p25": 0.046002,
+     "p50": 2000.0,
+     "p75": 36543.451453,
+     "p90": 244533.39296,
+     "p95": 752795.004925,
+     "max": 4357926.0,
+     "mean": 147847.907603
+    }
+   },
+   "destroyed_against_frozen_balance": {
+    "freezes": 3109,
+    "not_destroyed": 1929,
+    "same_block": 17,
+    "released_between": 0,
+    "compared": 1163,
+    "equal": 927,
+    "destroyed_larger": 236,
+    "destroyed_smaller": 0,
+    "failures": [],
+    "equal_share_of_compared": 0.797077,
+    "same_block_with_a_balance_left_at_the_end_of_the_block": 0,
+    "excess_usdt": {
+     "n": 236,
+     "min": 0.000438,
+     "p05": 0.005622,
+     "p10": 0.01,
+     "p25": 0.03884,
+     "p50": 10.004655,
+     "p75": 4715.378726,
+     "p90": 86935.000775,
+     "p95": 332165.497863,
+     "max": 1285539.809879,
+     "mean": 50066.232927
+    },
+    "excess_usdt_total": 11815630.970687,
+    "excess_share_of_destroyed_amount": {
+     "n": 236,
+     "min": 0.0,
+     "p05": 0.0,
+     "p10": 0.0,
+     "p25": 0.0,
+     "p50": 3e-05,
+     "p75": 0.020345,
+     "p90": 0.462829,
+     "p95": 0.780813,
+     "max": 1.0,
+     "mean": 0.107394
+    }
+   }
+  },
+  "tron": {
+   "history_outflows_equal_exact_logs": {
+    "rule": "outflows of the history between the two boundary block timestamps, both included, against every exact outflow log of the freeze's block range",
+    "freezes": 8267,
+    "equal": 8267,
+    "differ": 0,
+    "differing": []
+   },
+   "non_negative_reconstruction": {
+    "complete_by_flags": 8122,
+    "negative_before_the_freeze": 4,
+    "addresses": [
+     "TKc8MbQy2jAaXVQ4ccDXrBfyQm8E346nJq",
+     "TNatfgaG9KfiHMAtzVftcWuEb2VWfoanb9",
+     "TQsUYeoXXGMdY5ueMPvY3pC3BoMi4Y4wt8",
+     "TVwdt3srnsJPqy5NsA1AHz9eHVStWYPtq1"
+    ]
+   },
+   "frozen_balance_at_least_balance_before_minus_outflow": {
+    "freezes": 8118,
+    "hold": 8118,
+    "fail": 0,
+    "failures_explained_by_ledger": 0,
+    "failures": []
+   },
+   "ledger_identity": {
+    "rule": "frozen_balance - balance_before_submission + every outflow of the address in the blocks from the submission block to the execution block + amounts destroyed there before the AddedBlackList log = transfers received in those blocks, which cannot be negative",
+    "freezes": 8118,
+    "hold": 8118,
+    "fail": 0,
+    "failures": []
+   },
+   "implied_inflow": {
+    "freezes_with_inflow": 534,
+    "usdt": 47128183.502395,
+    "distribution_usdt": {
+     "n": 534,
+     "min": 0.00101,
+     "p05": 0.056285,
+     "p10": 0.258213,
+     "p25": 1.111111,
+     "p50": 325.98,
+     "p75": 33586.25,
+     "p90": 182159.78,
+     "p95": 425998.01477,
+     "max": 4500000.0,
+     "mean": 88255.025285
+    }
+   },
+   "destroyed_against_frozen_balance": {
+    "freezes": 8118,
+    "not_destroyed": 7020,
+    "same_block": 2,
+    "released_between": 0,
+    "compared": 1096,
+    "equal": 665,
+    "destroyed_larger": 431,
+    "destroyed_smaller": 0,
+    "failures": [],
+    "equal_share_of_compared": 0.606752,
+    "same_block_with_a_balance_left_at_the_end_of_the_block": 0,
+    "excess_usdt": {
+     "n": 431,
+     "min": 0.001,
+     "p05": 0.028056,
+     "p10": 1.0,
+     "p25": 4.07,
+     "p50": 108.315666,
+     "p75": 48000.005026,
+     "p90": 218414.975921,
+     "p95": 496501.240591,
+     "max": 10000000.0,
+     "mean": 123562.076098
+    },
+    "excess_usdt_total": 53255254.798132,
+    "excess_share_of_destroyed_amount": {
+     "n": 431,
+     "min": 0.0,
+     "p05": 0.0,
+     "p10": 1e-06,
+     "p25": 2.1e-05,
+     "p50": 0.001232,
+     "p75": 0.265571,
+     "p90": 0.784986,
+     "p95": 0.984843,
+     "max": 1.0,
+     "mean": 0.185098
+    }
+   },
+   "history_balance_at_destruction": {
+    "destructions_of_exact_addresses": 1106,
+    "beyond_the_history": 857,
+    "checked": 249,
+    "equal": 249,
+    "mismatch": 0,
+    "failures": []
+   },
+   "head_state": {
+    "event_re_read": {
+     "after_ts": 1788904221,
+     "after_block": 86077429,
+     "head_block_at_start": 88455506,
+     "complete_through_block": 88455446,
+     "head_reads_to_block": 88455444,
+     "fetched_utc": "2026-11-30T12:15:04Z",
+     "events": {
+      "AddedBlackList": 1206,
+      "DestroyedBlackFunds": 135,
+      "RemovedBlackList": 41
+     }
+    },
+    "exact_freezes": 8118,
+    "superseded_or_later_event_in_data": 1997,
+    "no_two_head_answers": 0,
+    "event_after_the_event_data": {
+     "freezes": 161,
+     "destroyed_first": 132,
+     "destroyed_equal": 83,
+     "destroyed_larger": 49,
+     "destroyed_smaller": 0,
+     "released_or_frozen_again_first": 29,
+     "failures": []
+    },
+    "head_read_beyond_event_re_read": 0,
+    "head_answers_differ": 0,
+    "not_blacklisted_at_head": 0,
+    "compared": 5960,
+    "equal": 4230,
+    "head_larger": 1730,
+    "head_smaller": 0,
+    "head_smaller_and_zero": 0,
+    "failures": [],
+    "empty_history": {
+     "compared": 842,
+     "equal": 840
+    },
+    "equal_share_of_compared": 0.709732,
+    "head_blocks": {
+     "first": 88455182,
+     "last": 88455444
+    },
+    "blacklist_flag_against_last_event": {
+     "addresses": 8272,
+     "agree": 8272,
+     "disagree": []
+    },
+    "excess_usdt": {
+     "n": 1730,
+     "min": 5e-06,
+     "p05": 0.097566,
+     "p10": 1.0,
+     "p25": 3.002054,
+     "p50": 305.0,
+     "p75": 25000.0,
+     "p90": 134326.662707,
+     "p95": 300000.378888,
+     "max": 9893052.980566,
+     "mean": 75163.804046
+    }
+   },
+   "bounds_consistent": {
+    "freezes_with_both_bounds": 13,
+    "lower_above_upper": 0,
+    "lower_equals_upper": 6,
+    "failures": []
+   },
+   "later_level_against_exact_balance": {
+    "rule": "each exact freeze at most once: the first destruction that belongs to it, in the event data or after it, else the head balance of an address still blacklisted with no event since. A blacklisted address cannot send, so the later level cannot be below the frozen balance",
+    "exact_freezes": 8118,
+    "tested": 7188,
+    "equal": 4978,
+    "later_level_larger": 2210,
+    "later_level_smaller": 0,
+    "equal_share_of_exact_freezes": 0.613205,
+    "not_tested": 930
+   },
+   "inflows_after_the_freeze": {
+    "rule": "frozen balance + incoming transfers after the execution block and up to the later level = later level, in base units; a blacklisted address cannot send and a destruction resets the balance to zero",
+    "listing": "https://apilist.tronscanapi.com/api/transfer/trc20, direction = 2 (incoming), keyless",
+    "freezes_with_a_higher_later_level": 2210,
+    "by_kind": {
+     "destruction": {
+      "freezes": 431,
+      "holds": 431,
+      "fails": 0,
+      "not_testable": 0
+     },
+     "head": {
+      "freezes": 1730,
+      "holds": 1730,
+      "fails": 0,
+      "not_testable": 0
+     },
+     "destruction_after_event_file": {
+      "freezes": 49,
+      "holds": 49,
+      "fails": 0,
+      "not_testable": 0
+     }
+    },
+    "tested": 2210,
+    "holds": 2210,
+    "holds_counting_inflows_of_the_level_block": 0,
+    "fails": 0,
+    "failures": [],
+    "not_testable": 0,
+    "not_testable_reasons": {},
+    "requests": 4457,
+    "listing_rows_not_transfers": 0,
+    "transfers": 9536,
+    "inflow_usdt": 193771207.039163,
+    "shortfall_usdt": 0.0
+   },
+   "balance_counted_back_from_a_later_level": {
+    "rule": "later level - incoming transfers after the execution block and up to the level = balance at the end of the execution block, since a blacklisted address cannot send. One listing, no second source; the same listing closes the identity of checks.tron.inflows_after_the_freeze",
+    "status": "not applied: exactness classes, size classes and results are unchanged",
+    "freezes_without_an_exact_balance": 181,
+    "with_a_later_level": 99,
+    "by_kind": {
+     "head": 66,
+     "destruction": 31,
+     "destruction_after_event_file": 2
+    },
+    "resolved": 99,
+    "not_resolved": {},
+    "negative": [],
+    "within_the_published_bounds": 99,
+    "outside_the_published_bounds": [],
+    "resolved_usdt": 63225000.506496,
+    "values": [
+     {
+      "address": "TM3W9m6tT81jpnbtNrzJdywXtu6istrULN",
+      "tx_id": "77",
+      "exec_block": 35124166,
+      "exec_ts": 1635889551,
+      "kind": "head",
+      "later_level_raw": 10078491221,
+      "inflows_since_raw": 100005,
+      "balance_raw": 10078391216,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 4359507,
+      "first_freeze": 1
+     },
+     {
+      "address": "TM3AxFyPfd8LFmG2ZS64YBC5LBGCwgTWQ8",
+      "tx_id": "104",
+      "exec_block": 37411761,
+      "exec_ts": 1642779621,
+      "kind": "destruction",
+      "later_level_raw": 57401000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 57401000000,
+      "published_class": "bounded",
+      "lower_bound_raw": 57401000000,
+      "upper_bound_raw": 57401000000,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TRjFpTRgDaYL35qFokS3Fht3SEuQj52j9d",
+      "tx_id": "106",
+      "exec_block": 37411768,
+      "exec_ts": 1642779642,
+      "kind": "destruction",
+      "later_level_raw": 2999766060,
+      "inflows_since_raw": 0,
+      "balance_raw": 2999766060,
+      "published_class": "bounded",
+      "lower_bound_raw": 2999766060,
+      "upper_bound_raw": 2999766060,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "T9yD14Nj9j7xAB4dbGeiX9h8uo5kKupXs6",
+      "tx_id": "133",
+      "exec_block": 38793075,
+      "exec_ts": 1646929173,
+      "kind": "destruction",
+      "later_level_raw": 3000000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 3000000000,
+      "published_class": "bounded",
+      "lower_bound_raw": 3000000000,
+      "upper_bound_raw": 3000000000,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "T9yGhjmHZCqiujMZX1DjYgRVRN36VxgR7u",
+      "tx_id": "150",
+      "exec_block": 42017110,
+      "exec_ts": 1656620667,
+      "kind": "destruction",
+      "later_level_raw": 9999000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 9999000000,
+      "published_class": "bounded",
+      "lower_bound_raw": 9999000000,
+      "upper_bound_raw": 9999000000,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXRC7eNDvr6ZzcoUeWmEGX3jpd9ZrkvqP4",
+      "tx_id": "162",
+      "exec_block": 42017120,
+      "exec_ts": 1656620697,
+      "kind": "destruction",
+      "later_level_raw": 29999885594,
+      "inflows_since_raw": 0,
+      "balance_raw": 29999885594,
+      "published_class": "bounded",
+      "lower_bound_raw": 29999885594,
+      "upper_bound_raw": 29999885594,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDk91SWz2GvwfZwMTGX21d4ngUUH8YZZAv",
+      "tx_id": "164",
+      "exec_block": 42017129,
+      "exec_ts": 1656620724,
+      "kind": "destruction",
+      "later_level_raw": 200719870877,
+      "inflows_since_raw": 0,
+      "balance_raw": 200719870877,
+      "published_class": "bounded",
+      "lower_bound_raw": 200719870877,
+      "upper_bound_raw": 200719870877,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TVwdt3srnsJPqy5NsA1AHz9eHVStWYPtq1",
+      "tx_id": "748",
+      "exec_block": 49457728,
+      "exec_ts": 1678985031,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TLGiN6DevzwNNSWhT3KUtRLnrZx71qoQ2o",
+      "tx_id": "876",
+      "exec_block": 55209257,
+      "exec_ts": 1696258833,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 5980513246,
+      "first_freeze": 1
+     },
+     {
+      "address": "TLfMJNp4FSK2huoDrBHjyHcNfbV5zpkNhG",
+      "tx_id": "877",
+      "exec_block": 55209261,
+      "exec_ts": 1696258845,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 35772948961,
+      "first_freeze": 1
+     },
+     {
+      "address": "TPcXicLEuFtwVV6viLXET9khadXa87XXMV",
+      "tx_id": "878",
+      "exec_block": 55209274,
+      "exec_ts": 1696258884,
+      "kind": "head",
+      "later_level_raw": 8352379430,
+      "inflows_since_raw": 0,
+      "balance_raw": 8352379430,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TRAY8vmzneVCPfg7kDG7VQoJdBifNDARCX",
+      "tx_id": "939",
+      "exec_block": 55873878,
+      "exec_ts": 1698253317,
+      "kind": "head",
+      "later_level_raw": 4108519217,
+      "inflows_since_raw": 3767987326,
+      "balance_raw": 340531891,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 120000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TR2iVPD66Bm35X1JpEg5Uc8TAvw38iznVF",
+      "tx_id": "948",
+      "exec_block": 56309837,
+      "exec_ts": 1699561653,
+      "kind": "destruction",
+      "later_level_raw": 6399350,
+      "inflows_since_raw": 6138622,
+      "balance_raw": 260728,
+      "published_class": "bounded",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": 6399350,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TAUEULGrn3msvqqGqeeDzz2fEWZhTpdmgL",
+      "tx_id": "950",
+      "exec_block": 56309848,
+      "exec_ts": 1699561686,
+      "kind": "destruction",
+      "later_level_raw": 148253861,
+      "inflows_since_raw": 0,
+      "balance_raw": 148253861,
+      "published_class": "bounded",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": 148253861,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TJunpRjUdinfzgVfFxAwHC5EtZzEegzt5t",
+      "tx_id": "951",
+      "exec_block": 56309851,
+      "exec_ts": 1699561695,
+      "kind": "destruction",
+      "later_level_raw": 268216842133,
+      "inflows_since_raw": 180403453185,
+      "balance_raw": 87813388948,
+      "published_class": "bounded",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": 268216842133,
+      "mover": 1,
+      "outflow_raw": 10050000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TJyHmwD7DKSeaJgE5xKZmmt87cyvsbSAk9",
+      "tx_id": "1170",
+      "exec_block": 59795851,
+      "exec_ts": 1710023190,
+      "kind": "head",
+      "later_level_raw": 23780,
+      "inflows_since_raw": 0,
+      "balance_raw": 23780,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TWeRNPzBjUroNfSuZPA8B9c2ipjQkYM5PL",
+      "tx_id": "1172",
+      "exec_block": 59795853,
+      "exec_ts": 1710023196,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TMmEYcSL4KhzJuYpRH16aLsG16YoFyYKUq",
+      "tx_id": "1173",
+      "exec_block": 59795854,
+      "exec_ts": 1710023199,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TJSUmTC6Jfyim9wSmrUPNPxJxnJXsGpvCU",
+      "tx_id": "1174",
+      "exec_block": 59795855,
+      "exec_ts": 1710023202,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TKiWGz2Lskj7mPzg13ezejuAd3eBTEEg6y",
+      "tx_id": "1356",
+      "exec_block": 61067958,
+      "exec_ts": 1713846399,
+      "kind": "head",
+      "later_level_raw": 747620113536,
+      "inflows_since_raw": 443,
+      "balance_raw": 747620113093,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDvRhqyGMW5NuZjhiAmEmYuXrSZ4bdZtmu",
+      "tx_id": "1367",
+      "exec_block": 61175863,
+      "exec_ts": 1714170207,
+      "kind": "head",
+      "later_level_raw": 1097320186067,
+      "inflows_since_raw": 0,
+      "balance_raw": 1097320186067,
+      "published_class": "bounded",
+      "lower_bound_raw": 1035723186067,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TJZWJAtvD9kYjHyjMBVR9DWj73NSpQH1av",
+      "tx_id": "1427",
+      "exec_block": 61952014,
+      "exec_ts": 1716499365,
+      "kind": "head",
+      "later_level_raw": 130917503474,
+      "inflows_since_raw": 22013616800,
+      "balance_raw": 108903886674,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 5841691700,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNVaKWQzau7xL9bcnvLmF9KSEQkWEs4Ug8",
+      "tx_id": "1620",
+      "exec_block": 63393819,
+      "exec_ts": 1720826496,
+      "kind": "destruction",
+      "later_level_raw": 29620333024481,
+      "inflows_since_raw": 1363170080188,
+      "balance_raw": 28257162944293,
+      "published_class": "bounded",
+      "lower_bound_raw": 9219851176689,
+      "upper_bound_raw": 29620333024481,
+      "mover": 1,
+      "outflow_raw": 11001860000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDVGVAJf64caSswWYHtrdeSHZgUK9jzchQ",
+      "tx_id": "1714",
+      "exec_block": 64074798,
+      "exec_ts": 1722870216,
+      "kind": "head",
+      "later_level_raw": 31651972919,
+      "inflows_since_raw": 540000000,
+      "balance_raw": 31111972919,
+      "published_class": "bounded",
+      "lower_bound_raw": 25927908514,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 6470000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TUuXEwME8dkWpH6qCAV8N4a1YU1s1CLDk2",
+      "tx_id": "1715",
+      "exec_block": 64074801,
+      "exec_ts": 1722870225,
+      "kind": "head",
+      "later_level_raw": 43240392,
+      "inflows_since_raw": 0,
+      "balance_raw": 43240392,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TX2ALAVDCqokqFPFp5NQt493z3zd8F9TF8",
+      "tx_id": "1729",
+      "exec_block": 64188653,
+      "exec_ts": 1723211877,
+      "kind": "head",
+      "later_level_raw": 49699551773,
+      "inflows_since_raw": 890040000,
+      "balance_raw": 48809511773,
+      "published_class": "bounded",
+      "lower_bound_raw": 40182567477,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TAyu7Wv9JFShfiLnUJDpWJgUAFriT4ufcz",
+      "tx_id": "1771",
+      "exec_block": 64478472,
+      "exec_ts": 1724082525,
+      "kind": "head",
+      "later_level_raw": 8219249979,
+      "inflows_since_raw": 0,
+      "balance_raw": 8219249979,
+      "published_class": "bounded",
+      "lower_bound_raw": 7266070564,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TTUDyVhhpCC1xJoPmWzdjLAzeoPwbSABdr",
+      "tx_id": "1912",
+      "exec_block": 65572205,
+      "exec_ts": 1727364951,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCMHcD1wsuJKn2Fxc6nXLstqxdqy1VY7dm",
+      "tx_id": "1917",
+      "exec_block": 65694391,
+      "exec_ts": 1727731611,
+      "kind": "destruction",
+      "later_level_raw": 1512744388085,
+      "inflows_since_raw": 55709122,
+      "balance_raw": 1512688678963,
+      "published_class": "bounded",
+      "lower_bound_raw": 1508643227754,
+      "upper_bound_raw": 1512744388085,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TAZ5iuDkQaS6nXAdMgoqv2RcovPQnRweb3",
+      "tx_id": "1942",
+      "exec_block": 65886488,
+      "exec_ts": 1728308103,
+      "kind": "head",
+      "later_level_raw": 100230329096,
+      "inflows_since_raw": 10000000,
+      "balance_raw": 100220329096,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TGNc2j9cGcXQtpNRJ6fbjXQAsJsSbmjYRq",
+      "tx_id": "2050",
+      "exec_block": 66443838,
+      "exec_ts": 1729980684,
+      "kind": "head",
+      "later_level_raw": 511822389946,
+      "inflows_since_raw": 15531030,
+      "balance_raw": 511806858916,
+      "published_class": "bounded",
+      "lower_bound_raw": 410681044214,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TVrLcDDxoXx4rLXtTJf7KeEUMETYp28HCZ",
+      "tx_id": "2144",
+      "exec_block": 66963932,
+      "exec_ts": 1731541455,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TQJPFyeshr9pMbybdCv3GrShgKJ2wr1NzK",
+      "tx_id": "2288",
+      "exec_block": 67589189,
+      "exec_ts": 1733417859,
+      "kind": "head",
+      "later_level_raw": 545401000000,
+      "inflows_since_raw": 545401000000,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TLXrgEWxGvxTPZS7bikYqopQeMMh1gyuFT",
+      "tx_id": "2723",
+      "exec_block": 69520475,
+      "exec_ts": 1739213418,
+      "kind": "head",
+      "later_level_raw": 5547576370,
+      "inflows_since_raw": 0,
+      "balance_raw": 5547576370,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TUXY1scZDeR18yRcY43ns1VNBpbakmxE1f",
+      "tx_id": "2728",
+      "exec_block": 69520481,
+      "exec_ts": 1739213436,
+      "kind": "head",
+      "later_level_raw": 79072042898,
+      "inflows_since_raw": 0,
+      "balance_raw": 79072042898,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNabXukdqUfmFB2AwC81ktfZJcaXLBQ5Pr",
+      "tx_id": "2729",
+      "exec_block": 69520482,
+      "exec_ts": 1739213439,
+      "kind": "head",
+      "later_level_raw": 578559054700,
+      "inflows_since_raw": 0,
+      "balance_raw": 578559054700,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDDeBWzRG2gKqKU2zT3WM1auaEVMAdX1ey",
+      "tx_id": "2730",
+      "exec_block": 69520483,
+      "exec_ts": 1739213442,
+      "kind": "head",
+      "later_level_raw": 60379738000,
+      "inflows_since_raw": 0,
+      "balance_raw": 60379738000,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TY7FrVe1EgmPJUrfMwfLLZEG3mjoaTraLU",
+      "tx_id": "2951",
+      "exec_block": 70320878,
+      "exec_ts": 1741615428,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TYReRCEj45313fJkwuL3Sz8hDDvZtckFnU",
+      "tx_id": "2954",
+      "exec_block": 70320881,
+      "exec_ts": 1741615437,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCdB7kBa2TFng6Kc57Uf6ai2psBGi5zyij",
+      "tx_id": "3002",
+      "exec_block": 70525524,
+      "exec_ts": 1742229534,
+      "kind": "destruction",
+      "later_level_raw": 86236001260,
+      "inflows_since_raw": 0,
+      "balance_raw": 86236001260,
+      "published_class": "bounded",
+      "lower_bound_raw": 51139001260,
+      "upper_bound_raw": 86236001260,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TAKWAyJStXKYhL78kPH44bMrhHhiH1uxx9",
+      "tx_id": "3338",
+      "exec_block": 71608053,
+      "exec_ts": 1745479125,
+      "kind": "head",
+      "later_level_raw": 40689516719,
+      "inflows_since_raw": 26927335100,
+      "balance_raw": 13762181619,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 3589000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TBFYfmUn1AZWy2J4QiCZJg8q2SScKY6mDL",
+      "tx_id": "3763",
+      "exec_block": 72596079,
+      "exec_ts": 1748444217,
+      "kind": "destruction",
+      "later_level_raw": 118382224290,
+      "inflows_since_raw": 10700000,
+      "balance_raw": 118371524290,
+      "published_class": "bounded",
+      "lower_bound_raw": 83745532961,
+      "upper_bound_raw": 118382224290,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TX6FjHcpVeieS4PCBEWgKcR1DedcT2rPi5",
+      "tx_id": "4127",
+      "exec_block": 73754867,
+      "exec_ts": 1751922759,
+      "kind": "head",
+      "later_level_raw": 70924152404,
+      "inflows_since_raw": 39058462709,
+      "balance_raw": 31865689695,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 174381000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TY9KR2qoJiRFDKtPxPsy6UR6bb4bmnoR66",
+      "tx_id": "5081",
+      "exec_block": 73985193,
+      "exec_ts": 1752613929,
+      "kind": "head",
+      "later_level_raw": 206378587,
+      "inflows_since_raw": 0,
+      "balance_raw": 206378587,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TRAAZ4cRnRi5gpWYMdPwNG3Yg7eDdNK9Ae",
+      "tx_id": "5313",
+      "exec_block": 74673721,
+      "exec_ts": 1754680089,
+      "kind": "head",
+      "later_level_raw": 7539868,
+      "inflows_since_raw": 0,
+      "balance_raw": 7539868,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXUdM7yZChSYb73AaC59na9h7z3WxHcabc",
+      "tx_id": "5314",
+      "exec_block": 74673722,
+      "exec_ts": 1754680092,
+      "kind": "head",
+      "later_level_raw": 10259028958,
+      "inflows_since_raw": 46990000,
+      "balance_raw": 10212038958,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 397878100000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCNTdakbmgSZasagGy7iBtB3awRs9uJya6",
+      "tx_id": "5830",
+      "exec_block": 76014919,
+      "exec_ts": 1758704889,
+      "kind": "head",
+      "later_level_raw": 15099178905,
+      "inflows_since_raw": 900001,
+      "balance_raw": 15098278904,
+      "published_class": "bounded",
+      "lower_bound_raw": 419365073,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 19575071,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDpwBeBt6KPz2HJRzNNXy62gT1yU1MFLTS",
+      "tx_id": "6095",
+      "exec_block": 76683638,
+      "exec_ts": 1760711622,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "THGRp6CbGGhDBLGuoTZki5fpoUtR8R54Dx",
+      "tx_id": "6096",
+      "exec_block": 76683639,
+      "exec_ts": 1760711625,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TUBj1UTUEa6JXKaS2EcDwxhiAVmLoQd7cL",
+      "tx_id": "7378",
+      "exec_block": 80849853,
+      "exec_ts": 1773216399,
+      "kind": "head",
+      "later_level_raw": 515901,
+      "inflows_since_raw": 0,
+      "balance_raw": 515901,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TMyqS82WHgm2cmZioztVzhWk4wmgHpm4FH",
+      "tx_id": "7384",
+      "exec_block": 80849853,
+      "exec_ts": 1773216399,
+      "kind": "head",
+      "later_level_raw": 1913112100,
+      "inflows_since_raw": 1913112100,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCxR29DHYwVnc1xT1Y495wWQWHXfJLyiHY",
+      "tx_id": "7385",
+      "exec_block": 80849853,
+      "exec_ts": 1773216399,
+      "kind": "head",
+      "later_level_raw": 3221513,
+      "inflows_since_raw": 0,
+      "balance_raw": 3221513,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNj3iD2gjjsEzxwKqYsiv47QgfGFiNVRAR",
+      "tx_id": "7386",
+      "exec_block": 80849853,
+      "exec_ts": 1773216399,
+      "kind": "head",
+      "later_level_raw": 21824825175,
+      "inflows_since_raw": 147000000,
+      "balance_raw": 21677825175,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TA5bncURq5sJmtdprsLXe8yr2C9q3HMS6A",
+      "tx_id": "7547",
+      "exec_block": 81180610,
+      "exec_ts": 1774208952,
+      "kind": "destruction_after_event_file",
+      "later_level_raw": 38963444315,
+      "inflows_since_raw": 1000000,
+      "balance_raw": 38962444315,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TYVr64i2YfcUU1s61Fp1KytAy8wf3i12Pb",
+      "tx_id": "7549",
+      "exec_block": 81180612,
+      "exec_ts": 1774208958,
+      "kind": "destruction_after_event_file",
+      "later_level_raw": 125591014969,
+      "inflows_since_raw": 1770880000,
+      "balance_raw": 123820134969,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TW5tokvhEfrb77z98Rc8HqbkzQJ6sxYtGX",
+      "tx_id": "7902",
+      "exec_block": 81326144,
+      "exec_ts": 1774645683,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TBKpozurdWLrbKkxtDqkveeq1dSB8Axj3V",
+      "tx_id": "7903",
+      "exec_block": 81326144,
+      "exec_ts": 1774645683,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TQES2rcb3s3799uBpAWhBGip371khXrXsS",
+      "tx_id": "8404",
+      "exec_block": 81978136,
+      "exec_ts": 1776602211,
+      "kind": "head",
+      "later_level_raw": 4335800001,
+      "inflows_since_raw": 0,
+      "balance_raw": 4335800001,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 3153700000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TKPwQAgGr3F6QNfNHZ7wNQgbzKWH3mAiny",
+      "tx_id": "8405",
+      "exec_block": 81978136,
+      "exec_ts": 1776602211,
+      "kind": "head",
+      "later_level_raw": 433162249485,
+      "inflows_since_raw": 21536554265,
+      "balance_raw": 411625695220,
+      "published_class": "bounded",
+      "lower_bound_raw": 191238403449,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 5000000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNvxrVdpTVghLeVNrZef169PnqCk8Lzmzh",
+      "tx_id": "8551",
+      "exec_block": 82221741,
+      "exec_ts": 1777333227,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNif5EdWZCNaFtCW47ExCJTHpKkmcyn27R",
+      "tx_id": "9485",
+      "exec_block": 83308685,
+      "exec_ts": 1780595133,
+      "kind": "head",
+      "later_level_raw": 0,
+      "inflows_since_raw": 0,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 0
+     },
+     {
+      "address": "TW6VYLMCAxfkArWF5PQpKYqhVKYztwCf4X",
+      "tx_id": "9486",
+      "exec_block": 83308686,
+      "exec_ts": 1780595136,
+      "kind": "head",
+      "later_level_raw": 9000000,
+      "inflows_since_raw": 9000000,
+      "balance_raw": 0,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 0
+     },
+     {
+      "address": "TLCum5EYREphGN41VBuknkxw4wTHBxpGKB",
+      "tx_id": "9493",
+      "exec_block": 83308690,
+      "exec_ts": 1780595148,
+      "kind": "head",
+      "later_level_raw": 1507047722,
+      "inflows_since_raw": 0,
+      "balance_raw": 1507047722,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TVa1p4aTVoHuF4EDGthn57FbKNbu4DRJkQ",
+      "tx_id": "9526",
+      "exec_block": 83421222,
+      "exec_ts": 1780932840,
+      "kind": "head",
+      "later_level_raw": 47506518959,
+      "inflows_since_raw": 148000000,
+      "balance_raw": 47358518959,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 91630000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCQqA58EmX6AnUZKPCogL2Q441B4ThbJGN",
+      "tx_id": "9527",
+      "exec_block": 83421222,
+      "exec_ts": 1780932840,
+      "kind": "head",
+      "later_level_raw": 312600,
+      "inflows_since_raw": 0,
+      "balance_raw": 312600,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TUhfEWXtdHfLAsorbQ1eukdnYso54fEhg2",
+      "tx_id": "10180",
+      "exec_block": 84629111,
+      "exec_ts": 1784557713,
+      "kind": "head",
+      "later_level_raw": 923940554053,
+      "inflows_since_raw": 600000000000,
+      "balance_raw": 323940554053,
+      "published_class": "bounded",
+      "lower_bound_raw": 182654535929,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TWPma8xH48AEN93x2krdukV9e1j6sPsBeS",
+      "tx_id": "10697",
+      "exec_block": 86060882,
+      "exec_ts": 1788854442,
+      "kind": "head",
+      "later_level_raw": 10783100505337,
+      "inflows_since_raw": 1077860862000,
+      "balance_raw": 9705239643337,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXHX2NUvcgft4zs6MkkUtdNVERPTavHDWN",
+      "tx_id": "10702",
+      "exec_block": 86060883,
+      "exec_ts": 1788854445,
+      "kind": "head",
+      "later_level_raw": 1171789074942,
+      "inflows_since_raw": 0,
+      "balance_raw": 1171789074942,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 92843000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TG83Fk56S2mycAUMYHZyZp9wMg6DCf4bUn",
+      "tx_id": "10706",
+      "exec_block": 86060883,
+      "exec_ts": 1788854445,
+      "kind": "head",
+      "later_level_raw": 2043548738171,
+      "inflows_since_raw": 57416451400,
+      "balance_raw": 1986132286771,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TWqcMjV7Wq2RHe2CSiKQHpkn6A7B2AWUPe",
+      "tx_id": "10713",
+      "exec_block": 86060883,
+      "exec_ts": 1788854445,
+      "kind": "head",
+      "later_level_raw": 170273755548,
+      "inflows_since_raw": 131400,
+      "balance_raw": 170273624148,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TSmcHwvTR27Ao4NN8HhPFCVcPU5aTEqLDt",
+      "tx_id": "10715",
+      "exec_block": 86060883,
+      "exec_ts": 1788854445,
+      "kind": "head",
+      "later_level_raw": 59435131400,
+      "inflows_since_raw": 131400,
+      "balance_raw": 59435000000,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TTmvr41Fa9LeWJQ8NKQ5t4wFUspgEA1mJF",
+      "tx_id": "10716",
+      "exec_block": 86060884,
+      "exec_ts": 1788854448,
+      "kind": "head",
+      "later_level_raw": 660166473800,
+      "inflows_since_raw": 2000000,
+      "balance_raw": 660164473800,
+      "published_class": "bounded",
+      "lower_bound_raw": 555383437156,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TR983hNyUNgrNSB1xncG9thZNhgYpbNvSh",
+      "tx_id": "10718",
+      "exec_block": 86060884,
+      "exec_ts": 1788854448,
+      "kind": "head",
+      "later_level_raw": 1201069572924,
+      "inflows_since_raw": 0,
+      "balance_raw": 1201069572924,
+      "published_class": "bounded",
+      "lower_bound_raw": 1125473995662,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNwe3WoEX6XrQ5NPAeWPkvpTtdaf27XYxK",
+      "tx_id": "10719",
+      "exec_block": 86060884,
+      "exec_ts": 1788854448,
+      "kind": "head",
+      "later_level_raw": 528927979210,
+      "inflows_since_raw": 1000000,
+      "balance_raw": 528926979210,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 64000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TPD4pmojFA2f2RvgnSDa7YCuGJ4BeS9yK2",
+      "tx_id": "10735",
+      "exec_block": 86060966,
+      "exec_ts": 1788854694,
+      "kind": "head",
+      "later_level_raw": 327446492928,
+      "inflows_since_raw": 131400,
+      "balance_raw": 327446361528,
+      "published_class": "bounded",
+      "lower_bound_raw": 313190367021,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TCoKgVdQbSyPnJnf9oNUNQn3dWMDD9wbQL",
+      "tx_id": "10740",
+      "exec_block": 86060966,
+      "exec_ts": 1788854694,
+      "kind": "head",
+      "later_level_raw": 133881024952,
+      "inflows_since_raw": 7002000000,
+      "balance_raw": 126879024952,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNUQ2rZSRjZaGhtbwaFZEvuaemMj5z5Fnm",
+      "tx_id": "10741",
+      "exec_block": 86060967,
+      "exec_ts": 1788854697,
+      "kind": "head",
+      "later_level_raw": 95290678523,
+      "inflows_since_raw": 2448000000,
+      "balance_raw": 92842678523,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 0,
+      "outflow_raw": 0,
+      "first_freeze": 1
+     },
+     {
+      "address": "TEuBZnqmc135vrpXQUCpyT3YsEiL3ShjdK",
+      "tx_id": "10750",
+      "exec_block": 86068194,
+      "exec_ts": 1788876480,
+      "kind": "head",
+      "later_level_raw": 359336588321,
+      "inflows_since_raw": 6252000000,
+      "balance_raw": 353084588321,
+      "published_class": "unknown",
+      "lower_bound_raw": 0,
+      "upper_bound_raw": null,
+      "mover": 1,
+      "outflow_raw": 353000000000,
+      "first_freeze": 1
+     },
+     {
+      "address": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+      "tx_id": "",
+      "exec_block": 20972943,
+      "exec_ts": 1593184959,
+      "kind": "destruction",
+      "later_level_raw": 18529513880,
+      "inflows_since_raw": 0,
+      "balance_raw": 18529513880,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 18529513880,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TVE2XCeDRqbLQQQhbcp6g6vit52zLgYzzT",
+      "tx_id": "",
+      "exec_block": 20973608,
+      "exec_ts": 1593186954,
+      "kind": "destruction",
+      "later_level_raw": 662548114002,
+      "inflows_since_raw": 1000000,
+      "balance_raw": 662547114002,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 662548114002,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXyrq6xE49dJhBGBYRH4pZzq9QdXNKWUQa",
+      "tx_id": "",
+      "exec_block": 23189014,
+      "exec_ts": 1599842382,
+      "kind": "destruction",
+      "later_level_raw": 23454715509,
+      "inflows_since_raw": 0,
+      "balance_raw": 23454715509,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 23454715509,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TMx56BMVa9imVE1v4mr1FD8bavnyku3mTW",
+      "tx_id": "",
+      "exec_block": 23189023,
+      "exec_ts": 1599842409,
+      "kind": "destruction",
+      "later_level_raw": 61229191510,
+      "inflows_since_raw": 0,
+      "balance_raw": 61229191510,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 61229191510,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TGbu32VEGpS4kDmjrmn5ZZJgUyHQiaweoq",
+      "tx_id": "",
+      "exec_block": 23189028,
+      "exec_ts": 1599842424,
+      "kind": "destruction",
+      "later_level_raw": 2280036139,
+      "inflows_since_raw": 0,
+      "balance_raw": 2280036139,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 2280036139,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TM9797VRM66LyKXq2TbxP1sNmuQWBrsnYw",
+      "tx_id": "",
+      "exec_block": 23300436,
+      "exec_ts": 1600179921,
+      "kind": "destruction",
+      "later_level_raw": 6997184377651,
+      "inflows_since_raw": 0,
+      "balance_raw": 6997184377651,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 6997184377651,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TWSuK6c6h9NrnXZEHLrnu8DHaDv1kNFgf6",
+      "tx_id": "",
+      "exec_block": 23476971,
+      "exec_ts": 1600711341,
+      "kind": "destruction",
+      "later_level_raw": 5445000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 5445000000,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 5445000000,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXFQzzbUVMdbMLzPaCW3cd8mswrtgss8CV",
+      "tx_id": "",
+      "exec_block": 23809429,
+      "exec_ts": 1601715477,
+      "kind": "destruction",
+      "later_level_raw": 61325648539,
+      "inflows_since_raw": 0,
+      "balance_raw": 61325648539,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 61325648539,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TEkfR7frxVhxPQYUF1B81bBahAMefoC9b5",
+      "tx_id": "",
+      "exec_block": 24786996,
+      "exec_ts": 1604683788,
+      "kind": "destruction",
+      "later_level_raw": 2374633302,
+      "inflows_since_raw": 0,
+      "balance_raw": 2374633302,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 2374633302,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TW1sqqq7UphAqGNHDXSLXsEainYHJuQeyC",
+      "tx_id": "",
+      "exec_block": 24787002,
+      "exec_ts": 1604683806,
+      "kind": "destruction",
+      "later_level_raw": 1106975713,
+      "inflows_since_raw": 0,
+      "balance_raw": 1106975713,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 1106975713,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TXermUkr1fNdknCr7F9WBSNZDo6WxYFLjv",
+      "tx_id": "",
+      "exec_block": 24787007,
+      "exec_ts": 1604683821,
+      "kind": "destruction",
+      "later_level_raw": 4023645558,
+      "inflows_since_raw": 0,
+      "balance_raw": 4023645558,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 4023645558,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TMzn3oX7cawaRhQn14MfjzYJWtGGEHfioV",
+      "tx_id": "",
+      "exec_block": 25291597,
+      "exec_ts": 1606202304,
+      "kind": "head",
+      "later_level_raw": 147477915764,
+      "inflows_since_raw": 1394124008,
+      "balance_raw": 146083791756,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TBzCax4uF7Mthzi1ZYwfKmfsoD3jc5ViAm",
+      "tx_id": "",
+      "exec_block": 25291646,
+      "exec_ts": 1606202454,
+      "kind": "head",
+      "later_level_raw": 8205238440,
+      "inflows_since_raw": 12488339,
+      "balance_raw": 8192750101,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TSkXuHD1zZmT1W7qrMtVN3Vzpr3MT2CLEk",
+      "tx_id": "",
+      "exec_block": 26670147,
+      "exec_ts": 1610388936,
+      "kind": "destruction",
+      "later_level_raw": 1454700000,
+      "inflows_since_raw": 0,
+      "balance_raw": 1454700000,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 1454700000,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TE1C4qr7ek7ka4Uw6hpj3tMhvmPTpV57Gw",
+      "tx_id": "",
+      "exec_block": 26671421,
+      "exec_ts": 1610392761,
+      "kind": "destruction",
+      "later_level_raw": 18517138842,
+      "inflows_since_raw": 0,
+      "balance_raw": 18517138842,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 18517138842,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TBgrbeMEsagESCSdih3nGKB9kMuaHQnhmU",
+      "tx_id": "",
+      "exec_block": 27273009,
+      "exec_ts": 1612200681,
+      "kind": "destruction",
+      "later_level_raw": 937000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 937000000,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 937000000,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TNu2UgeDjPxr62CUfjh8poRvcf6EiJHjJs",
+      "tx_id": "",
+      "exec_block": 27273014,
+      "exec_ts": 1612200696,
+      "kind": "destruction",
+      "later_level_raw": 20072963218,
+      "inflows_since_raw": 0,
+      "balance_raw": 20072963218,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 20072963218,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TDnxemZfPUWNtfAJY2RJBzH1EBkHWTZeiC",
+      "tx_id": "",
+      "exec_block": 27273018,
+      "exec_ts": 1612200708,
+      "kind": "destruction",
+      "later_level_raw": 63441000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 63441000000,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 63441000000,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TJ5XoxDTuEE911yW5fgc5fydrA7r4ZeXzB",
+      "tx_id": "",
+      "exec_block": 28564386,
+      "exec_ts": 1616085327,
+      "kind": "head",
+      "later_level_raw": 1000000000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 1000000000000,
+      "published_class": "unknown",
+      "lower_bound_raw": null,
+      "upper_bound_raw": null,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TT9hkd5KDcmx2MCwpeNS2XiXeUJfkDh8Qq",
+      "tx_id": "",
+      "exec_block": 28592106,
+      "exec_ts": 1616168658,
+      "kind": "destruction",
+      "later_level_raw": 10256162193,
+      "inflows_since_raw": 0,
+      "balance_raw": 10256162193,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 10256162193,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     },
+     {
+      "address": "TGisDdJ3TX1qkCgkeSfK1bit52wzc9tyH8",
+      "tx_id": "",
+      "exec_block": 29102716,
+      "exec_ts": 1617721728,
+      "kind": "destruction",
+      "later_level_raw": 2925951000000,
+      "inflows_since_raw": 0,
+      "balance_raw": 2925951000000,
+      "published_class": "bounded",
+      "lower_bound_raw": null,
+      "upper_bound_raw": 2925951000000,
+      "mover": null,
+      "outflow_raw": null,
+      "first_freeze": 1
+     }
+    ]
+   },
+   "external_total_candidates": {
+    "status": "description, not explanation: the figures say what could differ between the balance at the end of the freezing block and a total measured otherwise; they do not establish how any outside total was measured",
+    "cohort": "addresses by their first AddedBlackList event of 2025 (UTC)",
+    "cohort_addresses": 3506,
+    "received_after_the_freeze": {
+     "rule": "incoming transfers of data/tron_later_inflows.csv after the freezing block and up to the cut-off or the later level, whichever is earlier",
+     "addresses_with_a_later_level": 3297,
+     "addresses_without_a_later_level_no_transfers_read": 190,
+     "exact_cohort": {
+      "addresses": 3487,
+      "balance_at_the_end_of_the_freezing_block_usdt": 829598486.014504,
+      "received_by_the_end_of_the_utc_day_usdt": 17624492.150332,
+      "received_within_24_hours_usdt": 32681579.544392,
+      "received_up_to_the_later_level_usdt": 96866772.390817
+     },
+     "by_month": {
+      "Jan": {
+       "addresses": 173,
+       "balance_at_the_end_of_the_freezing_block_usdt": 27208351.427726,
+       "received_by_the_end_of_the_utc_day_usdt": 150120.0,
+       "received_within_24_hours_usdt": 1460565.61969,
+       "received_up_to_the_later_level_usdt": 3444511.206651
+      },
+      "Feb": {
+       "addresses": 171,
+       "balance_at_the_end_of_the_freezing_block_usdt": 48723100.355456,
+       "received_by_the_end_of_the_utc_day_usdt": 41773.091997,
+       "received_within_24_hours_usdt": 575475.851997,
+       "received_up_to_the_later_level_usdt": 2238892.016872
+      },
+      "Mar": {
+       "addresses": 221,
+       "balance_at_the_end_of_the_freezing_block_usdt": 64856494.583745,
+       "received_by_the_end_of_the_utc_day_usdt": 677478.867371,
+       "received_within_24_hours_usdt": 1337101.926542,
+       "received_up_to_the_later_level_usdt": 1500804.098978
+      },
+      "Apr": {
+       "addresses": 251,
+       "balance_at_the_end_of_the_freezing_block_usdt": 131479648.992071,
+       "received_by_the_end_of_the_utc_day_usdt": 1221051.5,
+       "received_within_24_hours_usdt": 1255850.058985,
+       "received_up_to_the_later_level_usdt": 3463808.083885
+      },
+      "May": {
+       "addresses": 340,
+       "balance_at_the_end_of_the_freezing_block_usdt": 52935938.668997,
+       "received_by_the_end_of_the_utc_day_usdt": 1021439.639177,
+       "received_within_24_hours_usdt": 1575316.693352,
+       "received_up_to_the_later_level_usdt": 19312026.628135
+      },
+      "Jun": {
+       "addresses": 174,
+       "balance_at_the_end_of_the_freezing_block_usdt": 89587980.090507,
+       "received_by_the_end_of_the_utc_day_usdt": 1656005.941129,
+       "received_within_24_hours_usdt": 2164796.386723,
+       "received_up_to_the_later_level_usdt": 3375453.233519
+      },
+      "Jul": {
+       "addresses": 1066,
+       "balance_at_the_end_of_the_freezing_block_usdt": 104192479.261926,
+       "received_by_the_end_of_the_utc_day_usdt": 1024186.132669,
+       "received_within_24_hours_usdt": 3749407.544661,
+       "received_up_to_the_later_level_usdt": 17970990.84225
+      },
+      "Aug": {
+       "addresses": 206,
+       "balance_at_the_end_of_the_freezing_block_usdt": 78604913.49729,
+       "received_by_the_end_of_the_utc_day_usdt": 176861.830359,
+       "received_within_24_hours_usdt": 285404.04175,
+       "received_up_to_the_later_level_usdt": 2813566.860466
+      },
+      "Sep": {
+       "addresses": 315,
+       "balance_at_the_end_of_the_freezing_block_usdt": 75117947.688066,
+       "received_by_the_end_of_the_utc_day_usdt": 4453332.54698,
+       "received_within_24_hours_usdt": 4666175.44698,
+       "received_up_to_the_later_level_usdt": 14895228.693779
+      },
+      "Oct": {
+       "addresses": 213,
+       "balance_at_the_end_of_the_freezing_block_usdt": 62433835.610093,
+       "received_by_the_end_of_the_utc_day_usdt": 867963.732351,
+       "received_within_24_hours_usdt": 988782.202408,
+       "received_up_to_the_later_level_usdt": 2195998.287482
+      },
+      "Nov": {
+       "addresses": 205,
+       "balance_at_the_end_of_the_freezing_block_usdt": 52829666.61665,
+       "received_by_the_end_of_the_utc_day_usdt": 1070194.784639,
+       "received_within_24_hours_usdt": 2744341.457367,
+       "received_up_to_the_later_level_usdt": 5916081.561185
+      },
+      "Dec": {
+       "addresses": 152,
+       "balance_at_the_end_of_the_freezing_block_usdt": 41628129.221977,
+       "received_by_the_end_of_the_utc_day_usdt": 5264084.08366,
+       "received_within_24_hours_usdt": 11878362.313937,
+       "received_up_to_the_later_level_usdt": 19739410.877615
+      }
+     }
+    },
+    "other_measures_of_the_exact_cohort": {
+     "balance_before_submission_usdt": 890939973.506021,
+     "funds_at_stake_usdt": 915112622.920256,
+     "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 879216709.712112
+    },
+    "other_measures_by_month": {
+     "Jan": {
+      "balance_before_submission_usdt": 26183190.868203,
+      "funds_at_stake_usdt": 28206082.174427,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 29919157.675554
+     },
+     "Feb": {
+      "balance_before_submission_usdt": 50097015.639447,
+      "funds_at_stake_usdt": 51053970.58419,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 49759746.943743
+     },
+     "Mar": {
+      "balance_before_submission_usdt": 69719465.57586,
+      "funds_at_stake_usdt": 71130101.593852,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 65599882.699217
+     },
+     "Apr": {
+      "balance_before_submission_usdt": 131649672.808359,
+      "funds_at_stake_usdt": 136685138.404351,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 131814883.418443
+     },
+     "May": {
+      "balance_before_submission_usdt": 56910309.569224,
+      "funds_at_stake_usdt": 64526957.476992,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 65611436.631803
+     },
+     "Jun": {
+      "balance_before_submission_usdt": 130449543.537504,
+      "funds_at_stake_usdt": 132103428.2044,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 90480043.290507
+     },
+     "Jul": {
+      "balance_before_submission_usdt": 108550905.845051,
+      "funds_at_stake_usdt": 110189564.050503,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 111271391.872442
+     },
+     "Aug": {
+      "balance_before_submission_usdt": 78429425.709279,
+      "funds_at_stake_usdt": 79640567.563291,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 80569865.677366
+     },
+     "Sep": {
+      "balance_before_submission_usdt": 75848466.761233,
+      "funds_at_stake_usdt": 76356958.670093,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 84208660.268314
+     },
+     "Oct": {
+      "balance_before_submission_usdt": 65876624.131468,
+      "funds_at_stake_usdt": 66861849.810032,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 63973991.903805
+     },
+     "Nov": {
+      "balance_before_submission_usdt": 54822935.149153,
+      "funds_at_stake_usdt": 55135837.106462,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 55985864.020866
+     },
+     "Dec": {
+      "balance_before_submission_usdt": 42402417.91124,
+      "funds_at_stake_usdt": 43222167.281663,
+      "destroyed_amount_where_later_destroyed_else_end_of_block_usdt": 50021785.310052
+     }
+    },
+    "addresses_without_an_exact_balance": {
+     "addresses": 19,
+     "counted_back_from_a_later_level": 16,
+     "counted_back_usdt": 999318.045149,
+     "counted_back": [
+      {
+       "address": "TLXrgEWxGvxTPZS7bikYqopQeMMh1gyuFT",
+       "exec_ts": 1739213418,
+       "later_level": "head",
+       "balance_usdt": 5547.57637
+      },
+      {
+       "address": "TUXY1scZDeR18yRcY43ns1VNBpbakmxE1f",
+       "exec_ts": 1739213436,
+       "later_level": "head",
+       "balance_usdt": 79072.042898
+      },
+      {
+       "address": "TNabXukdqUfmFB2AwC81ktfZJcaXLBQ5Pr",
+       "exec_ts": 1739213439,
+       "later_level": "head",
+       "balance_usdt": 578559.0547
+      },
+      {
+       "address": "TDDeBWzRG2gKqKU2zT3WM1auaEVMAdX1ey",
+       "exec_ts": 1739213442,
+       "later_level": "head",
+       "balance_usdt": 60379.738
+      },
+      {
+       "address": "TY7FrVe1EgmPJUrfMwfLLZEG3mjoaTraLU",
+       "exec_ts": 1741615428,
+       "later_level": "head",
+       "balance_usdt": 0.0
+      },
+      {
+       "address": "TYReRCEj45313fJkwuL3Sz8hDDvZtckFnU",
+       "exec_ts": 1741615437,
+       "later_level": "head",
+       "balance_usdt": 0.0
+      },
+      {
+       "address": "TCdB7kBa2TFng6Kc57Uf6ai2psBGi5zyij",
+       "exec_ts": 1742229534,
+       "later_level": "destruction",
+       "balance_usdt": 86236.00126
+      },
+      {
+       "address": "TAKWAyJStXKYhL78kPH44bMrhHhiH1uxx9",
+       "exec_ts": 1745479125,
+       "later_level": "head",
+       "balance_usdt": 13762.181619
+      },
+      {
+       "address": "TBFYfmUn1AZWy2J4QiCZJg8q2SScKY6mDL",
+       "exec_ts": 1748444217,
+       "later_level": "destruction",
+       "balance_usdt": 118371.52429
+      },
+      {
+       "address": "TX6FjHcpVeieS4PCBEWgKcR1DedcT2rPi5",
+       "exec_ts": 1751922759,
+       "later_level": "head",
+       "balance_usdt": 31865.689695
+      },
+      {
+       "address": "TY9KR2qoJiRFDKtPxPsy6UR6bb4bmnoR66",
+       "exec_ts": 1752613929,
+       "later_level": "head",
+       "balance_usdt": 206.378587
+      },
+      {
+       "address": "TRAAZ4cRnRi5gpWYMdPwNG3Yg7eDdNK9Ae",
+       "exec_ts": 1754680089,
+       "later_level": "head",
+       "balance_usdt": 7.539868
+      },
+      {
+       "address": "TXUdM7yZChSYb73AaC59na9h7z3WxHcabc",
+       "exec_ts": 1754680092,
+       "later_level": "head",
+       "balance_usdt": 10212.038958
+      },
+      {
+       "address": "TCNTdakbmgSZasagGy7iBtB3awRs9uJya6",
+       "exec_ts": 1758704889,
+       "later_level": "head",
+       "balance_usdt": 15098.278904
+      },
+      {
+       "address": "TDpwBeBt6KPz2HJRzNNXy62gT1yU1MFLTS",
+       "exec_ts": 1760711622,
+       "later_level": "head",
+       "balance_usdt": 0.0
+      },
+      {
+       "address": "THGRp6CbGGhDBLGuoTZki5fpoUtR8R54Dx",
+       "exec_ts": 1760711625,
+       "later_level": "head",
+       "balance_usdt": 0.0
+      }
+     ],
+     "not_resolved": [
+      {
+       "address": "TUMWU1UWiEyvymPv8nxZetrx9TAm7TXo6Q",
+       "exec_ts": 1746131424,
+       "class": "unknown",
+       "lower_bound_usdt": 0.0,
+       "upper_bound_usdt": null
+      },
+      {
+       "address": "TAJ6GowMbN3TDx7YPoLTthkUaSngviNSf7",
+       "exec_ts": 1751922795,
+       "class": "bounded",
+       "lower_bound_usdt": 449694.475475,
+       "upper_bound_usdt": null
+      },
+      {
+       "address": "TFuyhwxUmn6joMzVV5twGnNPndWNErSNDy",
+       "exec_ts": 1762786650,
+       "class": "unknown",
+       "lower_bound_usdt": 0.0,
+       "upper_bound_usdt": null
+      }
+     ]
+    },
+    "exact_cohort_verification": {
+     "addresses": 3487,
+     "equal_a_later_level": 2391,
+     "reach_it_with_listed_inflows": 906,
+     "compared_transfer_by_transfer": 190
+    }
+   },
+   "history_against_second_listing": {
+    "listing": "https://apilist.tronscanapi.com/api/transfer/trc20, direction = 0 (both), keyless",
+    "rule": "every USDT transfer of the address up to the end of the execution block, as a multiset of (transaction, sender, recipient, value)",
+    "sample": {
+     "seed": "balance-at-freeze/history-completeness/1",
+     "per_stratum": 60,
+     "strata_by_history_rows": [
+      "0",
+      "1-10",
+      "11-100",
+      "101-1000",
+      ">1000"
+     ],
+     "large": "every exact 2025 freeze of at least 1,000,000 USDT",
+     "untested": "every exact 2025 freeze without a later level"
+    },
+    "all": {
+     "freezes": 673,
+     "compared": 673,
+     "identical": 673,
+     "differing": 0,
+     "transfers_matched": 346214,
+     "only_in_local_history": 0,
+     "only_in_listing": 0,
+     "net_flow_equal": 673
+    },
+    "by_reason": {
+     "sample": {
+      "freezes": 300,
+      "compared": 300,
+      "identical": 300,
+      "differing": 0,
+      "transfers_matched": 198608,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 300
+     },
+     "large_2025": {
+      "freezes": 203,
+      "compared": 203,
+      "identical": 203,
+      "differing": 0,
+      "transfers_matched": 63332,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 203
+     },
+     "no_later_level_2025": {
+      "freezes": 190,
+      "compared": 190,
+      "identical": 190,
+      "differing": 0,
+      "transfers_matched": 107347,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 190
+     },
+     "inflow_identity_fails": {
+      "freezes": 0,
+      "compared": 0,
+      "identical": 0,
+      "differing": 0,
+      "transfers_matched": 0,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 0
+     }
+    },
+    "sample_by_stratum": {
+     "0": {
+      "freezes": 60,
+      "compared": 60,
+      "identical": 60,
+      "differing": 0,
+      "transfers_matched": 0,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 60
+     },
+     "1-10": {
+      "freezes": 60,
+      "compared": 60,
+      "identical": 60,
+      "differing": 0,
+      "transfers_matched": 231,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 60
+     },
+     "11-100": {
+      "freezes": 60,
+      "compared": 60,
+      "identical": 60,
+      "differing": 0,
+      "transfers_matched": 2431,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 60
+     },
+     "101-1000": {
+      "freezes": 60,
+      "compared": 60,
+      "identical": 60,
+      "differing": 0,
+      "transfers_matched": 20916,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 60
+     },
+     ">1000": {
+      "freezes": 60,
+      "compared": 60,
+      "identical": 60,
+      "differing": 0,
+      "transfers_matched": 175030,
+      "only_in_local_history": 0,
+      "only_in_listing": 0,
+      "net_flow_equal": 60
+     }
+    },
+    "differing": [],
+    "local_side_equals_history_table": 673,
+    "requests": 7983,
+    "listing_rows_not_transfers": 0,
+    "incoming_before_the_freeze_where_the_identity_fails": []
+   }
+  }
+ },
+ "results": {
+  "eth": {
+   "freezes": 3109,
+   "movers": 122,
+   "funds_at_stake_raw": 2107869170006600,
+   "funds_at_stake_usdt": 2107869170.0066,
+   "outflow_raw": 89067851785273,
+   "outflow_usdt": 89067851.785273,
+   "frozen_balance_raw": 2018801318221327,
+   "frozen_balance_usdt": 2018801318.221327,
+   "share_left_overall": 0.042255,
+   "funds_at_stake_of_movers_raw": 115328978485930,
+   "funds_at_stake_of_movers_usdt": 115328978.48593,
+   "share_left_among_movers": 0.772294,
+   "per_freeze_share_among_movers": {
+    "n": 122,
+    "min": 0.000116,
+    "p05": 0.006231,
+    "p10": 0.03122,
+    "p25": 0.101794,
+    "p50": 0.54438,
+    "p75": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "mean": 0.553395,
+    "moved_everything": 29,
+    "moved_at_least_half": 63,
+    "moved_under_one_percent": 9
+   },
+   "frozen_balance_distribution_usdt": {
+    "n": 3109,
+    "min": 0.0,
+    "p05": 0.0,
+    "p10": 0.0,
+    "p25": 1088.888888,
+    "p50": 32243.191222,
+    "p75": 200312.686916,
+    "p90": 1000000.0,
+    "p95": 2250621.314095,
+    "max": 100000080.0,
+    "mean": 649341.047997
+   },
+   "frozen_balance_zero": 398,
+   "zero_balance_at_proposal": 373,
+   "zero_balance_at_proposal_and_at_freeze": 370,
+   "funds_at_stake_zero": 369,
+   "concentration": {
+    "largest_freeze_share_of_funds_at_stake": 0.047441,
+    "largest_ten_share_of_funds_at_stake": 0.250432,
+    "largest_outflow_share_of_outflow": 0.304505,
+    "largest_ten_outflows_share_of_outflow": 0.758111
+   },
+   "variant_balance_before_submission": {
+    "balance_before_submission_raw": 2093529115969153,
+    "balance_before_submission_usdt": 2093529115.969153,
+    "share_left_overall": 0.042544,
+    "balance_before_submission_of_movers_usdt": 104440976.134019,
+    "share_left_among_movers": 0.852806,
+    "funds_at_stake_minus_balance_before_submission_usdt": 14340054.037447,
+    "movers_whose_outflow_exceeds_the_balance_before_submission": 9,
+    "movers_with_zero_balance_before_submission": 2
+   },
+   "by_window_bucket": [
+    {
+     "bucket": "<1min",
+     "freezes": 120,
+     "movers": 1,
+     "funds_at_stake_raw": 64568772375616,
+     "funds_at_stake_usdt": 64568772.375616,
+     "outflow_raw": 3827956899000,
+     "outflow_usdt": 3827956.899,
+     "frozen_balance_raw": 60740815476616,
+     "frozen_balance_usdt": 60740815.476616,
+     "share_left_overall": 0.059285,
+     "funds_at_stake_of_movers_raw": 3827956899000,
+     "funds_at_stake_of_movers_usdt": 3827956.899,
+     "share_left_among_movers": 1.0,
+     "frozen_balance_zero": 9
+    },
+    {
+     "bucket": "1min-1h",
+     "freezes": 715,
+     "movers": 15,
+     "funds_at_stake_raw": 781434836497030,
+     "funds_at_stake_usdt": 781434836.49703,
+     "outflow_raw": 50424315554915,
+     "outflow_usdt": 50424315.554915,
+     "frozen_balance_raw": 731010520942115,
+     "frozen_balance_usdt": 731010520.942115,
+     "share_left_overall": 0.064528,
+     "funds_at_stake_of_movers_raw": 52661317129842,
+     "funds_at_stake_of_movers_usdt": 52661317.129842,
+     "share_left_among_movers": 0.957521,
+     "frozen_balance_zero": 79
+    },
+    {
+     "bucket": "1-24h",
+     "freezes": 1600,
+     "movers": 72,
+     "funds_at_stake_raw": 862669596728034,
+     "funds_at_stake_usdt": 862669596.728034,
+     "outflow_raw": 5552602842269,
+     "outflow_usdt": 5552602.842269,
+     "frozen_balance_raw": 857116993885765,
+     "frozen_balance_usdt": 857116993.885765,
+     "share_left_overall": 0.006437,
+     "funds_at_stake_of_movers_raw": 22406610104636,
+     "funds_at_stake_of_movers_usdt": 22406610.104636,
+     "share_left_among_movers": 0.247811,
+     "frozen_balance_zero": 294
+    },
+    {
+     "bucket": "1-7d",
+     "freezes": 305,
+     "movers": 32,
+     "funds_at_stake_raw": 379867650451949,
+     "funds_at_stake_usdt": 379867650.451949,
+     "outflow_raw": 29192345214200,
+     "outflow_usdt": 29192345.2142,
+     "frozen_balance_raw": 350675305237749,
+     "frozen_balance_usdt": 350675305.237749,
+     "share_left_overall": 0.076849,
+     "funds_at_stake_of_movers_raw": 36312011780764,
+     "funds_at_stake_of_movers_usdt": 36312011.780764,
+     "share_left_among_movers": 0.803931,
+     "frozen_balance_zero": 16
+    },
+    {
+     "bucket": ">7d",
+     "freezes": 369,
+     "movers": 2,
+     "funds_at_stake_raw": 19328313953971,
+     "funds_at_stake_usdt": 19328313.953971,
+     "outflow_raw": 70631274889,
+     "outflow_usdt": 70631.274889,
+     "frozen_balance_raw": 19257682679082,
+     "frozen_balance_usdt": 19257682.679082,
+     "share_left_overall": 0.003654,
+     "funds_at_stake_of_movers_raw": 121082571688,
+     "funds_at_stake_of_movers_usdt": 121082.571688,
+     "share_left_among_movers": 0.583331,
+     "frozen_balance_zero": 0
+    }
+   ],
+   "intervals": {
+    "over_freezes": {
+     "units": 3109,
+     "replicates": 2000,
+     "seed": 20261201,
+     "interval": "percentile, 2.5 to 97.5",
+     "share_left_overall": {
+      "lower": 0.019304,
+      "upper": 0.075089,
+      "replicates_defined": 2000
+     },
+     "share_left_among_movers": {
+      "lower": 0.598346,
+      "upper": 0.879751,
+      "replicates_defined": 2000
+     },
+     "variant_overall": {
+      "lower": 0.019446,
+      "upper": 0.07556,
+      "replicates_defined": 2000
+     },
+     "variant_among_movers": {
+      "lower": 0.661368,
+      "upper": 0.980317,
+      "replicates_defined": 2000
+     }
+    },
+    "over_first_freeze_blocks": {
+     "units": 2650,
+     "replicates": 2000,
+     "seed": 20261211,
+     "interval": "percentile, 2.5 to 97.5",
+     "share_left_overall": {
+      "lower": 0.018774,
+      "upper": 0.075459,
+      "replicates_defined": 2000
+     },
+     "share_left_among_movers": {
+      "lower": 0.593397,
+      "upper": 0.879277,
+      "replicates_defined": 2000
+     },
+     "variant_overall": {
+      "lower": 0.018846,
+      "upper": 0.076129,
+      "replicates_defined": 2000
+     },
+     "variant_among_movers": {
+      "lower": 0.665646,
+      "upper": 0.971652,
+      "replicates_defined": 2000
+     }
+    }
+   }
+  },
+  "tron": {
+   "freezes": 8118,
+   "movers": 480,
+   "funds_at_stake_raw": 3970686196866500,
+   "funds_at_stake_usdt": 3970686196.8665,
+   "outflow_raw": 154769752642903,
+   "outflow_usdt": 154769752.642903,
+   "frozen_balance_raw": 3815916444223597,
+   "frozen_balance_usdt": 3815916444.223597,
+   "share_left_overall": 0.038978,
+   "funds_at_stake_of_movers_raw": 272660899673735,
+   "funds_at_stake_of_movers_usdt": 272660899.673735,
+   "share_left_among_movers": 0.567627,
+   "per_freeze_share_among_movers": {
+    "n": 480,
+    "min": 6e-06,
+    "p05": 0.004699,
+    "p10": 0.023556,
+    "p25": 0.16238,
+    "p50": 0.844057,
+    "p75": 0.999999,
+    "p90": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "mean": 0.625506,
+    "moved_everything": 99,
+    "moved_at_least_half": 290,
+    "moved_under_one_percent": 34
+   },
+   "frozen_balance_distribution_usdt": {
+    "n": 8118,
+    "min": 0.0,
+    "p05": 0.0,
+    "p10": 0.0,
+    "p25": 0.305304,
+    "p50": 24074.689326,
+    "p75": 179738.822977,
+    "p90": 750008.710009,
+    "p95": 1706187.612933,
+    "max": 212922653.485554,
+    "mean": 470056.226192
+   },
+   "frozen_balance_zero": 1808,
+   "zero_balance_at_proposal": 1720,
+   "zero_balance_at_proposal_and_at_freeze": 1710,
+   "funds_at_stake_zero": 1709,
+   "concentration": {
+    "largest_freeze_share_of_funds_at_stake": 0.053624,
+    "largest_ten_share_of_funds_at_stake": 0.20947,
+    "largest_outflow_share_of_outflow": 0.241005,
+    "largest_ten_outflows_share_of_outflow": 0.419304
+   },
+   "variant_balance_before_submission": {
+    "balance_before_submission_raw": 3923558013364105,
+    "balance_before_submission_usdt": 3923558013.364105,
+    "share_left_overall": 0.039446,
+    "balance_before_submission_of_movers_usdt": 244168777.321658,
+    "share_left_among_movers": 0.633864,
+    "funds_at_stake_minus_balance_before_submission_usdt": 47128183.502395,
+    "movers_whose_outflow_exceeds_the_balance_before_submission": 94,
+    "movers_with_zero_balance_before_submission": 3
+   },
+   "by_window_bucket": [
+    {
+     "bucket": "<1min",
+     "freezes": 143,
+     "movers": 0,
+     "funds_at_stake_raw": 266174730866860,
+     "funds_at_stake_usdt": 266174730.86686,
+     "outflow_raw": 0,
+     "outflow_usdt": 0.0,
+     "frozen_balance_raw": 266174730866860,
+     "frozen_balance_usdt": 266174730.86686,
+     "share_left_overall": 0.0,
+     "funds_at_stake_of_movers_raw": 0,
+     "funds_at_stake_of_movers_usdt": 0.0,
+     "share_left_among_movers": null,
+     "frozen_balance_zero": 5
+    },
+    {
+     "bucket": "1min-1h",
+     "freezes": 3538,
+     "movers": 94,
+     "funds_at_stake_raw": 2280582700419124,
+     "funds_at_stake_usdt": 2280582700.419124,
+     "outflow_raw": 66467139432604,
+     "outflow_usdt": 66467139.432604,
+     "frozen_balance_raw": 2214115560986520,
+     "frozen_balance_usdt": 2214115560.98652,
+     "share_left_overall": 0.029145,
+     "funds_at_stake_of_movers_raw": 110095210199441,
+     "funds_at_stake_of_movers_usdt": 110095210.199441,
+     "share_left_among_movers": 0.603724,
+     "frozen_balance_zero": 560
+    },
+    {
+     "bucket": "1-24h",
+     "freezes": 3267,
+     "movers": 338,
+     "funds_at_stake_raw": 1337879159184744,
+     "funds_at_stake_usdt": 1337879159.184744,
+     "outflow_raw": 80007073835484,
+     "outflow_usdt": 80007073.835484,
+     "frozen_balance_raw": 1257872085349260,
+     "frozen_balance_usdt": 1257872085.34926,
+     "share_left_overall": 0.059801,
+     "funds_at_stake_of_movers_raw": 147042224417831,
+     "funds_at_stake_of_movers_usdt": 147042224.417831,
+     "share_left_among_movers": 0.54411,
+     "frozen_balance_zero": 450
+    },
+    {
+     "bucket": "1-7d",
+     "freezes": 962,
+     "movers": 48,
+     "funds_at_stake_raw": 82399930375489,
+     "funds_at_stake_usdt": 82399930.375489,
+     "outflow_raw": 8295539374815,
+     "outflow_usdt": 8295539.374815,
+     "frozen_balance_raw": 74104391000674,
+     "frozen_balance_usdt": 74104391.000674,
+     "share_left_overall": 0.100674,
+     "funds_at_stake_of_movers_raw": 15523465056463,
+     "funds_at_stake_of_movers_usdt": 15523465.056463,
+     "share_left_among_movers": 0.534387,
+     "frozen_balance_zero": 793
+    },
+    {
+     "bucket": ">7d",
+     "freezes": 208,
+     "movers": 0,
+     "funds_at_stake_raw": 3649676020283,
+     "funds_at_stake_usdt": 3649676.020283,
+     "outflow_raw": 0,
+     "outflow_usdt": 0.0,
+     "frozen_balance_raw": 3649676020283,
+     "frozen_balance_usdt": 3649676.020283,
+     "share_left_overall": 0.0,
+     "funds_at_stake_of_movers_raw": 0,
+     "funds_at_stake_of_movers_usdt": 0.0,
+     "share_left_among_movers": null,
+     "frozen_balance_zero": 0
+    }
+   ],
+   "intervals": {
+    "over_freezes": {
+     "units": 8118,
+     "replicates": 2000,
+     "seed": 20261202,
+     "interval": "percentile, 2.5 to 97.5",
+     "share_left_overall": {
+      "lower": 0.024158,
+      "upper": 0.061627,
+      "replicates_defined": 2000
+     },
+     "share_left_among_movers": {
+      "lower": 0.428259,
+      "upper": 0.69823,
+      "replicates_defined": 2000
+     },
+     "variant_overall": {
+      "lower": 0.024377,
+      "upper": 0.062357,
+      "replicates_defined": 2000
+     },
+     "variant_among_movers": {
+      "lower": 0.476323,
+      "upper": 0.780432,
+      "replicates_defined": 2000
+     }
+    },
+    "over_first_freeze_blocks": {
+     "units": 6539,
+     "replicates": 2000,
+     "seed": 20261212,
+     "interval": "percentile, 2.5 to 97.5",
+     "share_left_overall": {
+      "lower": 0.024102,
+      "upper": 0.062065,
+      "replicates_defined": 2000
+     },
+     "share_left_among_movers": {
+      "lower": 0.433412,
+      "upper": 0.704158,
+      "replicates_defined": 2000
+     },
+     "variant_overall": {
+      "lower": 0.024367,
+      "upper": 0.063009,
+      "replicates_defined": 2000
+     },
+     "variant_among_movers": {
+      "lower": 0.482515,
+      "upper": 0.785228,
+      "replicates_defined": 2000
+     }
+    }
+   },
+   "all_paired_freezes_bound": {
+    "freezes": 8273,
+    "outflow_usdt": 169274602.890488,
+    "funds_at_stake_at_least_usdt": 4026488634.252094,
+    "share_left_overall_at_most": 0.04204,
+    "note": "a freeze without an exact frozen balance enters with its lower bound, or zero; no upper bound exists for all of them, so no lower limit of the share is given"
+   },
+   "if_balances_counted_back_were_used": {
+    "status": "not applied: exactness classes, size classes and results are unchanged",
+    "freezes_added": 78,
+    "freezes": 8196,
+    "movers": 498,
+    "funds_at_stake_usdt": 4022982051.393568,
+    "outflow_usdt": 155875014.021388,
+    "frozen_balance_usdt": 3867107037.37218,
+    "share_left_overall": 0.038746,
+    "funds_at_stake_of_movers_usdt": 304849631.01399,
+    "share_left_among_movers": 0.511318,
+    "first_freeze_size_classes_added": {
+     "zero": 17,
+     "<1e3": 11,
+     "1e3-1e5": 41,
+     "1e5-1e6": 18,
+     ">=1e6": 10
+    }
+   }
+  }
+ },
+ "size_class_counts": {
+  "eth": {
+   "first_freeze_addresses": 3099,
+   "by_exactness": {
+    "exact_archive": 3099
+   },
+   "size_class": {
+    "zero": 395,
+    "<1e3": 361,
+    "1e3-1e5": 1217,
+    "1e5-1e6": 800,
+    ">=1e6": 326
+   },
+   "without_size_class": 0,
+   "size_class_from_bounds": {
+    "zero": 0,
+    "<1e3": 0,
+    "1e3-1e5": 0,
+    "1e5-1e6": 0,
+    ">=1e6": 0
+   },
+   "all_freezes_size_class": {
+    "zero": 398,
+    "<1e3": 363,
+    "1e3-1e5": 1218,
+    "1e5-1e6": 804,
+    ">=1e6": 326
+   }
+  },
+  "tron": {
+   "first_freeze_addresses": 8272,
+   "by_exactness": {
+    "bounded": 75,
+    "exact_history": 8093,
+    "unknown": 104
+   },
+   "size_class": {
+    "zero": 1801,
+    "<1e3": 1103,
+    "1e3-1e5": 2459,
+    "1e5-1e6": 2068,
+    ">=1e6": 662
+   },
+   "without_size_class": 179,
+   "size_class_from_bounds": {
+    "zero": 0,
+    "<1e3": 0,
+    "1e3-1e5": 6,
+    "1e5-1e6": 1,
+    ">=1e6": 2
+   },
+   "all_freezes_size_class": {
+    "zero": 1808,
+    "<1e3": 1105,
+    "1e3-1e5": 2467,
+    "1e5-1e6": 2075,
+    ">=1e6": 663
+   }
+  }
+ },
+ "limits": [
+  "Ethereum balances are state reads at two blocks. They do not order events inside a block: a transfer received in the execution block after the AddedBlackList log is part of the frozen balance, and one received in the submission block is part of the window's inflow.",
+  "The two Ethereum endpoints are different operators; that their upstream nodes are independent was not established.",
+  "A Tron frozen balance is exact only as far as the address history is complete. The outflow side is checked against the exact logs and the level against later destructions and head state. Where the later level is higher, a transfer received before the freeze and missing from the history would look like a later inflow; that is ruled out only as far as the second listing's transfers after the freeze account for the whole difference (checks.tron.inflows_after_the_freeze). Exact freezes without a later level are tested by neither, and histories are compared with the second listing on a sample (checks.tron.history_against_second_listing), not on every address.",
+  "The second listing is one more provider of the same chain data, read without a key. A page of it can be short without being the last, so a window is read until an empty page; an empty page that is not the end would go unnoticed, except that the inflow identity then fails.",
+  "A balance counted back from a later level rests on that one listing and is reported, not used: the published classes, size classes and results do not include it.",
+  "Tron results cover the freezes with an exact balance only. The others are not a random subset: nearly all are addresses whose history was cut off at the page cap of the fetch, the most active addresses (coverage.tron.history_flags_of_paired_freezes).",
+  "A destroyed amount bounds the frozen balance from above, not from below: an address can still receive after it is blacklisted.",
+  "The overall share is a ratio of sums in which a few large freezes weigh heavily (results.<chain>.concentration); the bootstrap intervals describe that sensitivity and are not forecast intervals.",
+  "Head-state Tron balances are read at the chain head, not at a pinned block, and test the reconstruction only for addresses still blacklisted there."
+ ]
+}

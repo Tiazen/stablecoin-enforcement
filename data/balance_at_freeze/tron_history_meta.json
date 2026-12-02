@@ -1,0 +1,33 @@
+{
+ "stores": [
+  {
+   "label": "ident",
+   "transfers": "data/ident_history_tron.ndjson",
+   "status": "data/ident_history_tron_status.csv",
+   "bytes": 1111622158,
+   "sha256": "87b1a39e6884a482eb8453c57db623d2db3aa729fe4251a41b809e8936269b57",
+   "status_sha256": "c64fa44c4cd8710e7fa481778a7001b8dff4dc50a6e0c72c002c0116661708a8",
+   "rows_of_frozen_addresses": 1973978,
+   "frozen_addresses_with_rows": 7256,
+   "stale_rows_dropped": 0
+  },
+  {
+   "label": "deep",
+   "transfers": "data/drain_balance_tron.ndjson",
+   "status": "data/drain_balance_tron_status.csv",
+   "bytes": 475590910,
+   "sha256": "f009ce5670f649c70b3cd6fc4d7100fb0a9863f1490bd52edb6c7123083542c9",
+   "status_sha256": "c6d9ec4349c044d3815d3f973c128d989b4537c409cb283c4a75a412f453584d",
+   "rows_of_frozen_addresses": 1990951,
+   "frozen_addresses_with_rows": 774,
+   "stale_rows_dropped": 10706
+  }
+ ],
+ "merged_rows_of_frozen_addresses": 3957594,
+ "addresses_in_both_stores": 627,
+ "deep_pull_holds_a_row_at_its_cutoff_second": 601,
+ "freezes": 8299,
+ "addresses": 8272,
+ "addresses_without_a_fetch_record": 26,
+ "destructions": 1174
+}

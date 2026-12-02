@@ -1,4 +1,3 @@
-* text=auto eol=lf
-*.gz binary
-*.png binary
-*.pdf binary
+# The checksums in results/MANIFEST.md are of the bytes in this repository, and many of its
+# data files end their lines with CRLF: git must store and check out every file unchanged.
+* -text

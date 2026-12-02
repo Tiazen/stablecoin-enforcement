@@ -1,0 +1,12 @@
+% Abstract route model for the notation of the blocking family.
+\begin{tikzpicture}[font=\footnotesize,>=Latex,
+ box/.style={draw=navy,rounded corners=2pt,fill=navy!4,align=center,minimum height=7mm,inner sep=4pt}]
+\node[box] (ledger) at (0,0) {token step\\controller $C$};
+\node[box] (gateone) at (2.4,0.65) {gate $G_1$};
+\node[box] (gatetwo) at (2.4,-0.65) {gate $G_2$};
+\node[box] (value) at (4.8,0) {settlement};
+\draw[->] (ledger) -- (gateone) -- (value);
+\draw[->] (ledger) -- (gatetwo) -- (value);
+\node[align=center,text width=7.2cm,anchor=north] at (2.35,-1.0)
+{With only these gates, minimal blockers are $\{C\}$ and $\{G_1,G_2\}$.\\One alternative gate alone leaves the other route open.};
+\end{tikzpicture}

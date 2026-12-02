@@ -1,0 +1,3584 @@
+[
+ {
+  "key": "GUSD-impl",
+  "name": "Gemini ERC20Impl (GUSD logic)",
+  "chainid": 1,
+  "token": "0x6704Ba24B8640BCcEe6BF2fd276a6a1b8EDf4Ade",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:GUSD-impl",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "ERC20Impl",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x6704ba24b8640bccee6bf2fd276a6a1b8edf4ade",
+  "impl_contract_name": "ERC20Impl",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 50,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "requestCustodianChange",
+    "decl": "function requestCustodianChange(address _proposedCustodian) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 99,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmCustodianChange",
+    "decl": "function confirmCustodianChange(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 119,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "requestImplChange",
+    "decl": "function requestImplChange(address _proposedImpl) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 202,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmImplChange",
+    "decl": "function confirmImplChange(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 223,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "requestPrint",
+    "decl": "function requestPrint(address _receiver, uint256 _value) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 627,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmPrint",
+    "decl": "function confirmPrint(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 650,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "enableSweep",
+    "decl": "function enableSweep(uint8[] _vs, bytes32[] _rs, bytes32[] _ss, address _to) public onlySweeper",
+    "file": "<flat>",
+    "line": 752,
+    "modifiers": "public onlySweeper"
+   },
+   {
+    "name": "replaySweep",
+    "decl": "function replaySweep(address[] _froms, address _to) public onlySweeper",
+    "file": "<flat>",
+    "line": 797,
+    "modifiers": "public onlySweeper"
+   }
+  ],
+  "settlement_functions": [
+   {
+    "name": "burn",
+    "decl": "function burn(uint256 _value) public returns (bool success)",
+    "file": "<flat>",
+    "line": 680,
+    "body": "{\r\n        uint256 balanceOfSender = erc20Store.balances(msg.sender);\r\n        require(_value <= balanceOfSender);\r\n\r\n        erc20Store.setBalance(msg.sender, balanceOfSender - _value);\r\n        erc20Store.setTotalSupply(erc20Store.totalSupply() - _value);\r\n\r\n        erc20Proxy.emitTransfer(msg.sender, address(0), _value);\r\n\r\n        return true;\r\n    }",
+    "modifiers": "public returns (bool success)"
+   }
+  ],
+  "state_declarations": [
+   "uint256 public lockRequestCount;",
+   "mapping (bytes32 => CustodianChangeRequest) public custodianChangeReqs;",
+   "mapping (bytes32 => ImplChangeRequest) public implChangeReqs;",
+   "uint8 public decimals;",
+   "mapping (address => bool) public sweptSet;",
+   "mapping (bytes32 => PendingPrint) public pendingPrintMap;",
+   "uint256 public totalSupply;",
+   "mapping (address => uint256) public balances;",
+   "mapping (address => mapping (address => uint256)) public allowed;"
+  ],
+  "accesscontrol_roles": {
+   "sweepMsg": {
+    "hash": "0xf101e988a0467eba0602bdb3edbc4bcab5cb1f93d096c12ef93fdc0638f28f75",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "custodian()": "0x72519fa6cd095c99d5d67e31ddc117409bc5c047",
+   "erc20Proxy()": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+   "sweeper()": "0xd24400ae8bfebb18ca49be86258a3c749cf46853",
+   "erc20Store()": "0xc42b14e49744538e3c239f8ae48a1eaaf35e68a0"
+  },
+  "holders": {
+   "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd": {
+    "address": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+    "is_contract": true,
+    "code_size": 3490,
+    "contract_name": "ERC20Proxy",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "custodian()": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x72519fa6cd095c99d5d67e31ddc117409bc5c047": {
+    "address": "0x72519fa6cd095c99d5d67e31ddc117409bc5c047",
+    "is_contract": true,
+    "code_size": 1644,
+    "contract_name": "PrintLimiter",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "custodian()": "0x1789cca7430aacbdb7c89f9b5695a9c06e4764eb"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x72519fa6cd095c99d5d67e31ddc117409bc5c047",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xc42b14e49744538e3c239f8ae48a1eaaf35e68a0": {
+    "address": "0xc42b14e49744538e3c239f8ae48a1eaaf35e68a0",
+    "is_contract": true,
+    "code_size": 2026,
+    "contract_name": "ERC20Store",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "custodian()": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xc42b14e49744538e3c239f8ae48a1eaaf35e68a0",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xd24400ae8bfebb18ca49be86258a3c749cf46853": {
+    "address": "0xd24400ae8bfebb18ca49be86258a3c749cf46853",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xd24400ae8bfebb18ca49be86258a3c749cf46853",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "GUSD-custodian",
+  "name": "Gemini GUSD custodian",
+  "chainid": 1,
+  "token": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:GUSD-custodian",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421",
+  "impl_contract_name": "",
+  "source_files": [],
+  "n_functions": 0,
+  "freeze_functions": [],
+  "governance_functions": [],
+  "settlement_functions": [],
+  "state_declarations": [],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "USDY-blocklist",
+  "name": "Ondo Blocklist registry",
+  "chainid": 1,
+  "token": "0xd8c8174691D936e2c80114eC449037B13421B0a8",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:USDY-blocklist",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "Blocklist",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xd8c8174691d936e2c80114ec449037b13421b0a8",
+  "impl_contract_name": "Blocklist",
+  "source_files": [
+   "contracts/external/openzeppelin/contracts/access/Ownable.sol",
+   "contracts/external/openzeppelin/contracts/access/Ownable2Step.sol",
+   "contracts/external/openzeppelin/contracts/utils/Context.sol",
+   "contracts/interfaces/IBlocklist.sol",
+   "contracts/usdy/blocklist/Blocklist.sol"
+  ],
+  "n_functions": 17,
+  "freeze_functions": [
+   {
+    "name": "addToBlocklist",
+    "decl": "function addToBlocklist(address[] calldata accounts) external",
+    "file": "contracts/interfaces/IBlocklist.sol",
+    "line": 19,
+    "modifiers": "external",
+    "confiscation": false
+   },
+   {
+    "name": "removeFromBlocklist",
+    "decl": "function removeFromBlocklist(address[] calldata accounts) external",
+    "file": "contracts/interfaces/IBlocklist.sol",
+    "line": 21,
+    "modifiers": "external",
+    "confiscation": false
+   },
+   {
+    "name": "addToBlocklist",
+    "decl": "function addToBlocklist(address[] calldata accounts) external onlyOwner",
+    "file": "contracts/usdy/blocklist/Blocklist.sol",
+    "line": 43,
+    "modifiers": "external onlyOwner",
+    "confiscation": false
+   },
+   {
+    "name": "removeFromBlocklist",
+    "decl": "function removeFromBlocklist(address[] calldata accounts) external onlyOwner",
+    "file": "contracts/usdy/blocklist/Blocklist.sol",
+    "line": 55,
+    "modifiers": "external onlyOwner",
+    "confiscation": false
+   }
+  ],
+  "governance_functions": [],
+  "settlement_functions": [
+   {
+    "name": "renounceOwnership",
+    "decl": "function renounceOwnership() public virtual onlyOwner",
+    "file": "contracts/external/openzeppelin/contracts/access/Ownable.sol",
+    "line": 57,
+    "body": "{\n    _transferOwnership(address(0));\n  }",
+    "modifiers": "public virtual onlyOwner"
+   },
+   {
+    "name": "transferOwnership",
+    "decl": "function transferOwnership(address newOwner) public virtual onlyOwner",
+    "file": "contracts/external/openzeppelin/contracts/access/Ownable.sol",
+    "line": 65,
+    "body": "{\n    require(newOwner != address(0), \"Ownable: new owner is the zero address\");\n    _transferOwnership(newOwner);\n  }",
+    "modifiers": "public virtual onlyOwner"
+   },
+   {
+    "name": "transferOwnership",
+    "decl": "function transferOwnership(address newOwner) public virtual override onlyOwner",
+    "file": "contracts/external/openzeppelin/contracts/access/Ownable2Step.sol",
+    "line": 35,
+    "body": "{\n        _pendingOwner = newOwner;\n        emit OwnershipTransferStarted(owner(), newOwner);\n    }",
+    "modifiers": "public virtual override onlyOwner"
+   }
+  ],
+  "state_declarations": [
+   "mapping(address => bool) private blockedAddresses;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "owner()": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173"
+  },
+  "holders": {
+   "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173": {
+    "address": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+    "is_contract": true,
+    "code_size": 171,
+    "contract_name": "SafeProxy",
+    "verified": true,
+    "impl_of_holder": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+    "probes": {
+     "getOwners()": [
+      "0xae8224d6439b7bdcc97b97190183acd23c895416",
+      "0x72bb40789689fd27c9edc6b2ba6ffcdb2a509afd"
+     ],
+     "getThreshold()": 1,
+     "VERSION()": "1.4.1"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 1,
+    "signers": 2,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [
+   {
+    "name": "BlockedAddressesAdded",
+    "signature": "BlockedAddressesAdded(address[])",
+    "topic0": "0x3a615a701ac9b684212c0070be113e8c7847390b2cb8a03c9998684e2a86ae29",
+    "emitted_by": [
+     {
+      "function": "addToBlocklist",
+      "file": "contracts/usdy/blocklist/Blocklist.sol",
+      "line": 47
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/USDY-blocklist_BlockedAddressesAdded.csv",
+    "count": 13
+   },
+   {
+    "name": "BlockedAddressesRemoved",
+    "signature": "BlockedAddressesRemoved(address[])",
+    "topic0": "0x825ac0fb57c227a7d56aba274d9e0e69c9c6b837841a26298e3e0148c201ba28",
+    "emitted_by": [
+     {
+      "function": "removeFromBlocklist",
+      "file": "contracts/usdy/blocklist/Blocklist.sol",
+      "line": 59
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/USDY-blocklist_BlockedAddressesRemoved.csv",
+    "count": 6
+   }
+  ],
+  "event_census_to_block": 25940896,
+  "event_counts": {
+   "BlockedAddressesAdded": 13,
+   "BlockedAddressesRemoved": 6
+  }
+ },
+ {
+  "key": "TUSD-owner",
+  "name": "TrueUSD TokenController proxy",
+  "chainid": 1,
+  "token": "0x0000000000075EFBeE23fe2de1bd0b7690883cc9",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:TUSD-owner",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "OwnedUpgradeabilityProxy",
+  "etherscan_proxy_flag": "1",
+  "etherscan_implementation": "0x3c394f54df0d8db742d67952c4236e41ae343776",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_source": "implementation() at the pinned block",
+  "implementation_used": "0x3c394f54df0d8db742d67952c4236e41ae343776",
+  "impl_contract_name": "TokenControllerV3",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 79,
+  "freeze_functions": [
+   {
+    "name": "reclaimEther",
+    "decl": "function reclaimEther(address payable _to) external",
+    "file": "<flat>",
+    "line": 340,
+    "modifiers": "external",
+    "confiscation": true
+   },
+   {
+    "name": "reclaimToken",
+    "decl": "function reclaimToken(IERC20 token, address _to) external",
+    "file": "<flat>",
+    "line": 342,
+    "modifiers": "external",
+    "confiscation": true
+   },
+   {
+    "name": "setBlacklisted",
+    "decl": "function setBlacklisted(address account, bool isBlacklisted) external",
+    "file": "<flat>",
+    "line": 344,
+    "modifiers": "external",
+    "confiscation": false
+   },
+   {
+    "name": "destroyBlackFunds",
+    "decl": "function destroyBlackFunds(address _blackListedUser) external",
+    "file": "<flat>",
+    "line": 346,
+    "modifiers": "external",
+    "confiscation": true
+   },
+   {
+    "name": "pauseMints",
+    "decl": "function pauseMints() external onlyMintPauserOrOwner",
+    "file": "<flat>",
+    "line": 876,
+    "modifiers": "external onlyMintPauserOrOwner",
+    "confiscation": false
+   },
+   {
+    "name": "unpauseMints",
+    "decl": "function unpauseMints() external onlyOwner",
+    "file": "<flat>",
+    "line": 884,
+    "modifiers": "external onlyOwner",
+    "confiscation": false
+   },
+   {
+    "name": "pauseMint",
+    "decl": "function pauseMint(uint256 _opIndex) external onlyMintPauserOrOwner",
+    "file": "<flat>",
+    "line": 893,
+    "modifiers": "external onlyMintPauserOrOwner",
+    "confiscation": false
+   },
+   {
+    "name": "unpauseMint",
+    "decl": "function unpauseMint(uint256 _opIndex) external onlyOwner",
+    "file": "<flat>",
+    "line": 902,
+    "modifiers": "external onlyOwner",
+    "confiscation": false
+   },
+   {
+    "name": "requestReclaimEther",
+    "decl": "function requestReclaimEther() external onlyOwner",
+    "file": "<flat>",
+    "line": 953,
+    "body": "{\r\n        token.reclaimEther(owner);\r\n    }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   },
+   {
+    "name": "requestReclaimToken",
+    "decl": "function requestReclaimToken(IERC20 _token) external onlyOwner",
+    "file": "<flat>",
+    "line": 962,
+    "body": "{\r\n        token.reclaimToken(_token, owner);\r\n    }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   },
+   {
+    "name": "pauseToken",
+    "decl": "function pauseToken() external virtual onlyOwner",
+    "file": "<flat>",
+    "line": 969,
+    "modifiers": "external virtual onlyOwner",
+    "confiscation": false
+   },
+   {
+    "name": "reclaimEther",
+    "decl": "function reclaimEther(address payable _to) external onlyOwner",
+    "file": "<flat>",
+    "line": 987,
+    "body": "{\r\n        _to.transfer(address(this).balance);\r\n    }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   },
+   {
+    "name": "reclaimToken",
+    "decl": "function reclaimToken(IERC20 _token, address _to) external onlyOwner",
+    "file": "<flat>",
+    "line": 996,
+    "body": "{\r\n        uint256 balance = _token.balanceOf(address(this));\r\n        _token.transfer(_to, balance);\r\n    }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   },
+   {
+    "name": "addBlacklist",
+    "decl": "function addBlacklist(address _evilUser) external onlyBlacklistAdminOrOwner",
+    "file": "<flat>",
+    "line": 1014,
+    "modifiers": "external onlyBlacklistAdminOrOwner",
+    "confiscation": false
+   },
+   {
+    "name": "removeBlacklist",
+    "decl": "function removeBlacklist(address _clearedUser) external onlyOwner",
+    "file": "<flat>",
+    "line": 1022,
+    "modifiers": "external onlyOwner",
+    "confiscation": false
+   },
+   {
+    "name": "destroyBlackFunds",
+    "decl": "function destroyBlackFunds(address _blackListedUser) external onlyOwner",
+    "file": "<flat>",
+    "line": 1030,
+    "body": "{\r\n        token.destroyBlackFunds(_blackListedUser);\r\n    }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   }
+  ],
+  "governance_functions": [
+   {
+    "name": "requestMint",
+    "decl": "function requestMint(address _to, uint256 _value) external mintNotPaused onlyMintKeyOrOwner",
+    "file": "<flat>",
+    "line": 717,
+    "modifiers": "external mintNotPaused onlyMintKeyOrOwner"
+   },
+   {
+    "name": "requestReclaimEther",
+    "decl": "function requestReclaimEther() external onlyOwner",
+    "file": "<flat>",
+    "line": 953,
+    "body": "{\r\n        token.reclaimEther(owner);\r\n    }",
+    "modifiers": "external onlyOwner"
+   },
+   {
+    "name": "requestReclaimToken",
+    "decl": "function requestReclaimToken(IERC20 _token) external onlyOwner",
+    "file": "<flat>",
+    "line": 962,
+    "body": "{\r\n        token.reclaimToken(_token, owner);\r\n    }",
+    "modifiers": "external onlyOwner"
+   }
+  ],
+  "settlement_functions": [
+   {
+    "name": "mint",
+    "decl": "function mint(address account, uint256 amount) external",
+    "file": "<flat>",
+    "line": 332,
+    "modifiers": "external"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint256 amount) external",
+    "file": "<flat>",
+    "line": 334,
+    "modifiers": "external"
+   },
+   {
+    "name": "transferOwnership",
+    "decl": "function transferOwnership(address payable newOwner) external onlyOwner",
+    "file": "<flat>",
+    "line": 593,
+    "body": "{\r\n        pendingOwner = newOwner;\r\n        emit NewOwnerPending(address(owner), address(pendingOwner));\r\n    }",
+    "modifiers": "external onlyOwner"
+   }
+  ],
+  "state_declarations": [
+   "mapping(address => bool) approved;",
+   "uint256 public instantMintThreshold;",
+   "uint256 public ratifiedMintThreshold;",
+   "uint256 public multiSigMintThreshold;",
+   "uint256 public instantMintLimit;",
+   "uint256 public ratifiedMintLimit;",
+   "uint256 public multiSigMintLimit;",
+   "uint256 public instantMintPool;",
+   "uint256 public ratifiedMintPool;",
+   "uint256 public multiSigMintPool;",
+   "uint256 public mintReqInvalidBeforeThisBlock;"
+  ],
+  "accesscontrol_roles": {
+   "IS_BLACKLIST_ADMIN": {
+    "hash": "0x6973426c61636b6c69737441646d696e00000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "IS_MINT_PAUSER": {
+    "hash": "0x6973545553444d696e7450617573657273000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "IS_MINT_RATIFIER": {
+    "hash": "0x6973545553444d696e7452617469666965720000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "IS_REGISTRY_ADMIN": {
+    "hash": "0x6973526567697374727941646d696e0000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "PAUSED_IMPLEMENTATION()": "0x3c8984dce8f68fcdeeeafd9e0eca3598562ed291",
+   "mintKey()": "0x641fa213531e4a013214320dcca9ece7a4e84ce2",
+   "owner()": "0x93fde11c8107127a80ce95100df611790e4413c9",
+   "proofOfReserveEnabler()": "0x909e1d88558e06bccc6f07d3c6aed5d8ff6e59cc",
+   "registry()": "0xccd19a52768342fc5f00b1b206d60333c3a9aba2",
+   "token()": "0x0000000000085d4780b73119b644ae5ecd22b376",
+   "trueRewardManager()": "0x62cb1071882e70ae9c608053c1b69469302a1890"
+  },
+  "holders": {
+   "0x0000000000085d4780b73119b644ae5ecd22b376": {
+    "address": "0x0000000000085d4780b73119b644ae5ecd22b376",
+    "is_contract": true,
+    "code_size": 1479,
+    "contract_name": "OwnedUpgradeabilityProxy",
+    "verified": true,
+    "impl_of_holder": "0xdbc97a631c2fee80417d5d69f32b198c8c39c27e",
+    "probes": {
+     "owner()": "0x0000000000075efbee23fe2de1bd0b7690883cc9"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x0000000000085d4780b73119b644ae5ecd22b376",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x3c8984dce8f68fcdeeeafd9e0eca3598562ed291": {
+    "address": "0x3c8984dce8f68fcdeeeafd9e0eca3598562ed291",
+    "is_contract": true,
+    "code_size": 5624,
+    "contract_name": "PausedTrueUSD",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "owner()": "0xf6e2da7d82ee49f76ce652bc0beb546cbe0ea521"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x3c8984dce8f68fcdeeeafd9e0eca3598562ed291",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x62cb1071882e70ae9c608053c1b69469302a1890": {
+    "address": "0x62cb1071882e70ae9c608053c1b69469302a1890",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x62cb1071882e70ae9c608053c1b69469302a1890",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x641fa213531e4a013214320dcca9ece7a4e84ce2": {
+    "address": "0x641fa213531e4a013214320dcca9ece7a4e84ce2",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x641fa213531e4a013214320dcca9ece7a4e84ce2",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x909e1d88558e06bccc6f07d3c6aed5d8ff6e59cc": {
+    "address": "0x909e1d88558e06bccc6f07d3c6aed5d8ff6e59cc",
+    "is_contract": true,
+    "code_size": 171,
+    "contract_name": "GnosisSafeProxy",
+    "verified": true,
+    "impl_of_holder": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+    "probes": {
+     "getOwners()": [
+      "0x86e60bd4f7c6584058d0400f0a92e5c57dd8ef9c",
+      "0x30ed116255a3e841d7d31229f5d129e3ed179945"
+     ],
+     "getThreshold()": 1,
+     "VERSION()": "1.3.0"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 1,
+    "signers": 2,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x909e1d88558e06bccc6f07d3c6aed5d8ff6e59cc",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x93fde11c8107127a80ce95100df611790e4413c9": {
+    "address": "0x93fde11c8107127a80ce95100df611790e4413c9",
+    "is_contract": true,
+    "code_size": 170,
+    "contract_name": "Proxy",
+    "verified": true,
+    "impl_of_holder": "0x34cfac646f301356faa8b21e94227e3583fe3f5f",
+    "probes": {
+     "getOwners()": [
+      "0xdb13f2a1ece32ae876ed8f2ac9e8c3671643d2e0",
+      "0x3e6bf90e716d2ca36a186168bfee5df9ea4a6c94",
+      "0x382d7a2a4847bd6c7d333bfa420b70db63b869de"
+     ],
+     "getThreshold()": 2,
+     "VERSION()": "1.1.1"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 2,
+    "signers": 3,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x93fde11c8107127a80ce95100df611790e4413c9",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xccd19a52768342fc5f00b1b206d60333c3a9aba2": {
+    "address": "0xccd19a52768342fc5f00b1b206d60333c3a9aba2",
+    "is_contract": true,
+    "code_size": 1268,
+    "contract_name": "OwnedUpgradeabilityProxy",
+    "verified": true,
+    "impl_of_holder": "0xf3f90781a100b4ddb7eb0de832d90a5aa12da3ab",
+    "probes": {
+     "owner()": "0x93fde11c8107127a80ce95100df611790e4413c9"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xccd19a52768342fc5f00b1b206d60333c3a9aba2",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [
+   {
+    "name": "AllMintsPaused",
+    "signature": "AllMintsPaused(bool)",
+    "topic0": "0x6cb4a816be468261438a85abae2d59de6bc19b06d3a76e2f3acfd656d85a2ee9",
+    "emitted_by": [
+     {
+      "function": "pauseMints",
+      "file": "<flat>",
+      "line": 878
+     },
+     {
+      "function": "unpauseMints",
+      "file": "<flat>",
+      "line": 886
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/TUSD-owner_AllMintsPaused.csv",
+    "count": 6
+   },
+   {
+    "name": "FastPauseSet",
+    "signature": "FastPauseSet(address)",
+    "topic0": "0xad8c576ad49daba55e090cd9599c48dbb9afa01d8ab11993a4349b80b0549f01",
+    "emitted_by": [],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "count": 0
+   },
+   {
+    "name": "MintPaused",
+    "signature": "MintPaused(uint256,bool)",
+    "topic0": "0xbe7295ef37ca984ec35808d259aa03f272c2d747c6ce6a47b6e90862afccc576",
+    "emitted_by": [
+     {
+      "function": "pauseMint",
+      "file": "<flat>",
+      "line": 895
+     },
+     {
+      "function": "unpauseMint",
+      "file": "<flat>",
+      "line": 904
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/TUSD-owner_MintPaused.csv",
+    "count": 7
+   },
+   {
+    "name": "RequestReclaimContract",
+    "signature": "RequestReclaimContract(address)",
+    "topic0": "0x6c05e2161ea9e9d833da08f6baa2ef32e2c74d7711f30af74c6febed06c1b092",
+    "emitted_by": [],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/TUSD-owner_RequestReclaimContract.csv",
+    "count": 2
+   }
+  ],
+  "event_census_to_block": 25940896,
+  "event_counts": {
+   "AllMintsPaused": 6,
+   "FastPauseSet": 0,
+   "MintPaused": 7,
+   "RequestReclaimContract": 2
+  }
+ },
+ {
+  "key": "WBTC-controller",
+  "name": "WBTC Controller",
+  "chainid": 1,
+  "token": "0xca06411bd7a7296d7dBdd0050DFc846E95fEBEB7",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:WBTC-controller",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "Controller",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xca06411bd7a7296d7dbdd0050dfc846e95febeb7",
+  "impl_contract_name": "Controller",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 64,
+  "freeze_functions": [
+   {
+    "name": "reclaimToken",
+    "decl": "function reclaimToken(ERC20Basic _token) external onlyOwner",
+    "file": "<flat>",
+    "line": 194,
+    "body": "{\r\n    uint256 balance = _token.balanceOf(this);\r\n    _token.safeTransfer(owner, balance);\r\n  }",
+    "modifiers": "external onlyOwner",
+    "confiscation": true
+   },
+   {
+    "name": "callReclaimToken",
+    "decl": "function callReclaimToken(OwnableContract ownedContract, ERC20 _token) external onlyOwner returns (bool)",
+    "file": "<flat>",
+    "line": 229,
+    "body": "{\r\n        require(_token != address(0), \"invalid _token address\");\r\n        ownedContract.reclaimToken(_token);\r\n        emit CalledReclaimToken(ownedContract, _token);\r\n        return true;\r\n    }",
+    "modifiers": "external onlyOwner returns (bool)",
+    "confiscation": true
+   },
+   {
+    "name": "pause",
+    "decl": "function pause() public onlyOwner whenNotPaused",
+    "file": "<flat>",
+    "line": 605,
+    "modifiers": "public onlyOwner whenNotPaused",
+    "confiscation": false
+   },
+   {
+    "name": "unpause",
+    "decl": "function unpause() public onlyOwner whenPaused",
+    "file": "<flat>",
+    "line": 613,
+    "modifiers": "public onlyOwner whenPaused",
+    "confiscation": false
+   },
+   {
+    "name": "pause",
+    "decl": "function pause() external onlyOwner returns (bool)",
+    "file": "<flat>",
+    "line": 752,
+    "modifiers": "external onlyOwner returns (bool)",
+    "confiscation": false
+   },
+   {
+    "name": "unpause",
+    "decl": "function unpause() external onlyOwner returns (bool)",
+    "file": "<flat>",
+    "line": 760,
+    "modifiers": "external onlyOwner returns (bool)",
+    "confiscation": false
+   }
+  ],
+  "governance_functions": [],
+  "settlement_functions": [
+   {
+    "name": "renounceOwnership",
+    "decl": "function renounceOwnership() public onlyOwner",
+    "file": "<flat>",
+    "line": 43,
+    "body": "{\r\n    emit OwnershipRenounced(owner);\r\n    owner = address(0);\r\n  }",
+    "modifiers": "public onlyOwner"
+   },
+   {
+    "name": "transferOwnership",
+    "decl": "function transferOwnership(address _newOwner) public onlyOwner",
+    "file": "<flat>",
+    "line": 52,
+    "body": "{\r\n    _transferOwnership(_newOwner);\r\n  }",
+    "modifiers": "public onlyOwner"
+   },
+   {
+    "name": "transferOwnership",
+    "decl": "function transferOwnership(address newOwner) public onlyOwner",
+    "file": "<flat>",
+    "line": 89,
+    "body": "{\r\n    pendingOwner = newOwner;\r\n  }",
+    "modifiers": "public onlyOwner"
+   },
+   {
+    "name": "mint",
+    "decl": "function mint(address to, uint amount) external returns (bool)",
+    "file": "<flat>",
+    "line": 240,
+    "modifiers": "external returns (bool)"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint value) external returns (bool)",
+    "file": "<flat>",
+    "line": 241,
+    "modifiers": "external returns (bool)"
+   },
+   {
+    "name": "mint",
+    "decl": "function mint( address _to, uint256 _amount ) public hasMintPermission canMint returns (bool)",
+    "file": "<flat>",
+    "line": 516,
+    "body": "{\r\n    totalSupply_ = totalSupply_.add(_amount);\r\n    balances[_to] = balances[_to].add(_amount);\r\n    emit Mint(_to, _amount);\r\n    emit Transfer(address(0), _to, _amount);\r\n    return true;\r\n  }",
+    "modifiers": "public hasMintPermission canMint returns (bool)"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint256 _value) public",
+    "file": "<flat>",
+    "line": 557,
+    "body": "{\r\n    _burn(msg.sender, _value);\r\n  }",
+    "modifiers": "public"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint value) public onlyOwner",
+    "file": "<flat>",
+    "line": 689,
+    "body": "{\r\n        super.burn(value);\r\n    }",
+    "modifiers": "public onlyOwner"
+   },
+   {
+    "name": "mint",
+    "decl": "function mint(address to, uint amount) external onlyFactory returns (bool)",
+    "file": "<flat>",
+    "line": 767,
+    "body": "{\r\n        require(to != address(0), \"invalid to address\");\r\n        require(!token.paused(), \"token is paused.\");\r\n        require(token.mint(to, amount), \"minting failed.\");\r\n        return true;\r\n    }",
+    "modifiers": "external onlyFactory returns (bool)"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint value) external onlyFactory returns (bool)",
+    "file": "<flat>",
+    "line": 774,
+    "body": "{\r\n        require(!token.paused(), \"token is paused.\");\r\n        token.burn(value);\r\n        return true;\r\n    }",
+    "modifiers": "external onlyFactory returns (bool)"
+   }
+  ],
+  "state_declarations": [
+   "mapping(address => uint256) internal balances;",
+   "mapping (address => mapping (address => uint256)) internal allowed;",
+   "uint8 public decimals;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "getWBTC()": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "owner()": "0x972eed35781f09987a5c40f761f6a24623c570de",
+   "members()": "0x3e8640574aa764763291ed733672d3a105107ac5",
+   "factory()": "0xe5a5f138005e19a3e6d0fe68b039397eeef2322b",
+   "token()": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
+  },
+  "holders": {
+   "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599": {
+    "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "is_contract": true,
+    "code_size": 4582,
+    "contract_name": "WBTC",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "owner()": "0xca06411bd7a7296d7dbdd0050dfc846e95febeb7"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x3e8640574aa764763291ed733672d3a105107ac5": {
+    "address": "0x3e8640574aa764763291ed733672d3a105107ac5",
+    "is_contract": true,
+    "code_size": 3018,
+    "contract_name": "Members",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "owner()": "0x4dbbbfb0e68be9d8f5a377a4654604a62e851e80",
+     "custodian()": "0xb0f42d187145911c2ad1755831aded125619bd27"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x3e8640574aa764763291ed733672d3a105107ac5",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x972eed35781f09987a5c40f761f6a24623c570de": {
+    "address": "0x972eed35781f09987a5c40f761f6a24623c570de",
+    "is_contract": true,
+    "code_size": 5778,
+    "contract_name": "MultiSigWalletWithDailyLimit",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "required()": 6,
+     "getOwners()": [
+      "0x512fce9b07ce64590849115ee6b32fd40ec0f5f3",
+      "0x157b1e5ba2302308461f64a8606f2d5970df129e",
+      "0xcbf19d8f01146e3ec89aed604485fabefa66b268",
+      "0x65ce9dc44591d3b35c6c47b0a42baeb7191a9d11",
+      "0xa9e777d56c0ad861f6a03967e080e767ad8d39b6",
+      "0xd00e0079b8cab524f3fa20ea879a7736e512a5fc",
+      "0x0940c5bcaae6e9fbd22e869c2a3cd7a21604ed8d",
+      "0xd3a12abee178795b9ef94791168826933d9f08d4",
+      "0xa2f5e57800da954be440fcafcb02bf2b3fb5adb7",
+      "0x7e25156df6cfc563b5811ef7214d092e660483c8"
+     ]
+    },
+    "kind": "MultiSigWallet (on-chain proposals)",
+    "threshold": 6,
+    "signers": 10,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x972eed35781f09987a5c40f761f6a24623c570de",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xe5a5f138005e19a3e6d0fe68b039397eeef2322b": {
+    "address": "0xe5a5f138005e19a3e6d0fe68b039397eeef2322b",
+    "is_contract": true,
+    "code_size": 14076,
+    "contract_name": "Factory",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "owner()": "0xca06411bd7a7296d7dbdd0050dfc846e95febeb7"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xe5a5f138005e19a3e6d0fe68b039397eeef2322b",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [
+   {
+    "name": "Paused",
+    "signature": "Paused()",
+    "topic0": "0x9e87fac88ff661f02d44f95383c817fece4bce600a3dab7a54406878b965e752",
+    "emitted_by": [
+     {
+      "function": "pause",
+      "file": "<flat>",
+      "line": 754
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "count": 0
+   },
+   {
+    "name": "Unpaused",
+    "signature": "Unpaused()",
+    "topic0": "0xa45f47fdea8a1efdd9029a5691c7f759c32b7c698632b563573e155625d16933",
+    "emitted_by": [
+     {
+      "function": "unpause",
+      "file": "<flat>",
+      "line": 762
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "count": 0
+   },
+   {
+    "name": "CalledReclaimToken",
+    "signature": "CalledReclaimToken(address,address)",
+    "topic0": "0x56195bb7b8fa8c05ef27289a07013ef2d3f4608c4308e875c6c2e19eb033a958",
+    "emitted_by": [
+     {
+      "function": "callReclaimToken",
+      "file": "<flat>",
+      "line": 232
+     }
+    ],
+    "logs_complete": true,
+    "logs_to_block": 25940896,
+    "later_events_to_pinned_block": 0,
+    "log_file": "results/logs/WBTC-controller_CalledReclaimToken.csv",
+    "count": 1
+   }
+  ],
+  "event_census_to_block": 25940896,
+  "event_counts": {
+   "Paused": 0,
+   "Unpaused": 0,
+   "CalledReclaimToken": 1
+  }
+ },
+ {
+  "key": "PAXOS-simplemultisig",
+  "name": "Paxos SimpleMultiSig (deprecated owner/AP role)",
+  "chainid": 1,
+  "token": "0x0644Bd0248d5F89e4F6E845a91D15c23591e5D33",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:PAXOS-simplemultisig",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "SimpleMultiSig",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x0644bd0248d5f89e4f6e845a91d15c23591e5d33",
+  "impl_contract_name": "SimpleMultiSig",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 4,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execute",
+    "decl": "function execute(uint8[] sigV, bytes32[] sigR, bytes32[] sigS, address destination, uint value, bytes data, address executor, uint gasLimit) public",
+    "file": "<flat>",
+    "line": 71,
+    "modifiers": "public"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "uint public nonce;",
+   "uint public threshold;",
+   "mapping (address => bool) isOwner;",
+   "address[] public ownersArr;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "PAXG-timelock",
+  "name": "Paxos TimelockController (PAXG owner + proxy admin)",
+  "chainid": 1,
+  "token": "0x6d8B8f7EbD9860e80694665f05033Df06ddC3acC",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:PAXG-timelock",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "TimelockController",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
+  "impl_contract_name": "TimelockController",
+  "source_files": [
+   "@openzeppelin/contracts/access/AccessControl.sol",
+   "@openzeppelin/contracts/access/IAccessControl.sol",
+   "@openzeppelin/contracts/governance/TimelockController.sol",
+   "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
+   "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+   "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+   "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+   "@openzeppelin/contracts/utils/Address.sol",
+   "@openzeppelin/contracts/utils/Context.sol",
+   "@openzeppelin/contracts/utils/Errors.sol",
+   "@openzeppelin/contracts/utils/LowLevelCall.sol",
+   "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+   "@openzeppelin/contracts/utils/introspection/IERC165.sol"
+  ],
+  "n_functions": 70,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "schedule",
+    "decl": "function schedule( address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt, uint256 delay ) public virtual onlyRole(PROPOSER_ROLE)",
+    "file": "@openzeppelin/contracts/governance/TimelockController.sol",
+    "line": 265,
+    "modifiers": "public virtual onlyRole(PROPOSER_ROLE)"
+   },
+   {
+    "name": "scheduleBatch",
+    "decl": "function scheduleBatch( address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt, uint256 delay ) public virtual onlyRole(PROPOSER_ROLE)",
+    "file": "@openzeppelin/contracts/governance/TimelockController.sol",
+    "line": 290,
+    "modifiers": "public virtual onlyRole(PROPOSER_ROLE)"
+   },
+   {
+    "name": "execute",
+    "decl": "function execute( address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt ) public payable virtual onlyRoleOrOpenRole(EXECUTOR_ROLE)",
+    "file": "@openzeppelin/contracts/governance/TimelockController.sol",
+    "line": 357,
+    "modifiers": "public payable virtual onlyRoleOrOpenRole(EXECUTOR_ROLE)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "mapping(bytes32 id => uint256) private _timestamps;",
+   "mapping(address account => bool) hasRole;",
+   "mapping(bytes32 role => RoleData) private _roles;"
+  ],
+  "accesscontrol_roles": {
+   "CANCELLER_ROLE": {
+    "hash": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+    "count": 1,
+    "members": [
+     "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 1,
+    "members": [
+     "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "EXECUTOR_ROLE": {
+    "hash": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "count": 1,
+    "members": [
+     "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "PROPOSER_ROLE": {
+    "hash": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "count": 1,
+    "members": [
+     "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "CANCELLER_ROLE[0]": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+   "DEFAULT_ADMIN_ROLE[0]": "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
+   "EXECUTOR_ROLE[0]": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+   "PROPOSER_ROLE[0]": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b"
+  },
+  "holders": {
+   "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b": {
+    "address": "0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x3af3e85f4f97de7ad0f000b724fb77fe5ffc024b",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc": {
+    "address": "0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
+    "is_contract": true,
+    "code_size": 6754,
+    "contract_name": "TimelockController",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "getMinDelay()": 86400
+    },
+    "kind": "OZ TimelockController",
+    "min_delay_s": 86400,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x6d8b8f7ebd9860e80694665f05033df06ddc3acc",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "RLUSD-multisign",
+  "name": "Ripple MultiSign (RLUSD PAUSER_ROLE + CLAWBACKER_ROLE)",
+  "chainid": 1,
+  "token": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:RLUSD-multisign",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "MultiSign",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x83f7f1c6a1547afe2841943f428cf6ff28541fa9",
+  "impl_contract_name": "MultiSign",
+  "source_files": [
+   "lib/aave-address-book/lib/aave-v3-origin/lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+   "src/contracts/MultiSign.sol"
+  ],
+  "n_functions": 12,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execute",
+    "decl": "function execute( uint8[] memory sigV, bytes32[] memory sigR, bytes32[] memory sigS, address executor, address destination, uint256 gasLimit, bytes calldata data ) external",
+    "file": "src/contracts/MultiSign.sol",
+    "line": 149,
+    "modifiers": "external"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "uint256 public quorum;",
+   "uint256 public nonce;",
+   "mapping (address => bool) private isSigner;",
+   "mapping (address => uint8) private weights;"
+  ],
+  "accesscontrol_roles": {
+   "EIP712DOMAIN_TYPEHASH": {
+    "hash": "0xd87cd6ef79d4e2b95e15ce8abf732db51ec771f1ca2edccf22a46c729ac56472",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "MULTISIGN_TYPEHASH": {
+    "hash": "0xb8dc02dde922989f2f9c331431088d8b7e24696ed816c001c5b82192a1c91a8f",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "NAME_HASH": {
+    "hash": "0xa2743967920baf970a18574423a5e903484167f01ff6c1b931ebc9e87d7792b9",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "SALT": {
+    "hash": "0x55c2a1c584c6a7013cb797a4622f427c630274bf9e8d9ec26ab9015ddaabcb33",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "VERSION_HASH": {
+    "hash": "0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "RLUSD-upgrader",
+  "name": "Ripple MultiSign (RLUSD UPGRADER_ROLE)",
+  "chainid": 1,
+  "token": "0x863c8754c298d3efec3863f2a46f1c71a355ce6c",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:RLUSD-upgrader",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "MultiSign",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x863c8754c298d3efec3863f2a46f1c71a355ce6c",
+  "impl_contract_name": "MultiSign",
+  "source_files": [
+   "lib/aave-address-book/lib/aave-v3-origin/lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+   "src/contracts/MultiSign.sol"
+  ],
+  "n_functions": 12,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execute",
+    "decl": "function execute( uint8[] memory sigV, bytes32[] memory sigR, bytes32[] memory sigS, address executor, address destination, uint256 gasLimit, bytes calldata data ) external",
+    "file": "src/contracts/MultiSign.sol",
+    "line": 149,
+    "modifiers": "external"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "uint256 public quorum;",
+   "uint256 public nonce;",
+   "mapping (address => bool) private isSigner;",
+   "mapping (address => uint8) private weights;"
+  ],
+  "accesscontrol_roles": {
+   "EIP712DOMAIN_TYPEHASH": {
+    "hash": "0xd87cd6ef79d4e2b95e15ce8abf732db51ec771f1ca2edccf22a46c729ac56472",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "MULTISIGN_TYPEHASH": {
+    "hash": "0xb8dc02dde922989f2f9c331431088d8b7e24696ed816c001c5b82192a1c91a8f",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "NAME_HASH": {
+    "hash": "0xa2743967920baf970a18574423a5e903484167f01ff6c1b931ebc9e87d7792b9",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "SALT": {
+    "hash": "0x55c2a1c584c6a7013cb797a4622f427c630274bf9e8d9ec26ab9015ddaabcb33",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "VERSION_HASH": {
+    "hash": "0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "GUSD-proxy",
+  "name": "Gemini ERC20Proxy (request/confirm upgrade path)",
+  "chainid": 1,
+  "token": "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:GUSD-proxy",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "ERC20Proxy",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x056fd409e1d7a124bd7017459dfea2f387b6d5cd",
+  "impl_contract_name": "ERC20Proxy",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 50,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "requestCustodianChange",
+    "decl": "function requestCustodianChange(address _proposedCustodian) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 99,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmCustodianChange",
+    "decl": "function confirmCustodianChange(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 119,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "requestImplChange",
+    "decl": "function requestImplChange(address _proposedImpl) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 202,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmImplChange",
+    "decl": "function confirmImplChange(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 223,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "requestPrint",
+    "decl": "function requestPrint(address _receiver, uint256 _value) public returns (bytes32 lockId)",
+    "file": "<flat>",
+    "line": 627,
+    "modifiers": "public returns (bytes32 lockId)"
+   },
+   {
+    "name": "confirmPrint",
+    "decl": "function confirmPrint(bytes32 _lockId) public onlyCustodian",
+    "file": "<flat>",
+    "line": 650,
+    "modifiers": "public onlyCustodian"
+   },
+   {
+    "name": "enableSweep",
+    "decl": "function enableSweep(uint8[] _vs, bytes32[] _rs, bytes32[] _ss, address _to) public onlySweeper",
+    "file": "<flat>",
+    "line": 752,
+    "modifiers": "public onlySweeper"
+   },
+   {
+    "name": "replaySweep",
+    "decl": "function replaySweep(address[] _froms, address _to) public onlySweeper",
+    "file": "<flat>",
+    "line": 797,
+    "modifiers": "public onlySweeper"
+   }
+  ],
+  "settlement_functions": [
+   {
+    "name": "burn",
+    "decl": "function burn(uint256 _value) public returns (bool success)",
+    "file": "<flat>",
+    "line": 680,
+    "body": "{\r\n        uint256 balanceOfSender = erc20Store.balances(msg.sender);\r\n        require(_value <= balanceOfSender);\r\n\r\n        erc20Store.setBalance(msg.sender, balanceOfSender - _value);\r\n        erc20Store.setTotalSupply(erc20Store.totalSupply() - _value);\r\n\r\n        erc20Proxy.emitTransfer(msg.sender, address(0), _value);\r\n\r\n        return true;\r\n    }",
+    "modifiers": "public returns (bool success)"
+   }
+  ],
+  "state_declarations": [
+   "uint256 public lockRequestCount;",
+   "mapping (bytes32 => CustodianChangeRequest) public custodianChangeReqs;",
+   "mapping (bytes32 => ImplChangeRequest) public implChangeReqs;",
+   "uint8 public decimals;",
+   "mapping (address => bool) public sweptSet;",
+   "mapping (bytes32 => PendingPrint) public pendingPrintMap;",
+   "uint256 public totalSupply;",
+   "mapping (address => uint256) public balances;",
+   "mapping (address => mapping (address => uint256)) public allowed;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "custodian()": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421",
+   "erc20Impl()": "0x6704ba24b8640bccee6bf2fd276a6a1b8edf4ade"
+  },
+  "holders": {
+   "0x6704ba24b8640bccee6bf2fd276a6a1b8edf4ade": {
+    "address": "0x6704ba24b8640bccee6bf2fd276a6a1b8edf4ade",
+    "is_contract": true,
+    "code_size": 8023,
+    "contract_name": "ERC20Impl",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "custodian()": "0x72519fa6cd095c99d5d67e31ddc117409bc5c047"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x6704ba24b8640bccee6bf2fd276a6a1b8edf4ade",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421": {
+    "address": "0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421",
+    "is_contract": true,
+    "code_size": 5715,
+    "contract_name": "",
+    "verified": false,
+    "impl_of_holder": "",
+    "probes": {},
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xb983ed57aeaa180bc7a0078ddadf1ea217f2e421",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "FDUSD-safe",
+  "name": "First Digital owner Safe",
+  "chainid": 1,
+  "token": "0xfa771871d3d5c85e156d3d379e2ff7699c4d6a66",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:FDUSD-safe",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "GnosisSafeProxy",
+  "etherscan_proxy_flag": "1",
+  "etherscan_implementation": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_source": "storage slot 0 (Safe masterCopy) at the pinned block",
+  "implementation_used": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+  "impl_contract_name": "GnosisSafe",
+  "source_files": [
+   "contracts/GnosisSafe.sol",
+   "contracts/base/Executor.sol",
+   "contracts/base/FallbackManager.sol",
+   "contracts/base/GuardManager.sol",
+   "contracts/base/ModuleManager.sol",
+   "contracts/base/OwnerManager.sol",
+   "contracts/common/Enum.sol",
+   "contracts/common/EtherPaymentFallback.sol",
+   "contracts/common/SecuredTokenTransfer.sol",
+   "contracts/common/SelfAuthorized.sol",
+   "contracts/common/SignatureDecoder.sol",
+   "contracts/common/Singleton.sol",
+   "contracts/common/StorageAccessible.sol",
+   "contracts/external/GnosisSafeMath.sol",
+   "contracts/interfaces/ISignatureValidator.sol"
+  ],
+  "n_functions": 43,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execTransaction",
+    "decl": "function execTransaction( address to, uint256 value, bytes calldata data, Enum.Operation operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address payable refundReceiver, bytes memory signatures ) public payable virtual returns (bool success)",
+    "file": "contracts/GnosisSafe.sol",
+    "line": 111,
+    "modifiers": "public payable virtual returns (bool success)"
+   },
+   {
+    "name": "approveHash",
+    "decl": "function approveHash(bytes32 hashToApprove) external",
+    "file": "contracts/GnosisSafe.sol",
+    "line": 333,
+    "modifiers": "external"
+   },
+   {
+    "name": "execute",
+    "decl": "function execute( address to, uint256 value, bytes memory data, Enum.Operation operation, uint256 txGas ) internal returns (bool success)",
+    "file": "contracts/base/Executor.sol",
+    "line": 8,
+    "modifiers": "internal returns (bool success)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "uint256 public nonce;",
+   "mapping(bytes32 => uint256) public signedMessages;",
+   "mapping(address => mapping(bytes32 => uint256)) public approvedHashes;",
+   "mapping(address => address) internal modules;",
+   "mapping(address => address) internal owners;"
+  ],
+  "accesscontrol_roles": {
+   "domainSeparator": {
+    "hash": "0x0a518230f22b3728b6c5e1ea0d6d002bb191ae3636126c2b26638f439c2c5d80",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "TUSD-safe",
+  "name": "TrueUSD TokenController owner Safe",
+  "chainid": 1,
+  "token": "0x93fde11c8107127a80ce95100df611790e4413c9",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:TUSD-safe",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "Proxy",
+  "etherscan_proxy_flag": "1",
+  "etherscan_implementation": "0x34cfac646f301356faa8b21e94227e3583fe3f5f",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_source": "storage slot 0 (Safe masterCopy) at the pinned block",
+  "implementation_used": "0x34cfac646f301356faa8b21e94227e3583fe3f5f",
+  "impl_contract_name": "GnosisSafe",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 42,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execute",
+    "decl": "function execute(address to, uint256 value, bytes memory data, Enum.Operation operation, uint256 txGas) internal returns (bool success)",
+    "file": "<flat>",
+    "line": 82,
+    "modifiers": "internal returns (bool success)"
+   },
+   {
+    "name": "execTransaction",
+    "decl": "function execTransaction( address to, uint256 value, bytes calldata data, Enum.Operation operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address payable refundReceiver, bytes calldata signatures ) external returns (bool success)",
+    "file": "<flat>",
+    "line": 774,
+    "modifiers": "external returns (bool success)"
+   },
+   {
+    "name": "approveHash",
+    "decl": "function approveHash(bytes32 hashToApprove) external",
+    "file": "<flat>",
+    "line": 950,
+    "modifiers": "external"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "mapping (address => address) internal modules;",
+   "mapping(address => address) internal owners;",
+   "uint256 public nonce;",
+   "mapping(bytes32 => uint256) public signedMessages;",
+   "mapping(address => mapping(bytes32 => uint256)) public approvedHashes;"
+  ],
+  "accesscontrol_roles": {
+   "domainSeparator": {
+    "hash": "0x308c5bd183299ba00f6f6ccc1ed0558fb019381c39bc1a082fc9eed96c9e454d",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "USDY-safe",
+  "name": "Ondo Blocklist owner Safe",
+  "chainid": 1,
+  "token": "0x99ca4f54f6bb1c36c662e7c404f517d150fd1173",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:USDY-safe",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "SafeProxy",
+  "etherscan_proxy_flag": "1",
+  "etherscan_implementation": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_source": "storage slot 0 (Safe masterCopy) at the pinned block",
+  "implementation_used": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+  "impl_contract_name": "Safe",
+  "source_files": [
+   "contracts/Safe.sol",
+   "contracts/base/Executor.sol",
+   "contracts/base/FallbackManager.sol",
+   "contracts/base/GuardManager.sol",
+   "contracts/base/ModuleManager.sol",
+   "contracts/base/OwnerManager.sol",
+   "contracts/common/Enum.sol",
+   "contracts/common/NativeCurrencyPaymentFallback.sol",
+   "contracts/common/SecuredTokenTransfer.sol",
+   "contracts/common/SelfAuthorized.sol",
+   "contracts/common/SignatureDecoder.sol",
+   "contracts/common/Singleton.sol",
+   "contracts/common/StorageAccessible.sol",
+   "contracts/external/SafeMath.sol",
+   "contracts/interfaces/IERC165.sol",
+   "contracts/interfaces/ISignatureValidator.sol"
+  ],
+  "n_functions": 46,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execTransaction",
+    "decl": "function execTransaction( address to, uint256 value, bytes calldata data, Enum.Operation operation, uint256 safeTxGas, uint256 baseGas, uint256 gasPrice, address gasToken, address payable refundReceiver, bytes memory signatures ) public payable virtual returns (bool success)",
+    "file": "contracts/Safe.sol",
+    "line": 139,
+    "modifiers": "public payable virtual returns (bool success)"
+   },
+   {
+    "name": "approveHash",
+    "decl": "function approveHash(bytes32 hashToApprove) external",
+    "file": "contracts/Safe.sol",
+    "line": 342,
+    "modifiers": "external"
+   },
+   {
+    "name": "execute",
+    "decl": "function execute( address to, uint256 value, bytes memory data, Enum.Operation operation, uint256 txGas ) internal returns (bool success)",
+    "file": "contracts/base/Executor.sol",
+    "line": 21,
+    "modifiers": "internal returns (bool success)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "uint256 public nonce;",
+   "mapping(bytes32 => uint256) public signedMessages;",
+   "mapping(address => mapping(bytes32 => uint256)) public approvedHashes;",
+   "mapping(address => address) internal modules;",
+   "mapping(address => address) internal owners;"
+  ],
+  "accesscontrol_roles": {
+   "domainSeparator": {
+    "hash": "0x3bbd8c71aed3b72f8d70255da482beb5d5adefa660776a9344c00fce3e084b78",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "WBTC-owner-multisig",
+  "name": "WBTC Controller owner MultiSigWalletWithDailyLimit",
+  "chainid": 1,
+  "token": "0x972eed35781f09987a5c40f761f6a24623c570de",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:WBTC-owner-multisig",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "MultiSigWalletWithDailyLimit",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0x972eed35781f09987a5c40f761f6a24623c570de",
+  "impl_contract_name": "MultiSigWalletWithDailyLimit",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 23,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "submitTransaction",
+    "decl": "function submitTransaction(address destination, uint value, bytes data) public returns (uint transactionId)",
+    "file": "<flat>",
+    "line": 235,
+    "modifiers": "public returns (uint transactionId)"
+   },
+   {
+    "name": "confirmTransaction",
+    "decl": "function confirmTransaction(uint transactionId) public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)",
+    "file": "<flat>",
+    "line": 245,
+    "modifiers": "public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)"
+   },
+   {
+    "name": "revokeConfirmation",
+    "decl": "function revokeConfirmation(uint transactionId) public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)",
+    "file": "<flat>",
+    "line": 258,
+    "modifiers": "public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)"
+   },
+   {
+    "name": "executeTransaction",
+    "decl": "function executeTransaction(uint transactionId) public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)",
+    "file": "<flat>",
+    "line": 270,
+    "modifiers": "public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "mapping(address => bool) public isInstantiation;",
+   "mapping(address => address[]) public instantiations;",
+   "mapping (uint => Transaction) public transactions;",
+   "mapping (uint => mapping (address => bool)) public confirmations;",
+   "mapping (address => bool) public isOwner;",
+   "address[] public owners;",
+   "uint public required;",
+   "uint public transactionCount;",
+   "uint public dailyLimit;",
+   "uint public lastDay;",
+   "uint public spentToday;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "USDe-timelock",
+  "name": "Ethena TimelockController (USDe owner)",
+  "chainid": 1,
+  "token": "0xe8DC0FAB349Ea169283C48CcFD09d797E6dB7C94",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:USDe-timelock",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "EthenaTimelockController",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+  "impl_contract_name": "EthenaTimelockController",
+  "source_files": [
+   "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+   "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+   "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC1155/IERC1155Receiver.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC721/IERC721Receiver.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Errors.sol",
+   "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol",
+   "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+   "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+   "src/EthenaTimelockController.sol"
+  ],
+  "n_functions": 71,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "execute",
+    "decl": "function execute(address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt) public payable override nonReentrant",
+    "file": "src/EthenaTimelockController.sol",
+    "line": 118,
+    "modifiers": "public payable override nonReentrant"
+   },
+   {
+    "name": "schedule",
+    "decl": "function schedule( address target, uint256 value, bytes calldata data, bytes32 predecessor, bytes32 salt, uint256 delay ) public virtual onlyRole(PROPOSER_ROLE)",
+    "file": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+    "line": 266,
+    "modifiers": "public virtual onlyRole(PROPOSER_ROLE)"
+   },
+   {
+    "name": "scheduleBatch",
+    "decl": "function scheduleBatch( address[] calldata targets, uint256[] calldata values, bytes[] calldata payloads, bytes32 predecessor, bytes32 salt, uint256 delay ) public virtual onlyRole(PROPOSER_ROLE)",
+    "file": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+    "line": 291,
+    "modifiers": "public virtual onlyRole(PROPOSER_ROLE)"
+   },
+   {
+    "name": "execute",
+    "decl": "function execute( address target, uint256 value, bytes calldata payload, bytes32 predecessor, bytes32 salt ) public payable virtual onlyRoleOrOpenRole(EXECUTOR_ROLE)",
+    "file": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+    "line": 358,
+    "modifiers": "public payable virtual onlyRoleOrOpenRole(EXECUTOR_ROLE)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "mapping(address target => mapping(bytes4 selector => bool allowed)) private _functionWhitelist;",
+   "mapping(bytes32 id => uint256) private _timestamps;",
+   "mapping(address account => bool) hasRole;",
+   "mapping(bytes32 role => RoleData) private _roles;"
+  ],
+  "accesscontrol_roles": {
+   "CANCELLER_ROLE": {
+    "hash": "0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+    "count": 1,
+    "members": [
+     "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 1,
+    "members": [
+     "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "EXECUTOR_ROLE": {
+    "hash": "0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63",
+    "count": 3,
+    "members": [
+     "0x352040dc5f272563a2d6e0ef7abcd567a7440e8f",
+     "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+     "0xa07591b02fbd07d03df21ed9a574f058bf45c344"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "PROPOSER_ROLE": {
+    "hash": "0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1",
+    "count": 1,
+    "members": [
+     "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "WHITELISTED_EXECUTOR_ROLE": {
+    "hash": "0x389e8c0e82c32d300e95b13fa579aabf6ac32df2485cb1f756e174c811676cb2",
+    "count": 1,
+    "members": [
+     "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "CANCELLER_ROLE[0]": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+   "DEFAULT_ADMIN_ROLE[0]": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+   "EXECUTOR_ROLE[0]": "0x352040dc5f272563a2d6e0ef7abcd567a7440e8f",
+   "EXECUTOR_ROLE[1]": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+   "EXECUTOR_ROLE[2]": "0xa07591b02fbd07d03df21ed9a574f058bf45c344",
+   "PROPOSER_ROLE[0]": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+   "WHITELISTED_EXECUTOR_ROLE[0]": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+  },
+  "holders": {
+   "0x352040dc5f272563a2d6e0ef7abcd567a7440e8f": {
+    "address": "0x352040dc5f272563a2d6e0ef7abcd567a7440e8f",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x352040dc5f272563a2d6e0ef7abcd567a7440e8f",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862": {
+    "address": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+    "is_contract": true,
+    "code_size": 171,
+    "contract_name": "GnosisSafeProxy",
+    "verified": true,
+    "impl_of_holder": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+    "probes": {
+     "getOwners()": [
+      "0x66096e581863ec2682e4e317da41b80510a274f6",
+      "0x18d32b1ab042b5e9a3430e77fde8b4783a019234",
+      "0xb93c042c688f1cf038bab03c4f832f2630bb7d8f",
+      "0x66892c66711b2640360c3123e6c23c0cfa50550f",
+      "0xe3f95f2e1adec092337fb5d93c1fe87558658b11",
+      "0x99682f56f4cccf61bd7e449924f2f62d395e1e45",
+      "0x980742edea6b0df3566c19ff4945c57e95449a13",
+      "0x54d0d64f7326b128959bf37ed7b5f2510656a471",
+      "0xe987e14b2e204fdf5827a3cfca7d476e8df6a99e",
+      "0xe5ca87da3a209ad85fdcbb515e1bd92644e9e1a6"
+     ],
+     "getThreshold()": 5,
+     "VERSION()": "1.3.0"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 5,
+    "signers": 10,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xa07591b02fbd07d03df21ed9a574f058bf45c344": {
+    "address": "0xa07591b02fbd07d03df21ed9a574f058bf45c344",
+    "is_contract": true,
+    "code_size": 171,
+    "contract_name": "SafeProxy",
+    "verified": true,
+    "impl_of_holder": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+    "probes": {
+     "getOwners()": [
+      "0xc8c4fc0ab061e284367b8f56df418ddf0aa0ee39",
+      "0x0e5fb5a407d2d41a66adb575b8ab978263e6291e",
+      "0x66961682d9b0ecc6ba1660329956cf9a2d0741a9",
+      "0x1958e16afa330c999f842d6db6638e05625b6215",
+      "0xf931b1d75e31bd14866dad6e0bcbb795c4980d78",
+      "0x8fd62c4cddf7496b65c940cbd8b0b3b384b313a2"
+     ],
+     "getThreshold()": 3,
+     "VERSION()": "1.4.1"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 3,
+    "signers": 6,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xa07591b02fbd07d03df21ed9a574f058bf45c344",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94": {
+    "address": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+    "is_contract": true,
+    "code_size": 15149,
+    "contract_name": "EthenaTimelockController",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "getMinDelay()": 86400
+    },
+    "kind": "OZ TimelockController",
+    "min_delay_s": 86400,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "USDe-minting",
+  "name": "EthenaMinting (USDe mint/redeem gate; holds the refusal capability)",
+  "chainid": 1,
+  "token": "0xe3490297a08d6fc8DA46EDb7B6142E4F461b62D3",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:USDe-minting",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "EthenaMinting",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xe3490297a08d6fc8da46edb7b6142e4f461b62d3",
+  "impl_contract_name": "EthenaMinting",
+  "source_files": [
+   "contracts/EthenaMinting.sol",
+   "contracts/SingleAdminAccessControl.sol",
+   "contracts/interfaces/IEthenaMinting.sol",
+   "contracts/interfaces/IEthenaMintingEvents.sol",
+   "contracts/interfaces/ISingleAdminAccessControl.sol",
+   "contracts/interfaces/IUSDe.sol",
+   "contracts/interfaces/IWETH9.sol",
+   "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+   "lib/openzeppelin-contracts/contracts/access/IAccessControl.sol",
+   "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol",
+   "lib/openzeppelin-contracts/contracts/interfaces/IERC5313.sol",
+   "lib/openzeppelin-contracts/contracts/security/ReentrancyGuard.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol",
+   "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Address.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Context.sol",
+   "lib/openzeppelin-contracts/contracts/utils/Strings.sol",
+   "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol",
+   "lib/openzeppelin-contracts/contracts/utils/introspection/ERC165.sol",
+   "lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol",
+   "lib/openzeppelin-contracts/contracts/utils/math/Math.sol",
+   "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol",
+   "lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+  ],
+  "n_functions": 192,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "confirmDelegatedSigner",
+    "decl": "function confirmDelegatedSigner(address _delegatedBy) external",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 354,
+    "modifiers": "external"
+   }
+  ],
+  "settlement_functions": [
+   {
+    "name": "mint",
+    "decl": "function mint(Order calldata order, Route calldata route, Signature calldata signature) external override nonReentrant onlyRole(MINTER_ROLE) belowMaxMintPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxMintPerBlock(order.usde_amount)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 234,
+    "body": "{\n    if (order.order_type != OrderType.MINT) revert InvalidOrder();\n    verifyOrder(order, signature);\n    if (!verifyRoute(route)) revert InvalidRoute();\n    _deduplicateOrder(order.benefactor, order.nonce);\n    // Add to the minted amount in this block\n    totalPerBlockPerAsset[block.number][order.collateral_asset].mintedPerBlock += order.usde_amount;\n    totalPerBlock[block.number].mintedPerBlock += order.usde_amount;\n    _transferCollateral(\n      order.collateral_amount, order.collateral_asset, order.benefactor, route.addresses, route.ratios\n    );\n    usde.mint(order.beneficiary, order.usde_amount);\n    emit Mint(\n      order.order_id,\n      order.benefactor,\n      order.beneficiary,\n      msg.sender,\n      order.collateral_asset,\n      order.collateral_amount,\n      order.usde_amount\n    );\n  }",
+    "modifiers": "external override nonReentrant onlyRole(MINTER_ROLE) belowMaxMintPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxMintPerBlock(order.usde_amount)"
+   },
+   {
+    "name": "redeem",
+    "decl": "function redeem(Order calldata order, Signature calldata signature) external override nonReentrant onlyRole(REDEEMER_ROLE) belowMaxRedeemPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxRedeemPerBlock(order.usde_amount)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 304,
+    "body": "{\n    if (order.order_type != OrderType.REDEEM) revert InvalidOrder();\n    verifyOrder(order, signature);\n    _deduplicateOrder(order.benefactor, order.nonce);\n    // Add to the redeemed amount in this block\n    totalPerBlockPerAsset[block.number][order.collateral_asset].redeemedPerBlock += order.usde_amount;\n    totalPerBlock[block.number].redeemedPerBlock += order.usde_amount;\n    usde.burnFrom(order.benefactor, order.usde_amount);\n    _transferToBeneficiary(order.beneficiary, order.collateral_asset, order.collateral_amount);\n    emit Redeem(\n      order.order_id,\n      order.benefactor,\n      order.beneficiary,\n      msg.sender,\n      order.collateral_asset,\n      order.collateral_amount,\n      order.usde_amount\n    );\n  }",
+    "modifiers": "external override nonReentrant onlyRole(REDEEMER_ROLE) belowMaxRedeemPerBlock(order.usde_amount, order.collateral_asset) belowGlobalMaxRedeemPerBlock(order.usde_amount)"
+   },
+   {
+    "name": "disableMintRedeem",
+    "decl": "function disableMintRedeem() external onlyRole(GATEKEEPER_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 342,
+    "body": "{\n    globalConfig.globalMaxMintPerBlock = 0;\n    globalConfig.globalMaxRedeemPerBlock = 0;\n  }",
+    "modifiers": "external onlyRole(GATEKEEPER_ROLE)"
+   },
+   {
+    "name": "setDelegatedSigner",
+    "decl": "function setDelegatedSigner(address _delegateTo) external",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 348,
+    "body": "{\n    delegatedSigner[_delegateTo][msg.sender] = DelegatedSignerStatus.PENDING;\n    emit DelegatedSignerInitiated(_delegateTo, msg.sender);\n  }",
+    "modifiers": "external"
+   },
+   {
+    "name": "removeDelegatedSigner",
+    "decl": "function removeDelegatedSigner(address _removedSigner) external",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 363,
+    "body": "{\n    delegatedSigner[_removedSigner][msg.sender] = DelegatedSignerStatus.REJECTED;\n    emit DelegatedSignerRemoved(_removedSigner, msg.sender);\n  }",
+    "modifiers": "external"
+   },
+   {
+    "name": "removeSupportedAsset",
+    "decl": "function removeSupportedAsset(address asset) external onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 385,
+    "body": "{\n    if (!tokenConfig[asset].isActive) revert InvalidAssetAddress();\n    delete tokenConfig[asset];\n    emit AssetRemoved(asset);\n  }",
+    "modifiers": "external onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "removeWhitelistedBenefactor",
+    "decl": "function removeWhitelistedBenefactor(address benefactor) external onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 421,
+    "body": "{\n    if (!_whitelistedBenefactors.remove(benefactor)) revert InvalidAddress();\n    emit BenefactorRemoved(benefactor);\n  }",
+    "modifiers": "external onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "addWhitelistedBenefactor",
+    "decl": "function addWhitelistedBenefactor(address benefactor) public onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 437,
+    "body": "{\n    if (benefactor == address(0) || !_whitelistedBenefactors.add(benefactor)) {\n      revert InvalidBenefactorAddress();\n    }\n    emit BenefactorAdded(benefactor);\n  }",
+    "modifiers": "public onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "addSupportedAsset",
+    "decl": "function addSupportedAsset(address asset, TokenConfig memory _tokenConfig) external onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 688,
+    "body": "{\n    if (tokenConfig[asset].isActive || asset == address(0) || asset == address(usde)) {\n      revert InvalidAssetAddress();\n    }\n    _setTokenConfig(asset, _tokenConfig);\n    emit AssetAdded(asset);\n  }",
+    "modifiers": "external onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "setMaxMintPerBlock",
+    "decl": "function setMaxMintPerBlock(uint128 _maxMintPerBlock, address asset) external onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 696,
+    "body": "{\n    _setMaxMintPerBlock(_maxMintPerBlock, asset);\n  }",
+    "modifiers": "external onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "setMaxRedeemPerBlock",
+    "decl": "function setMaxRedeemPerBlock(uint128 _maxRedeemPerBlock, address asset) external onlyRole(DEFAULT_ADMIN_ROLE)",
+    "file": "contracts/EthenaMinting.sol",
+    "line": 706,
+    "body": "{\n    _setMaxRedeemPerBlock(_maxRedeemPerBlock, asset);\n  }",
+    "modifiers": "external onlyRole(DEFAULT_ADMIN_ROLE)"
+   },
+   {
+    "name": "mint",
+    "decl": "function mint(address _to, uint256 _amount) external",
+    "file": "contracts/interfaces/IUSDe.sol",
+    "line": 9,
+    "modifiers": "external"
+   },
+   {
+    "name": "burn",
+    "decl": "function burn(uint256 _amount) external",
+    "file": "contracts/interfaces/IUSDe.sol",
+    "line": 11,
+    "modifiers": "external"
+   },
+   {
+    "name": "burnFrom",
+    "decl": "function burnFrom(address account, uint256 amount) external",
+    "file": "contracts/interfaces/IUSDe.sol",
+    "line": 13,
+    "modifiers": "external"
+   },
+   {
+    "name": "setMinter",
+    "decl": "function setMinter(address newMinter) external",
+    "file": "contracts/interfaces/IUSDe.sol",
+    "line": 17,
+    "modifiers": "external"
+   },
+   {
+    "name": "mint",
+    "decl": "function mint(Order calldata order, Route calldata route, Signature calldata signature) external",
+    "file": "contracts/interfaces/IEthenaMinting.sol",
+    "line": 120,
+    "modifiers": "external"
+   },
+   {
+    "name": "redeem",
+    "decl": "function redeem(Order calldata order, Signature calldata signature) external",
+    "file": "contracts/interfaces/IEthenaMinting.sol",
+    "line": 124,
+    "modifiers": "external"
+   }
+  ],
+  "state_declarations": [
+   "mapping(address => EnumerableSet.AddressSet) private _approvedBeneficiariesPerBenefactor;",
+   "mapping(address => mapping(uint256 => uint256)) private _orderBitmaps;",
+   "mapping(address => mapping(address => DelegatedSignerStatus)) public delegatedSigner;",
+   "uint128 public stablesDeltaLimit;",
+   "mapping(uint256 => BlockTotals) public totalPerBlock;",
+   "mapping(uint256 => mapping(address => BlockTotals)) public totalPerBlockPerAsset;",
+   "mapping(address => TokenConfig) public tokenConfig;",
+   "mapping(bytes32 => uint256) _indexes;",
+   "mapping(address => bool) members;",
+   "mapping(bytes32 => RoleData) private _roles;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 2,
+    "members": [
+     "0x8de54b1cefedeab1766b947c7d9a9963436e8fae",
+     "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "getDomainSeparator": {
+    "hash": "0xc4e859a2ad9827930f83695f76c902ef7a7dc112c15b6e056f48dae3abbffc53",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "MINTER_ROLE (by keccak of name)": {
+    "hash": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+    "count": 20,
+    "members": [
+     "0x03984ddef40850bb9862ec09037853630d7b6ae4",
+     "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+     "0x24be9948466feceb22a9b77b19e404f2119fb962",
+     "0x4d394f45dfadef5522759c511702db97690a5c12",
+     "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+     "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+     "0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+     "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+     "0x661ca83074b8ec630825d4604455325499f951a1",
+     "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+     "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+     "0x71c95aaa22696d745e378486b769ee47ca23797c",
+     "0x7d69817ea29244504c1a97b66e2c990f25df7599",
+     "0x950c886cc6b9d420455985c3d31090aa060e96c8",
+     "0x9b6889199627f78470ea230cc7df974239e0a5e5",
+     "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+     "0xb229d6db056750e22499191156bf4c3654df3826",
+     "0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+     "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+     "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "GATEKEEPER_ROLE (by keccak of name)": {
+    "hash": "0x3c63e605be3290ab6b04cfc46c6e1516e626d43236b034f09d7ede1d017beb0c",
+    "count": 4,
+    "members": [
+     "0x0f566cc38677239bed459047065925654b6d5bd9",
+     "0x496011675b197cc136b48bc19d848fe26d3a8996",
+     "0xab9110d36b030bae812cd3bb7b9de805a64aa7dc",
+     "0xb6ecae7413a3e78a3e10f15afe3066e79566cca3"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "REDEEMER_ROLE (by keccak of name)": {
+    "hash": "0x44ac9762eec3a11893fefb11d028bb3102560094137c3ed4518712475b2577cc",
+    "count": 20,
+    "members": [
+     "0x03984ddef40850bb9862ec09037853630d7b6ae4",
+     "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+     "0x24be9948466feceb22a9b77b19e404f2119fb962",
+     "0x4d394f45dfadef5522759c511702db97690a5c12",
+     "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+     "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+     "0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+     "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+     "0x661ca83074b8ec630825d4604455325499f951a1",
+     "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+     "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+     "0x71c95aaa22696d745e378486b769ee47ca23797c",
+     "0x7d69817ea29244504c1a97b66e2c990f25df7599",
+     "0x950c886cc6b9d420455985c3d31090aa060e96c8",
+     "0x9b6889199627f78470ea230cc7df974239e0a5e5",
+     "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+     "0xb229d6db056750e22499191156bf4c3654df3826",
+     "0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+     "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+     "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   },
+   "COLLATERAL_MANAGER_ROLE (by keccak of name)": {
+    "hash": "0x85e8f2d6819d6b24108062d87ea08f54651bcb8960d98062d3faf96e7873b8b9",
+    "count": 1,
+    "members": [
+     "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+    ],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {
+   "owner()": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+   "usde()": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+   "DEFAULT_ADMIN_ROLE[0]": "0x8de54b1cefedeab1766b947c7d9a9963436e8fae",
+   "DEFAULT_ADMIN_ROLE[1]": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+   "MINTER_ROLE[0]": "0x03984ddef40850bb9862ec09037853630d7b6ae4",
+   "MINTER_ROLE[1]": "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+   "MINTER_ROLE[2]": "0x24be9948466feceb22a9b77b19e404f2119fb962",
+   "MINTER_ROLE[3]": "0x4d394f45dfadef5522759c511702db97690a5c12",
+   "MINTER_ROLE[4]": "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+   "MINTER_ROLE[5]": "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+   "MINTER_ROLE[6]": "0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+   "MINTER_ROLE[7]": "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+   "MINTER_ROLE[8]": "0x661ca83074b8ec630825d4604455325499f951a1",
+   "MINTER_ROLE[9]": "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+   "MINTER_ROLE[10]": "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+   "MINTER_ROLE[11]": "0x71c95aaa22696d745e378486b769ee47ca23797c",
+   "MINTER_ROLE[12]": "0x7d69817ea29244504c1a97b66e2c990f25df7599",
+   "MINTER_ROLE[13]": "0x950c886cc6b9d420455985c3d31090aa060e96c8",
+   "MINTER_ROLE[14]": "0x9b6889199627f78470ea230cc7df974239e0a5e5",
+   "MINTER_ROLE[15]": "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+   "MINTER_ROLE[16]": "0xb229d6db056750e22499191156bf4c3654df3826",
+   "MINTER_ROLE[17]": "0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+   "MINTER_ROLE[18]": "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+   "MINTER_ROLE[19]": "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e",
+   "GATEKEEPER_ROLE[0]": "0x0f566cc38677239bed459047065925654b6d5bd9",
+   "GATEKEEPER_ROLE[1]": "0x496011675b197cc136b48bc19d848fe26d3a8996",
+   "GATEKEEPER_ROLE[2]": "0xab9110d36b030bae812cd3bb7b9de805a64aa7dc",
+   "GATEKEEPER_ROLE[3]": "0xb6ecae7413a3e78a3e10f15afe3066e79566cca3",
+   "REDEEMER_ROLE[0]": "0x03984ddef40850bb9862ec09037853630d7b6ae4",
+   "REDEEMER_ROLE[1]": "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+   "REDEEMER_ROLE[2]": "0x24be9948466feceb22a9b77b19e404f2119fb962",
+   "REDEEMER_ROLE[3]": "0x4d394f45dfadef5522759c511702db97690a5c12",
+   "REDEEMER_ROLE[4]": "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+   "REDEEMER_ROLE[5]": "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+   "REDEEMER_ROLE[6]": "0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+   "REDEEMER_ROLE[7]": "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+   "REDEEMER_ROLE[8]": "0x661ca83074b8ec630825d4604455325499f951a1",
+   "REDEEMER_ROLE[9]": "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+   "REDEEMER_ROLE[10]": "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+   "REDEEMER_ROLE[11]": "0x71c95aaa22696d745e378486b769ee47ca23797c",
+   "REDEEMER_ROLE[12]": "0x7d69817ea29244504c1a97b66e2c990f25df7599",
+   "REDEEMER_ROLE[13]": "0x950c886cc6b9d420455985c3d31090aa060e96c8",
+   "REDEEMER_ROLE[14]": "0x9b6889199627f78470ea230cc7df974239e0a5e5",
+   "REDEEMER_ROLE[15]": "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+   "REDEEMER_ROLE[16]": "0xb229d6db056750e22499191156bf4c3654df3826",
+   "REDEEMER_ROLE[17]": "0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+   "REDEEMER_ROLE[18]": "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+   "REDEEMER_ROLE[19]": "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e",
+   "COLLATERAL_MANAGER_ROLE[0]": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862"
+  },
+  "holders": {
+   "0x03984ddef40850bb9862ec09037853630d7b6ae4": {
+    "address": "0x03984ddef40850bb9862ec09037853630d7b6ae4",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x03984ddef40850bb9862ec09037853630d7b6ae4",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d": {
+    "address": "0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x0b23d23939a1731289eaa04f62ba1dd4ecdd5c7d",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x0f566cc38677239bed459047065925654b6d5bd9": {
+    "address": "0x0f566cc38677239bed459047065925654b6d5bd9",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x0f566cc38677239bed459047065925654b6d5bd9",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x24be9948466feceb22a9b77b19e404f2119fb962": {
+    "address": "0x24be9948466feceb22a9b77b19e404f2119fb962",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x24be9948466feceb22a9b77b19e404f2119fb962",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862": {
+    "address": "0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+    "is_contract": true,
+    "code_size": 171,
+    "contract_name": "GnosisSafeProxy",
+    "verified": true,
+    "impl_of_holder": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+    "probes": {
+     "getOwners()": [
+      "0x66096e581863ec2682e4e317da41b80510a274f6",
+      "0x18d32b1ab042b5e9a3430e77fde8b4783a019234",
+      "0xb93c042c688f1cf038bab03c4f832f2630bb7d8f",
+      "0x66892c66711b2640360c3123e6c23c0cfa50550f",
+      "0xe3f95f2e1adec092337fb5d93c1fe87558658b11",
+      "0x99682f56f4cccf61bd7e449924f2f62d395e1e45",
+      "0x980742edea6b0df3566c19ff4945c57e95449a13",
+      "0x54d0d64f7326b128959bf37ed7b5f2510656a471",
+      "0xe987e14b2e204fdf5827a3cfca7d476e8df6a99e",
+      "0xe5ca87da3a209ad85fdcbb515e1bd92644e9e1a6"
+     ],
+     "getThreshold()": 5,
+     "VERSION()": "1.3.0"
+    },
+    "kind": "Gnosis Safe (off-chain signatures)",
+    "threshold": 5,
+    "signers": 10,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x3b0aaf6e6fcd4a7ceef8c92c32dfea9e64dc1862",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x496011675b197cc136b48bc19d848fe26d3a8996": {
+    "address": "0x496011675b197cc136b48bc19d848fe26d3a8996",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x496011675b197cc136b48bc19d848fe26d3a8996",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x4c9edd5852cd905f086c759e8383e09bff1e68b3": {
+    "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+    "is_contract": true,
+    "code_size": 7567,
+    "contract_name": "USDe",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "owner()": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94"
+    },
+    "kind": "contract (non-multisig)",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x4d394f45dfadef5522759c511702db97690a5c12": {
+    "address": "0x4d394f45dfadef5522759c511702db97690a5c12",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x4d394f45dfadef5522759c511702db97690a5c12",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7": {
+    "address": "0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x57093ffedc2f49eb3a5a11b63c0f4ca1b75c5cb7",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f": {
+    "address": "0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x57fefb75863cc64fecf11ac99d7a5b60ebe0080f",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x64004ae464f49c30a188c34e01b0dc66c8beb21e": {
+    "address": "0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x64004ae464f49c30a188c34e01b0dc66c8beb21e",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b": {
+    "address": "0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x655a1b0124b39b2d7c7f62a99627a891fad93b7b",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x661ca83074b8ec630825d4604455325499f951a1": {
+    "address": "0x661ca83074b8ec630825d4604455325499f951a1",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x661ca83074b8ec630825d4604455325499f951a1",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db": {
+    "address": "0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x6f1d2df2acc5f2da3167ad1967b648207cfc63db",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6": {
+    "address": "0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x6fd5ffee1220b0458c2114d6ce7fb4de2bc8fee6",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x71c95aaa22696d745e378486b769ee47ca23797c": {
+    "address": "0x71c95aaa22696d745e378486b769ee47ca23797c",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x71c95aaa22696d745e378486b769ee47ca23797c",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x7d69817ea29244504c1a97b66e2c990f25df7599": {
+    "address": "0x7d69817ea29244504c1a97b66e2c990f25df7599",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x7d69817ea29244504c1a97b66e2c990f25df7599",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x8de54b1cefedeab1766b947c7d9a9963436e8fae": {
+    "address": "0x8de54b1cefedeab1766b947c7d9a9963436e8fae",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x8de54b1cefedeab1766b947c7d9a9963436e8fae",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x950c886cc6b9d420455985c3d31090aa060e96c8": {
+    "address": "0x950c886cc6b9d420455985c3d31090aa060e96c8",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x950c886cc6b9d420455985c3d31090aa060e96c8",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0x9b6889199627f78470ea230cc7df974239e0a5e5": {
+    "address": "0x9b6889199627f78470ea230cc7df974239e0a5e5",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0x9b6889199627f78470ea230cc7df974239e0a5e5",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2": {
+    "address": "0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xa22c29b20f9be2c809979ed606b24fe5286ac8f2",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xab9110d36b030bae812cd3bb7b9de805a64aa7dc": {
+    "address": "0xab9110d36b030bae812cd3bb7b9de805a64aa7dc",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xab9110d36b030bae812cd3bb7b9de805a64aa7dc",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xb229d6db056750e22499191156bf4c3654df3826": {
+    "address": "0xb229d6db056750e22499191156bf4c3654df3826",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xb229d6db056750e22499191156bf4c3654df3826",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xb6ecae7413a3e78a3e10f15afe3066e79566cca3": {
+    "address": "0xb6ecae7413a3e78a3e10f15afe3066e79566cca3",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xb6ecae7413a3e78a3e10f15afe3066e79566cca3",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xc3309fddfc8297c39a38d5d872a37222f98dad37": {
+    "address": "0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xc3309fddfc8297c39a38d5d872a37222f98dad37",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c": {
+    "address": "0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xcd992cfb025014c01ebc2f2311c3f87aa8411d9c",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e": {
+    "address": "0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e",
+    "is_contract": false,
+    "code_size": 0,
+    "kind": "EOA",
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xd0899998cceb5b3df5cdcfaadd43e53b8e1d553e",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   },
+   "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94": {
+    "address": "0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+    "is_contract": true,
+    "code_size": 15149,
+    "contract_name": "EthenaTimelockController",
+    "verified": true,
+    "impl_of_holder": "",
+    "probes": {
+     "getMinDelay()": 86400
+    },
+    "kind": "OZ TimelockController",
+    "min_delay_s": 86400,
+    "state_read": {
+     "chain": "ethereum",
+     "block": 25941326,
+     "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+     "block_timestamp": 1788975131,
+     "block_utc": "2026-09-09T17:32:11Z",
+     "scope": "holder:0xe8dc0fab349ea169283c48ccfd09d797e6db7c94",
+     "ledger": "results/authority_pinned_reads.json"
+    }
+   }
+  },
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ },
+ {
+  "key": "USDT-multisig",
+  "name": "Tether owner MultiSigWallet (Ethereum)",
+  "chainid": 1,
+  "token": "0xC6CDE7C39eB2f0F0095F41570af89eFC2C1Ea828",
+  "note": "auxiliary",
+  "state_read": {
+   "chain": "ethereum",
+   "block": 25941326,
+   "block_hash": "0x8255ac706b3908f247c2271bac424842f86b81089b5aa7b28a537a3f71bc4cc0",
+   "block_timestamp": 1788975131,
+   "block_utc": "2026-09-09T17:32:11Z",
+   "scope": "aux:USDT-multisig",
+   "ledger": "results/authority_pinned_reads.json"
+  },
+  "token_contract_name": "MultiSigWallet",
+  "etherscan_proxy_flag": "0",
+  "etherscan_implementation": "",
+  "eip1967_implementation": null,
+  "eip1967_admin": null,
+  "eip1967_beacon": null,
+  "proxy_slot_reads": {
+   "eip1967.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "eip1967.proxy.beacon": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.implementation": "0x0000000000000000000000000000000000000000000000000000000000000000",
+   "org.zeppelinos.proxy.admin": "0x0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "all_proxy_slots_read_empty": true,
+  "zeppelinos_implementation": null,
+  "zeppelinos_admin": null,
+  "proxy_admin": null,
+  "implementation_used": "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828",
+  "impl_contract_name": "MultiSigWallet",
+  "source_files": [
+   "<flat>"
+  ],
+  "n_functions": 16,
+  "freeze_functions": [],
+  "governance_functions": [
+   {
+    "name": "submitTransaction",
+    "decl": "function submitTransaction(address destination, uint value, bytes data) public returns (uint transactionId)",
+    "file": "<flat>",
+    "line": 184,
+    "modifiers": "public returns (uint transactionId)"
+   },
+   {
+    "name": "confirmTransaction",
+    "decl": "function confirmTransaction(uint transactionId) public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)",
+    "file": "<flat>",
+    "line": 194,
+    "modifiers": "public ownerExists(msg.sender) transactionExists(transactionId) notConfirmed(transactionId, msg.sender)"
+   },
+   {
+    "name": "revokeConfirmation",
+    "decl": "function revokeConfirmation(uint transactionId) public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)",
+    "file": "<flat>",
+    "line": 207,
+    "modifiers": "public ownerExists(msg.sender) confirmed(transactionId, msg.sender) notExecuted(transactionId)"
+   },
+   {
+    "name": "executeTransaction",
+    "decl": "function executeTransaction(uint transactionId) public notExecuted(transactionId)",
+    "file": "<flat>",
+    "line": 219,
+    "modifiers": "public notExecuted(transactionId)"
+   }
+  ],
+  "settlement_functions": [],
+  "state_declarations": [
+   "mapping (uint => Transaction) public transactions;",
+   "mapping (uint => mapping (address => bool)) public confirmations;",
+   "mapping (address => bool) public isOwner;",
+   "address[] public owners;",
+   "uint public required;",
+   "uint public transactionCount;"
+  ],
+  "accesscontrol_roles": {
+   "DEFAULT_ADMIN_ROLE": {
+    "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 0,
+    "members": [],
+    "source": "RoleGranted/RoleRevoked logs",
+    "logs_complete": true,
+    "logs_to_block": 25941326
+   }
+  },
+  "role_views": {},
+  "holders": {},
+  "freeze_events": [],
+  "event_census_to_block": 25940896,
+  "event_counts": {}
+ }
+]

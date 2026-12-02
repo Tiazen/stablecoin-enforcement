@@ -1,11 +1,19 @@
+# Credentials: the fetch scripts read provider keys from the environment or .env.local.
 .env
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-*.log
-/*.pdf
+.env.*
+# The independent implementation ships its template of variable names; it holds no value.
+!/independent/.env.example
 
-data/raw/tron/export_histories.json.gz
-data/raw/eth/histories.json.gz
-data/raw/*/donor_histories.json.gz
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Per-run pipeline logs.
+/results/run_logs/
+
+# Release trees and their backups are build products.
+/repro/
+/repro-*/
+/repro.backup.*/

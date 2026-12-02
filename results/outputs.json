@@ -1,0 +1,291 @@
+{
+  "windows": {
+    "eth": {
+      "n": 3109,
+      "median_s": 14184.0,
+      "median_h": 3.94,
+      "p25_s": 3120.0,
+      "p75_h": 17.39,
+      "p90_h": 357.9,
+      "share_under_60s": 3.9,
+      "share_over_24h": 21.7,
+      "label": "Ethereum",
+      "same_block_pct": 3.8
+    },
+    "tron": {
+      "n": 8273,
+      "median_s": 4878.0,
+      "median_h": 1.35,
+      "p25_s": 651.0,
+      "p75_h": 6.96,
+      "p90_h": 36.1,
+      "share_under_60s": 1.8,
+      "share_over_24h": 14.3,
+      "label": "Tron"
+    }
+  },
+  "gradient": [
+    {
+      "bucket": "<1min",
+      "freezes": 149,
+      "pre_active": 81,
+      "pre_active_pct": 54.4,
+      "n": 81.0,
+      "exposure_h": 0.9566666667,
+      "drained_pct": 0.0,
+      "per_100_active_h": 0.0
+    },
+    {
+      "bucket": "1min-1h",
+      "freezes": 3638,
+      "pre_active": 1376,
+      "pre_active_pct": 37.8,
+      "n": 1376.0,
+      "exposure_h": 380.4175,
+      "drained_pct": 6.1,
+      "per_100_active_h": 22.08
+    },
+    {
+      "bucket": "1-24h",
+      "freezes": 3302,
+      "pre_active": 1344,
+      "pre_active_pct": 40.7,
+      "n": 1344.0,
+      "exposure_h": 6803.1433333333,
+      "drained_pct": 22.0,
+      "per_100_active_h": 4.35
+    },
+    {
+      "bucket": "1-7d",
+      "freezes": 970,
+      "pre_active": 62,
+      "pre_active_pct": 6.4,
+      "n": 62.0,
+      "exposure_h": 2892.5566666667,
+      "drained_pct": 45.2,
+      "per_100_active_h": 0.97
+    },
+    {
+      "bucket": ">7d",
+      "freezes": 214,
+      "pre_active": 0,
+      "pre_active_pct": 0.0,
+      "n": null,
+      "exposure_h": null,
+      "drained_pct": null,
+      "per_100_active_h": null
+    }
+  ],
+  "drain": {
+    "tron_pre_active": 2863,
+    "tron_pre_active_pct": 34.6,
+    "tron_in_window_movers": 502,
+    "tron_in_window_usd_m": 169.3,
+    "note": "cumulative shares are descriptive; longer windows mechanically offer more opportunity, so per_100_active_h is the exposure-normalised comparison"
+  },
+  "by_year": {
+    "cut": "submission year",
+    "eth_median_h": {
+      "2017": 0.03,
+      "2018": 2060.0,
+      "2019": 9.69,
+      "2020": 1.25,
+      "2021": 118.44,
+      "2022": 383.75,
+      "2023": 5.23,
+      "2024": 4.62,
+      "2025": 2.68,
+      "2026": 0.55
+    },
+    "eth_n": {
+      "2017": 1,
+      "2018": 8,
+      "2019": 7,
+      "2020": 235,
+      "2021": 316,
+      "2022": 246,
+      "2023": 438,
+      "2024": 754,
+      "2025": 657,
+      "2026": 447
+    },
+    "tron_median_h": {
+      "2021": 332.37,
+      "2022": 383.44,
+      "2023": 3.09,
+      "2024": 1.43,
+      "2025": 2.67,
+      "2026": 0.19
+    },
+    "tron_n": {
+      "2021": 11,
+      "2022": 313,
+      "2023": 275,
+      "2024": 1225,
+      "2025": 3509,
+      "2026": 2940
+    }
+  },
+  "tron_multisig_all_proposals": {
+    "executions": 10631,
+    "median_h": 1.81,
+    "p90_h": 36.3,
+    "share_over_24h": 15.7,
+    "max_days": 783.6,
+    "note": "all proposal types, not only blacklistings; never use for per-freeze statistics"
+  },
+  "crosschecks": {
+    "freezes_2025_both_chains": 4166,
+    "blocksec_published_2025": 4163,
+    "paired_freezes_total": 11382
+  },
+  "lifecycle": {
+    "eth_added_events": 3109,
+    "eth_unique_banned": 3099,
+    "eth_rebanned_addresses": 10,
+    "eth_burn_events": 1276,
+    "eth_burn_usd_m": 854.1,
+    "eth_burn_addrs": 1179,
+    "eth_burned_share_pct": 38.0,
+    "eth_burn_median_usd": 34971.0,
+    "eth_burn_max_usd_m": 87.5,
+    "eth_burn_usd_m_by_year": {
+      "2017": 0.0,
+      "2018": 0.0,
+      "2019": 1.4,
+      "2020": 16.7,
+      "2021": 113.3,
+      "2022": 31.3,
+      "2023": 39.5,
+      "2024": 81.6,
+      "2025": 430.8,
+      "2026": 139.4
+    },
+    "eth_burn_median_days": 43.9,
+    "eth_burn_same_day_pct": 43.9,
+    "eth_burn_within_30d_pct": 45.1,
+    "eth_burn_beyond_1y_pct": 18.4,
+    "eth_burn_max_days": 2764.0,
+    "eth_releases": 347,
+    "eth_releases_matched": 346,
+    "eth_release_median_days": 381.0,
+    "eth_release_p10_days": 16.9,
+    "eth_release_p90_days": 576.0,
+    "eth_release_max_days": 1428.0,
+    "eth_releases_by_year": {
+      "2017": 1,
+      "2020": 7,
+      "2021": 27,
+      "2022": 11,
+      "2023": 7,
+      "2024": 23,
+      "2025": 173,
+      "2026": 98
+    },
+    "tron_burn_events": 1174,
+    "tron_burn_usd_m": 585.3,
+    "tron_releases": 966
+  },
+  "drain_detail": {
+    "tron": {
+      "freezes": 8273,
+      "movers_in_window": 502,
+      "movers_in_window_pct": 6.1,
+      "usd_in_window_m": 169.3,
+      "transfers_in_window": 7641,
+      "movers_pre24h": 2164,
+      "movers_pre24h_pct": 26.2,
+      "usd_pre24h_m": 1250.1,
+      "pre_active": 2863,
+      "pre_active_pct": 34.6
+    },
+    "eth": {
+      "freezes": 3109,
+      "covered": 2546,
+      "covered_pct": 81.9,
+      "any_activity": 2589,
+      "movers_in_window": 99,
+      "movers_in_window_pct_of_covered": 3.9,
+      "usd_in_window_m": 50.8,
+      "movers_pre24h": 344,
+      "movers_pre24h_pct_of_covered": 13.5,
+      "usd_pre24h_m": 136.9,
+      "balance_at_submission_m": 1544.8,
+      "pre_active": 566,
+      "pre_active_pct_of_covered": 22.2,
+      "series": [
+        {
+          "bucket": "<1min",
+          "freezes": 120,
+          "covered": 41,
+          "funded_at_submission": 40,
+          "pre_active": 14,
+          "drain_events_pre_active": 1,
+          "exposure_active_h": 0.01,
+          "drained_pct_of_funded": 2.5,
+          "drained_pct_of_pre_active": 7.1,
+          "per_100_active_h": 7500.0,
+          "usd_m": 3.8
+        },
+        {
+          "bucket": "1min-1h",
+          "freezes": 715,
+          "covered": 537,
+          "funded_at_submission": 492,
+          "pre_active": 196,
+          "drain_events_pre_active": 10,
+          "exposure_active_h": 77.97,
+          "drained_pct_of_funded": 2.0,
+          "drained_pct_of_pre_active": 5.1,
+          "per_100_active_h": 12.82,
+          "usd_m": 13.5
+        },
+        {
+          "bucket": "1-24h",
+          "freezes": 1600,
+          "covered": 1315,
+          "funded_at_submission": 1166,
+          "pre_active": 312,
+          "drain_events_pre_active": 50,
+          "exposure_active_h": 1908.43,
+          "drained_pct_of_funded": 5.0,
+          "drained_pct_of_pre_active": 16.0,
+          "per_100_active_h": 2.62,
+          "usd_m": 4.9
+        },
+        {
+          "bucket": "1-7d",
+          "freezes": 305,
+          "covered": 284,
+          "funded_at_submission": 272,
+          "pre_active": 41,
+          "drain_events_pre_active": 15,
+          "exposure_active_h": 1850.21,
+          "drained_pct_of_funded": 9.6,
+          "drained_pct_of_pre_active": 36.6,
+          "per_100_active_h": 0.81,
+          "usd_m": 28.5
+        },
+        {
+          "bucket": ">7d",
+          "freezes": 369,
+          "covered": 369,
+          "funded_at_submission": 368,
+          "pre_active": 3,
+          "drain_events_pre_active": 0,
+          "exposure_active_h": 1213.36,
+          "drained_pct_of_funded": 0.5,
+          "drained_pct_of_pre_active": 0.0,
+          "per_100_active_h": 0.0,
+          "usd_m": 0.1
+        }
+      ]
+    },
+    "limits": [
+      "Coverage is not randomly missing: 562 Ethereum freezes have no fetched transfer history, so every Ethereum share is conditional on coverage.",
+      "The Tron store is window-scoped, so no Tron balance at submission exists and no Tron drain fraction of holdings can be computed.",
+      "An address with no observed transfer is unobserved, not dormant.",
+      "Cumulative drain shares rise with window length partly because longer windows offer more opportunity; per_100_active_h is the exposure-normalised comparison."
+    ]
+  }
+}

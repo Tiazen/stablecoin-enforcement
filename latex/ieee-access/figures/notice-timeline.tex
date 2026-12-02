@@ -1,0 +1,21 @@
+% Schematic only: horizontal distances do not encode measured durations.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,>=Latex]
+\node[anchor=west,font=\small\bfseries] at (0,2.75) {On-chain approval collection};
+\draw[->,thick,navy] (0,1.45) -- (15.3,1.45);
+\foreach \x in {1.1,5.8,11.2,13.2} {\draw (\x,1.32) -- (\x,1.58);}
+\node[align=center,above] at (1.1,1.6) {$S$: public proposal\\first approval};
+\node[align=center,above] at (5.8,1.6) {further approval};
+\node[align=center,above] at (11.2,1.6) {$A$: quorum};
+\node[align=center,above] at (13.2,1.6) {$E$: execution};
+\draw[<->,navy] (1.1,1.02) -- node[fill=white,inner sep=2pt] {measured ledger window $W_\ell=E-S$} (13.2,1.02);
+\node[anchor=west,align=left] at (0,0.5) {Earlier incident reports or mempool observations may expose the target before $S$.\\On these wallets $A$ and $E$ usually occur in the same transaction.};
+\node[anchor=west,font=\small\bfseries] at (0,-0.35) {Off-chain signature aggregation};
+\draw[->,thick,navy] (0,-1.0) -- (15.3,-1.0);
+\draw[rounded corners=2pt,fill=navy!5,draw=navy,dashed] (0.7,-1.22) rectangle (9.7,-0.78);
+\node at (5.2,-1) {signatures collected outside the ledger};
+\draw (11.2,-1.12) -- (11.2,-0.88);
+\draw (13.2,-1.12) -- (13.2,-0.88);
+\node[below,align=center] at (11.2,-1.28) {broadcast};
+\node[below,align=center] at (13.2,-1.28) {$E$: execution};
+\node[anchor=west,align=left] at (0,-2.0) {No intermediate ledger record: $W_\ell$ is undefined.\\Signers, a transaction service, or a public mempool may still reveal the target.};
+\end{tikzpicture}

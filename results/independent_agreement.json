@@ -1,0 +1,2263 @@
+{
+ "schema_version": 2,
+ "generated_by": "scripts/compare_independent.py",
+ "upstream": {
+  "repository": "https://github.com/Tiazen/stablecoin-enforcement",
+  "commit": "f2f901f1825e9adc6e86fc3c56dada769477ecfe",
+  "tree": "7b737bc91ff149b34ecf82f35f27e93026a4be3f",
+  "directory": "independent",
+  "tree_recomputed_from_the_files_read": "7b737bc91ff149b34ecf82f35f27e93026a4be3f",
+  "excluded_from_the_tree": [
+   "independent/NOTE.md"
+  ]
+ },
+ "rules": {
+  "exact": "the two stored values are equal; used for counts, medians in seconds and labels",
+  "rounded": "the release value, converted as the row says, lies within half a unit of the last decimal the independent value is stored with (the bound included); used for hours, percentages, ratios and amounts in million USDT",
+  "must_agree": "quantities both sides compute on the same definition; one unequal row makes the script exit non-zero",
+  "not_required_to_agree": "a different definition, a table that predates the revised article, or a quantity one side only computes; `coincide` is reported and decides nothing"
+ },
+ "summary": {
+  "must_agree": 58,
+  "equal": 58,
+  "unequal": []
+ },
+ "quantities": [
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet proposals",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.proposals",
+    "value": 5693
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.input_integrity.eth.proposals",
+    "value": 5693
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet Submission events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.wallet.submissions",
+    "value": 5693
+   },
+   "release": {
+    "file": "data/eth_multisig_events.csv",
+    "field": "rows with event = Submission",
+    "value": 5693
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet Confirmation events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.wallet.confirmations",
+    "value": 16389
+   },
+   "release": {
+    "file": "data/eth_multisig_events.csv",
+    "field": "rows with event = Confirmation",
+    "value": 16389
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet Execution events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.wallet.executions",
+    "value": 5338
+   },
+   "release": {
+    "file": "data/eth_multisig_events.csv",
+    "field": "rows with event = Execution",
+    "value": 5338
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet ExecutionFailure events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.wallet.execution_failures",
+    "value": 75
+   },
+   "release": {
+    "file": "data/eth_multisig_events.csv",
+    "field": "rows with event = ExecutionFailure",
+    "value": 75
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Ethereum: wallet Revocation events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.wallet.revocations",
+    "value": 16
+   },
+   "release": {
+    "file": "data/eth_multisig_events.csv",
+    "field": "rows with event = Revocation",
+    "value": 16
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet proposals",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.proposals",
+    "value": 10756
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.input_integrity.tron.proposals",
+    "value": 10756
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet Submission events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.wallet.submissions",
+    "value": 10756
+   },
+   "release": {
+    "file": "data/tron_multisig_events.csv",
+    "field": "rows with event = Submission",
+    "value": 10756
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet Confirmation events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.wallet.confirmations",
+    "value": 21391
+   },
+   "release": {
+    "file": "data/tron_multisig_events.csv",
+    "field": "rows with event = Confirmation",
+    "value": 21391
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet Execution events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.wallet.executions",
+    "value": 10631
+   },
+   "release": {
+    "file": "data/tron_multisig_events.csv",
+    "field": "rows with event = Execution",
+    "value": 10631
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet ExecutionFailure events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.wallet.execution_failures",
+    "value": 7
+   },
+   "release": {
+    "file": "data/tron_multisig_events.csv",
+    "field": "rows with event = ExecutionFailure",
+    "value": 7
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Reconstruction",
+   "quantity": "Tron: wallet Revocation events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.wallet.revocations",
+    "value": 8
+   },
+   "release": {
+    "file": "data/tron_multisig_events.csv",
+    "field": "rows with event = Revocation",
+    "value": 8
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Ethereum: blacklist events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.freeze_events",
+    "value": 3109
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.freeze_join.eth.blacklist_events",
+    "value": 3109
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Ethereum: freezes paired with a proposal",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.paired_freezes",
+    "value": 3109
+   },
+   "release": {
+    "file": "results/outputs.json",
+    "field": "windows.eth.n",
+    "value": 3109
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Ethereum: blacklist events without a proposal",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.unpaired_freezes",
+    "value": 0
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.freeze_join.eth.events_unpaired",
+    "value": 0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Ethereum: median window of paired freezes (h)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "eth.median_paired_window_h",
+    "value": 3.94
+   },
+   "release": {
+    "file": "results/outputs.json",
+    "field": "windows.eth.median_s",
+    "value": 14184.0
+   },
+   "rule": "release value divided by 3600, within half a unit of decimal 2 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Tron: blacklist events",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.freeze_events",
+    "value": 8302
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.freeze_join.tron.blacklist_events",
+    "value": 8302
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Tron: freezes paired with a proposal",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.paired_freezes",
+    "value": 8273
+   },
+   "release": {
+    "file": "results/outputs.json",
+    "field": "windows.tron.n",
+    "value": 8273
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Tron: blacklist events without a proposal",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.unpaired_freezes",
+    "value": 29
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "meta.freeze_join.tron.events_unpaired",
+    "value": 29
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Pairing",
+   "quantity": "Tron: median window of paired freezes (h)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "tron.median_paired_window_h",
+    "value": 1.35
+   },
+   "release": {
+    "file": "results/outputs.json",
+    "field": "windows.tron.median_s",
+    "value": 4878.0
+   },
+   "rule": "release value divided by 3600, within half a unit of decimal 2 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: completed freezes",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=5].N",
+    "value": 502
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.5.n",
+    "value": 502
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: median first gap (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=5].G1_median_s",
+    "value": 51166.5
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.5.median_gap_first_to_second_s",
+    "value": 51166.5
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: median second gap (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=5].G2_median_s",
+    "value": 741.0
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.5.median_gap_second_to_kth_s",
+    "value": 741.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: ratio of the medians",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=5].ratio",
+    "value": 0.0145
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.5.observed_gap_ratio",
+    "value": 0.014482131863621706
+   },
+   "rule": "release value as stored, within half a unit of decimal 4 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: ratio under independent signers",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=5].null_ratio",
+    "value": 1.333
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.5.predicted_gap_ratio_independent_race",
+    "value": 1.3333333333333333
+   },
+   "rule": "release value as stored, within half a unit of decimal 3 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: proposals reaching a second approval",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.5.entrants",
+    "value": 1205
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.5.second_approval_reached",
+    "value": 1205
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: of them censored before quorum",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.5.censored_before_quorum",
+    "value": 6
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.5.second_but_no_quorum_before_censor",
+    "value": 6
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: of them never at quorum",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.5.never_quorum_by_snapshot",
+    "value": 2
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.5.second_but_no_quorum_ever_observed",
+    "value": 2
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: median second gap, completed proposals (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.5.completed_only_median_s",
+    "value": 599
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.5.completed_all_types_second_gap_median_s",
+    "value": 599.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 5 owners: median second gap, Kaplan-Meier (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.5.km_median_s",
+    "value": 601.0
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.5.km_second_gap_median_s",
+    "value": 601.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: completed freezes",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=6].N",
+    "value": 2602
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.6.n",
+    "value": 2602
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: median first gap (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=6].G1_median_s",
+    "value": 12618.0
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.6.median_gap_first_to_second_s",
+    "value": 12618.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: median second gap (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=6].G2_median_s",
+    "value": 144.0
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.6.median_gap_second_to_kth_s",
+    "value": 144.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: ratio of the medians",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=6].ratio",
+    "value": 0.0114
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.6.observed_gap_ratio",
+    "value": 0.011412268188302425
+   },
+   "rule": "release value as stored, within half a unit of decimal 4 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: ratio under independent signers",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "benchmark.rows[owners=6].null_ratio",
+    "value": 1.25
+   },
+   "release": {
+    "file": "results/timing_model.json",
+    "field": "independence_tests.eth.by_owner_count.6.predicted_gap_ratio_independent_race",
+    "value": 1.25
+   },
+   "rule": "release value as stored, within half a unit of decimal 3 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: proposals reaching a second approval",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.6.entrants",
+    "value": 4117
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.6.second_approval_reached",
+    "value": 4117
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: of them censored before quorum",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.6.censored_before_quorum",
+    "value": 6
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.6.second_but_no_quorum_before_censor",
+    "value": 6
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: of them never at quorum",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.6.never_quorum_by_snapshot",
+    "value": 5
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.6.second_but_no_quorum_ever_observed",
+    "value": 5
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: median second gap, completed proposals (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.6.completed_only_median_s",
+    "value": 156
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.6.completed_all_types_second_gap_median_s",
+    "value": 156.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Gap benchmark",
+   "quantity": "Ethereum, 6 owners: median second gap, Kaplan-Meier (s)",
+   "independent": {
+    "file": "independent/outputs/tables/census.json",
+    "field": "second_stage_diagnostic.6.km_median_s",
+    "value": 156.0
+   },
+   "release": {
+    "file": "results/timing_robustness.json",
+    "field": "gap_selection.6.km_second_gap_median_s",
+    "value": 156.0
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Outflow, Ethereum",
+   "quantity": "freezes",
+   "independent": {
+    "file": "independent/outputs/tables/outflow.json",
+    "field": "complete_logs.ledger_window.freezes",
+    "value": 3109
+   },
+   "release": {
+    "file": "results/exact_outflows.json",
+    "field": "chains.eth.freezes",
+    "value": 3109
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "Outflow, Ethereum",
+   "quantity": "freezes with an outgoing transfer in the window",
+   "independent": {
+    "file": "independent/outputs/tables/outflow.json",
+    "field": "complete_logs.ledger_window.movers",
+    "value": 122
+   },
+   "release": {
+    "file": "results/exact_outflows.json",
+    "field": "chains.eth.movers",
+    "value": 122
+   },
+   "rule": "exact",
+   "equal": true,
+   "note": "the independent window is a block range (after the submission block, up to the execution block); the release places each transfer by its position between the two logs and holds the same count under the block rule at chains.eth.boundary_placement.block_timestamp.submission_block_out_execution_block_in"
+  },
+  {
+   "group": "Outflow, Ethereum",
+   "quantity": "share of freezes with an outgoing transfer (%)",
+   "independent": {
+    "file": "independent/outputs/tables/outflow.json",
+    "field": "complete_logs.ledger_window.mover_pct",
+    "value": 3.924
+   },
+   "release": {
+    "file": "results/exact_outflows.json",
+    "field": "chains.eth.mover_share",
+    "value": 0.039241
+   },
+   "rule": "release value times 100, within half a unit of decimal 3 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "Outflow, Ethereum",
+   "quantity": "gross amount sent in the window (million USDT)",
+   "independent": {
+    "file": "independent/outputs/tables/outflow.json",
+    "field": "complete_logs.ledger_window.million_usdt",
+    "value": 89.07
+   },
+   "release": {
+    "file": "results/exact_outflows.json",
+    "field": "chains.eth.gross_outflow_raw",
+    "value": 89067851785273
+   },
+   "rule": "release value in base units, divided by 10^12, within half a unit of decimal 2 of the independent value",
+   "equal": true,
+   "note": "the independent window is a block range (after the submission block, up to the execution block); the release places each transfer by its position between the two logs and holds the same count under the block rule at chains.eth.boundary_placement.block_timestamp.submission_block_out_execution_block_in"
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: blacklist events",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.freeze_events",
+    "value": 3109
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Ethereum].event_counts.add",
+    "value": 3109
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: addresses with a first freeze",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.first_freeze_addresses",
+    "value": 3099
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Ethereum].n_addresses",
+    "value": 3099
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: released first",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.first_release",
+    "value": 335
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Ethereum].n_released",
+    "value": 335
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: balance destroyed first",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.first_destruction",
+    "value": 1179
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Ethereum].n_destroyed",
+    "value": 1179
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: neither by the end of follow-up",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.censored_at_cutoff",
+    "value": 1585
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Ethereum].n_censored",
+    "value": 1585
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: share with neither (%)",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.censored_pct",
+    "value": 51.1
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Ethereum].censored_fraction",
+    "value": 0.5114553081639238
+   },
+   "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Ethereum: first outcome at the time of the freeze",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "eth.same_block_exits",
+    "value": 17
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Ethereum].day_zero_first_exits",
+    "value": 17
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: blacklist events",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.freeze_events",
+    "value": 8302
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Tron].event_counts.add",
+    "value": 8302
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: addresses with a first freeze",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.first_freeze_addresses",
+    "value": 8272
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Tron].n_addresses",
+    "value": 8272
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: released first",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.first_release",
+    "value": 964
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Tron].n_released",
+    "value": 964
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: balance destroyed first",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.first_destruction",
+    "value": 1129
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Tron].n_destroyed",
+    "value": 1129
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: neither by the end of follow-up",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.censored_at_cutoff",
+    "value": 6179
+   },
+   "release": {
+    "file": "results/lifecycle_survival.json",
+    "field": "[chain=Tron].n_censored",
+    "value": 6179
+   },
+   "rule": "exact",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: share with neither (%)",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.censored_pct",
+    "value": 74.7
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Tron].censored_fraction",
+    "value": 0.746977756286267
+   },
+   "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+   "equal": true
+  },
+  {
+   "group": "First outcomes",
+   "quantity": "Tron: first outcome at the time of the freeze",
+   "independent": {
+    "file": "independent/outputs/tables/lifecycle.json",
+    "field": "tron.same_block_exits",
+    "value": 2
+   },
+   "release": {
+    "file": "results/contribution_summary.json",
+    "field": "lifecycle.chains[chain=Tron].day_zero_first_exits",
+    "value": 2
+   },
+   "rule": "exact",
+   "equal": true
+  }
+ ],
+ "not_required_to_agree": [
+  {
+   "kind": "different definition",
+   "subject": "End of follow-up of the first-outcome analysis",
+   "reason": "The independent implementation ends follow-up of both chains at one timestamp, the constant LIFECYCLE_CUTOFF of independent/enforcement/config.py written to cutoff_ts. The release ends follow-up of each chain at its own snapshot block (results/contribution_summary.json, lifecycle.cutoff_rule and snapshot_rule per chain). The article uses the release's blocks.",
+   "rows": [
+    {
+     "quantity": "Ethereum: end of follow-up (Unix time)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "cutoff_ts",
+      "value": 1788904221
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Ethereum].snapshot",
+      "value": 1788911999
+     },
+     "rule": "exact",
+     "coincide": false,
+     "release_minus_independent": 7778
+    },
+    {
+     "quantity": "Tron: end of follow-up (Unix time)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "cutoff_ts",
+      "value": 1788904221
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Tron].snapshot",
+      "value": 1788911997
+     },
+     "rule": "exact",
+     "coincide": false,
+     "release_minus_independent": 7776
+    }
+   ]
+  },
+  {
+   "kind": "different definition",
+   "subject": "Pooled one-year incidence",
+   "reason": "Both sides give the pooled Aalen-Johansen estimate one year after the first freeze, each under its own end of follow-up (group above). The revised article prints the pooled estimate for comparison only: its headline is the proportion observed among addresses frozen at least a year before the snapshot (results/lifecycle_survival.json and results/lifecycle_by_cohort.json).",
+   "rows": [
+    {
+     "quantity": "Ethereum: pooled one-year release (%)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "eth.one_year_release_pct",
+      "value": 5.7
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Ethereum].release.cif_by_horizon.365",
+      "value": 0.0571456953766338
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: pooled one-year destruction (%)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "eth.one_year_destruction_pct",
+      "value": 34.8
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Ethereum].destruction.cif_by_horizon.365",
+      "value": 0.34844581390837276
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: addresses followed for a year or more",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "eth.at_risk_before_one_year",
+      "value": 1394
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Ethereum].release.cif_ci.365.at_risk_before",
+      "value": 1394
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: pooled one-year release (%)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "tron.one_year_release_pct",
+      "value": 11.8
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Tron].release.cif_by_horizon.365",
+      "value": 0.11781299224619499
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: pooled one-year destruction (%)",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "tron.one_year_destruction_pct",
+      "value": 14.4
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Tron].destruction.cif_by_horizon.365",
+      "value": 0.1443257666865541
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: addresses followed for a year or more",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "tron.at_risk_before_one_year",
+      "value": 3528
+     },
+     "release": {
+      "file": "results/lifecycle_survival.json",
+      "field": "[chain=Tron].release.cif_ci.365.at_risk_before",
+      "value": 3528
+     },
+     "rule": "exact",
+     "coincide": true
+    }
+   ]
+  },
+  {
+   "kind": "different definition",
+   "subject": "Freeze censuses of the surveyed deployments",
+   "reason": "Each side ends the freeze censuses of the surveyed Ethereum deployments at its own block: the constant ISSUER_CUTOFF_BLOCK of independent/enforcement/config.py, and workflow.freeze_population.census_block of results/contribution_summary.json. The article uses the release's block. The independent implementation inspects the destination of at most CHECK_LIMIT transactions per deployment (independent/enforcement/fetch/issuers.py); the release inspects every freeze transaction. The independent table has a row without events for FDUSD and none for USDY; the release has a row for USDY and records FDUSD under workflow.freeze_population.deployments_without_a_freeze. Its table predates the revised article.",
+   "rows": [
+    {
+     "quantity": "census block of the surveyed deployments",
+     "independent": {
+      "file": "independent/enforcement/config.py",
+      "field": "ISSUER_CUTOFF_BLOCK",
+      "value": 25940894
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.freeze_population.census_block",
+      "value": 25940896
+     },
+     "rule": "exact",
+     "coincide": false,
+     "release_minus_independent": 2
+    },
+    {
+     "quantity": "freeze transactions inspected per deployment, at most",
+     "independent": {
+      "file": "independent/enforcement/fetch/issuers.py",
+      "field": "CHECK_LIMIT",
+      "value": 400
+     },
+     "release": null
+    },
+    {
+     "quantity": "USDT: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDT].events",
+      "value": 3109
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDT].freeze_events",
+      "value": 3109
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDT: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDT].transactions",
+      "value": 3109
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDT].freeze_transactions",
+      "value": 3109
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDT: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDT].checked_txs",
+      "value": 400
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDT].checked_transactions",
+      "value": 3109
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "USDC: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDC].events",
+      "value": 866
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDC].freeze_events",
+      "value": 866
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDC: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDC].transactions",
+      "value": 866
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDC].freeze_transactions",
+      "value": 866
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDC: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDC].checked_txs",
+      "value": 400
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDC].checked_transactions",
+      "value": 866
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "EURC: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=EURC].events",
+      "value": 604
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=EURC].freeze_events",
+      "value": 604
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "EURC: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=EURC].transactions",
+      "value": 604
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=EURC].freeze_transactions",
+      "value": 604
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "EURC: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=EURC].checked_txs",
+      "value": 400
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=EURC].checked_transactions",
+      "value": 604
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "PYUSD: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PYUSD].events",
+      "value": 144
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PYUSD].freeze_events",
+      "value": 144
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "PYUSD: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PYUSD].transactions",
+      "value": 45
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PYUSD].freeze_transactions",
+      "value": 45
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "PYUSD: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PYUSD].checked_txs",
+      "value": 45
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PYUSD].checked_transactions",
+      "value": 45
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDP: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDP].events",
+      "value": 78
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDP].freeze_events",
+      "value": 78
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDP: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDP].transactions",
+      "value": 17
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDP].freeze_transactions",
+      "value": 17
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDP: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=USDP].checked_txs",
+      "value": 17
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDP].checked_transactions",
+      "value": 17
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "BUSD: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=BUSD].events",
+      "value": 246
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=BUSD].freeze_events",
+      "value": 246
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "BUSD: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=BUSD].transactions",
+      "value": 246
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=BUSD].freeze_transactions",
+      "value": 246
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "BUSD: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=BUSD].checked_txs",
+      "value": 246
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=BUSD].checked_transactions",
+      "value": 246
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "TUSD: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=TUSD].events",
+      "value": 6
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=TUSD].freeze_events",
+      "value": 6
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "TUSD: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=TUSD].transactions",
+      "value": 6
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=TUSD].freeze_transactions",
+      "value": 6
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "TUSD: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=TUSD].checked_txs",
+      "value": 6
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=TUSD].checked_transactions",
+      "value": 6
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "RLUSD: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=RLUSD].events",
+      "value": 213
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=RLUSD].freeze_events",
+      "value": 213
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "RLUSD: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=RLUSD].transactions",
+      "value": 23
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=RLUSD].freeze_transactions",
+      "value": 23
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "RLUSD: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=RLUSD].checked_txs",
+      "value": 23
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=RLUSD].checked_transactions",
+      "value": 23
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "PAXG: freeze events",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PAXG].events",
+      "value": 7
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PAXG].freeze_events",
+      "value": 7
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "PAXG: freeze transactions",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PAXG].transactions",
+      "value": 7
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PAXG].freeze_transactions",
+      "value": 7
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "PAXG: freeze transactions inspected",
+     "independent": {
+      "file": "independent/outputs/tables/batching.json",
+      "field": "rows[deployment=PAXG].checked_txs",
+      "value": 7
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=PAXG].checked_transactions",
+      "value": 7
+     },
+     "rule": "exact",
+     "coincide": true
+    }
+   ]
+  },
+  {
+   "kind": "predates the revised article",
+   "subject": "Outflow by the export split of the submitted version",
+   "reason": "The independent implementation also rebuilds the outflow of the submitted version, which split the Ethereum freezes between a third-party export capped per address and histories fetched again for the addresses the export lacks (export_split). The revised article reports the outflow from complete Transfer logs only (group Outflow above); the release keeps the figures of the earlier sources under reconciliation.eth to reconcile them freeze by freeze, and reports the export's row cap on its own rule under reconciliation.eth.published_history_row_cap. The export_split figures are not results of the revised article, and its count-based upper endpoint has no counterpart in it.",
+   "rows": [
+    {
+     "quantity": "freezes the export covers",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.original_covered.freezes",
+      "value": 2546
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.covered.freezes",
+      "value": 2546
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "of them with an outgoing transfer, on the export",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.original_covered.movers",
+      "value": 99
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.covered.published_movers",
+      "value": 99
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "amount on the export (million USDT)",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.original_covered.million_usdt",
+      "value": 50.78
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.covered.published_usdt",
+      "value": 50784291.865391
+     },
+     "rule": "release value divided by 10^6, within half a unit of decimal 2 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "freezes the export lacks",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.recovered.freezes",
+      "value": 563
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.recovered.freezes",
+      "value": 563
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "of them with an outgoing transfer",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.recovered.movers",
+      "value": 19
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.recovered.exact_movers",
+      "value": 19
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "their amount (million USDT)",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.recovered.million_usdt",
+      "value": 37.87
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.by_published_subset.recovered.exact_usdt",
+      "value": 37871580.904382
+     },
+     "rule": "release value divided by 10^6, within half a unit of decimal 2 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "both parts: freezes with an outgoing transfer",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.combined.movers",
+      "value": 118
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.published.movers",
+      "value": 115
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "both parts: amount (million USDT)",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.combined.million_usdt",
+      "value": 88.66
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.published.gross_outflow_raw",
+      "value": 88547038287604
+     },
+     "rule": "release value in base units, divided by 10^12, within half a unit of decimal 2 of the independent value",
+     "coincide": false
+    },
+    {
+     "quantity": "export histories at the row cap",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.capped_histories",
+      "value": 45
+     },
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "reconciliation.eth.published_history_row_cap.at_cap.freezes",
+      "value": 73
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "count-based upper endpoint of the share (%)",
+     "independent": {
+      "file": "independent/outputs/tables/outflow.json",
+      "field": "export_split.count_upper_endpoint_pct",
+      "value": 5.243
+     },
+     "release": null
+    }
+   ]
+  },
+  {
+   "kind": "predates the revised article",
+   "subject": "Authority audit",
+   "reason": "The independent audit table was built for the submitted version from its own evidence matrix (independent/data/authority/coalition_matrix.json) and its own role reads (independent/data/authority/role_reads.json). The revised article gives the Tron owner wallet as a configuration reconstructed at a stated block and marks it with a tier of its own (summary.tier_meaning in results/coalition_audit.json); the independent matrix records that cell with the tier of a read kept only in a report. The revised article also repeats every Ethereum read at earlier blocks and records each read with its endpoints (results/authority_pinned_reads.json). Counts are shown side by side; agreement is not required.",
+   "rows": [
+    {
+     "quantity": "deployments",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.deployments",
+      "value": 16
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.n_deployments",
+      "value": 16
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "block of the Ethereum role reads",
+     "independent": {
+      "file": "independent/data/authority/role_reads.json",
+      "field": "USDT-ETH.block",
+      "value": 25941326
+     },
+     "release": {
+      "file": "results/authority_pinned_reads.json",
+      "field": "ethereum.block.number",
+      "value": 25941326
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "cells",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.cells",
+      "value": 48
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.cell_census.n_cells",
+      "value": 48
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "cells with positive evidence",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.positive_evidence_cells",
+      "value": 18
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.cell_census.backed",
+      "value": 18
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "cells without public evidence",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.unbacked_cells",
+      "value": 28
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.cell_census.unbacked",
+      "value": 28
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "searches that found no path",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.negative_searches",
+      "value": 2
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.cell_census.not_found",
+      "value": 2
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "deployments with a recorded transfer gate",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.transfer_supported_paths",
+      "value": 13
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.per_operation_status.transfer.backed",
+      "value": 13
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "of them needing one signature",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.one_signature_transfer_paths",
+      "value": 7
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.transfer_recorded_min_keys_equal_one.#",
+      "value": 7
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "redemption cells resting on issuer terms",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "summary.documentary_redemption_cells",
+      "value": 4
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.per_operation_status.redeem.documentary",
+      "value": 4
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "evidence tier of the USDT transfer gate on Tron",
+     "independent": {
+      "file": "independent/data/authority/coalition_matrix.json",
+      "field": "deployments.USDT-TRON.transfer.tier",
+      "value": "B"
+     },
+     "release": {
+      "file": "results/coalition_audit.json",
+      "field": "summary.cell_census.rows[deployment=USDT-TRON,operation=transfer].cell_tier",
+      "value": "R"
+     },
+     "rule": "exact",
+     "coincide": false
+    },
+    {
+     "quantity": "USDT owner wallet on Ethereum: executions",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "workflow.usdt_eth_executions",
+      "value": 5338
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.gates[deployment_label=USDT].executions",
+      "value": 5338
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "USDT owner wallet on Ethereum: submissions and confirmations",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "workflow.usdt_eth_submission_confirmation_records",
+      "value": 22082
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.gates[deployment_label=USDT].pre_execution_records",
+      "value": 22082
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "FDUSD gate: executions",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "workflow.fdusd_safe_executions",
+      "value": 2175
+     },
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.gates[deployment_label=FDUSD].executions",
+      "value": 2175
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "recorded and observed threshold of each gate",
+     "independent": {
+      "file": "independent/outputs/tables/audit.json",
+      "field": "gate_checks"
+     },
+     "release": null
+    }
+   ]
+  },
+  {
+   "kind": "predates the revised article",
+   "subject": "Forecast evaluation",
+   "reason": "The independent forecast table evaluates the lognormal baseline and the signer-level models of the submitted version. The revised article adds a baseline by the call type known at submission, calls the evaluation exploratory, and reports that this baseline has the highest pooled score on both wallets (results/timing_robustness.json, chains.<chain>.call_type). The fits were run separately on each side; the values are shown side by side and agreement is not required. Every other field of the independent table (fitted parameters, scores of single models, periods, intervals, calibration by period) is compared with nothing.",
+   "rows": [
+    {
+     "quantity": "Ethereum: date of the single split",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.initial.split_date",
+      "value": "2025-05-27"
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.eth.heldout_cut_utc",
+      "value": "2025-05-27"
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: training proposals",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.initial.training",
+      "value": 1260
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.eth.training_proposals",
+      "value": 1260
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: held-out proposals",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.initial.held_out",
+      "value": 1424
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.eth.heldout_proposals",
+      "value": 1424
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: proposals in the rolling periods",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.rolling.pooled.N",
+      "value": 1059
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.eth.rolling.pooled.deadline_calibration.3600.n",
+      "value": 1059
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: pooled score difference, lognormal baseline less shared-frailty model",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.rolling.pooled.diff",
+      "value": -0.08832057947168247
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.eth.rolling.pooled.interval_target_refit.7.b0_minus_q4",
+      "value": -0.08829106810336605
+     },
+     "rule": "release value as stored, within half a unit of decimal 4 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Ethereum: completed within one hour, rolling periods (%)",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "eth.calibration[deadline_s=3600].observed_km_pct",
+      "value": 36.908912617127854
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.eth.rolling.pooled.deadline_calibration.3600.observed_completion_km",
+      "value": 0.36908912617127854
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: date of the single split",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.initial.split_date",
+      "value": "2026-04-02"
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.tron.heldout_cut_utc",
+      "value": "2026-04-02"
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: training proposals",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.initial.training",
+      "value": 4932
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.tron.training_proposals",
+      "value": 4932
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: held-out proposals",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.initial.held_out",
+      "value": 2691
+     },
+     "release": {
+      "file": "results/timing_model.json",
+      "field": "models.tron.heldout_proposals",
+      "value": 2691
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: proposals in the rolling periods",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.rolling.pooled.N",
+      "value": 4982
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.tron.rolling.pooled.deadline_calibration.3600.n",
+      "value": 4982
+     },
+     "rule": "exact",
+     "coincide": true
+    },
+    {
+     "quantity": "Tron: pooled score difference, lognormal baseline less shared-frailty model",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.rolling.pooled.diff",
+      "value": 0.07164500036107882
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.tron.rolling.pooled.interval_target_refit.7.b0_minus_q4",
+      "value": 0.0702387121902271
+     },
+     "rule": "release value as stored, within half a unit of decimal 4 of the independent value",
+     "coincide": false
+    },
+    {
+     "quantity": "Tron: completed within one hour, rolling periods (%)",
+     "independent": {
+      "file": "independent/outputs/tables/forecast.json",
+      "field": "tron.calibration[deadline_s=3600].observed_km_pct",
+      "value": 54.41589723002834
+     },
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.tron.rolling.pooled.deadline_calibration.3600.observed_completion_km",
+      "value": 0.5441589723002834
+     },
+     "rule": "release value times 100, within half a unit of decimal 1 of the independent value",
+     "coincide": true
+    }
+   ]
+  },
+  {
+   "kind": "independent only",
+   "subject": "Tables of the withdrawn analyses",
+   "reason": "These tables belong to the analyses that the revised article withdrew; independent/NOTE.md names them. The article does not rely on them, the release runs neither, and the result file of one of them that the release retains is not regenerated and is compared with nothing.",
+   "rows": [
+    {
+     "quantity": "every field",
+     "independent": {
+      "file": "independent/outputs/tables/placebo.json",
+      "field": "*"
+     },
+     "release": null
+    },
+    {
+     "quantity": "every field",
+     "independent": {
+      "file": "independent/outputs/tables/conditional.json",
+      "field": "*"
+     },
+     "release": null
+    }
+   ]
+  },
+  {
+   "kind": "independent only",
+   "subject": "Internal checks of the independent implementation",
+   "reason": "Each is a check of that implementation against itself and has no counterpart here.",
+   "rows": [
+    {
+     "quantity": "Ethereum: addresses on which its two cohort constructions differ",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "eth.sequential_replay_mismatches",
+      "value": 0
+     },
+     "release": null
+    },
+    {
+     "quantity": "Tron: addresses on which its two cohort constructions differ",
+     "independent": {
+      "file": "independent/outputs/tables/lifecycle.json",
+      "field": "tron.sequential_replay_mismatches",
+      "value": 0
+     },
+     "release": null
+    }
+   ]
+  },
+  {
+   "kind": "release only",
+   "subject": "Result files without a counterpart",
+   "reason": "The tables of the independent implementation hold no counterpart of these result files and fields.",
+   "rows": [
+    {
+     "quantity": "in-window outflow on Tron",
+     "independent": null,
+     "release": {
+      "file": "results/exact_outflows.json",
+      "field": "chains.tron"
+     }
+    },
+    {
+     "quantity": "balances at the proposal and at the freeze, funds at stake",
+     "independent": null,
+     "release": {
+      "file": "results/balance_at_freeze.json",
+      "field": "*"
+     }
+    },
+    {
+     "quantity": "comparison with external measurements",
+     "independent": null,
+     "release": {
+      "file": "results/external_validation.json",
+      "field": "*"
+     }
+    },
+    {
+     "quantity": "baseline by call type and roll-back periods",
+     "independent": null,
+     "release": {
+      "file": "results/timing_robustness.json",
+      "field": "chains.<chain>.call_type, chains.<chain>.rollback"
+     }
+    },
+    {
+     "quantity": "first outcomes by freeze-year cohort and by size",
+     "independent": null,
+     "release": {
+      "file": "results/lifecycle_by_cohort.json",
+      "field": "*"
+     }
+    },
+    {
+     "quantity": "freeze census of USDY",
+     "independent": null,
+     "release": {
+      "file": "results/contribution_summary.json",
+      "field": "workflow.transaction_shapes[deployment=USDY]"
+     }
+    }
+   ]
+  }
+ ],
+ "earlier_transfer_list": {
+  "extract": {
+   "file": "independent/data/raw/eth/export_extract.json.gz",
+   "source_named_in_the_file": "transfers_of_banned_addresses.json",
+   "source_sha256_named_in_the_file": "2ea6223635ab52ab0c73d3e9b85bc906160d52d42e394e283ca9c26274243d74",
+   "columns": [
+    "address",
+    "block",
+    "timestamp",
+    "sender",
+    "recipient",
+    "value in base units"
+   ],
+   "addresses": 2672,
+   "addresses_with_rows": 2609,
+   "rows": 176808,
+   "most_rows_for_one_address": 1000,
+   "addresses_at_row_cap": 52
+  },
+  "store": {
+   "directory": "data/eth_histories",
+   "reader": "scripts/eth_histories.py",
+   "addresses": 2609,
+   "row_cap": 1000
+  },
+  "compared_on": [
+   "address",
+   "block",
+   "timestamp",
+   "sender",
+   "recipient",
+   "value in base units"
+  ],
+  "rule": "per address, the rows of the extract against the first 1000 rows the store holds for it, as a multiset and in order",
+  "extract_against_store": {
+   "addresses_in_both": 2609,
+   "addresses_only_in_extract": 63,
+   "rows_of_addresses_only_in_extract": 0,
+   "addresses_only_in_store": 0,
+   "extract_rows_found_in_store": 176808,
+   "extract_rows_not_in_store": 0,
+   "addresses_whose_extract_is_the_first_rows_of_the_store_in_order": 2609
+  },
+  "full_list_against_extract": {
+   "measured": "where the authors' copy of the full list is present; elsewhere this entry is carried over from the record as shipped",
+   "file": "transfers_202609031459.csv",
+   "sha256": "e6c7f936a46449a9514cc6f02ced8c3a3f64316bf5ba6b2b18784d90247713e0",
+   "list_addresses": 2609,
+   "list_addresses_in_extract": 2609,
+   "list_rows": 176603,
+   "list_rows_found_in_extract": 176603,
+   "list_rows_not_in_extract": 0
+  }
+ },
+ "inputs_sha256": {
+  "data/eth_histories/part-00.csv.gz": "8d4ac556e8fd575ac97d6a37d94038b7ac114f4ebc7b07c32ae0d8f59609adc4",
+  "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca01e61b6557a7049f0175a0a90b941a120d917eb5ea840e07",
+  "data/tron_multisig_events.csv": "a483773cac4b699ea5626ec063e3080bb816a6a6e0826c6f24c0f17797bfafea",
+  "independent/data/authority/coalition_matrix.json": "52dd559117e82e0b3a5493be639c190d7b4ca948d8287b1565f442b0695c11de",
+  "independent/data/authority/role_reads.json": "b87104841b4876aba5fcab8999844c33ca7892f2ab271a6f92c35507591b7abb",
+  "independent/data/raw/eth/export_extract.json.gz": "ebd632d665e934b209928b80f8ccd447f01aef9db972ff0104d7b778b8796173",
+  "independent/enforcement/config.py": "a5ff6e4d11976fcefdd6323ca7f59aa06ba0176295878bc46dec001ad35a1871",
+  "independent/enforcement/fetch/issuers.py": "61b848641736574da123d516a79e2a5e85277bc3a8392208007d46cf9d9be785",
+  "independent/outputs/tables/audit.json": "c0e5c30c41bb2d394f24a766dc7ce8773f04c64a1c1cbad1bab2e6b8e35b45df",
+  "independent/outputs/tables/batching.json": "6f5e427232a1db53085e63a8ae77d77700571ef160202ce323d9ea38d6636eca",
+  "independent/outputs/tables/census.json": "81e77d4beecb9ab286cc8aafcbf9b2bfe3eb158acb3e35eab76ef127e6b1f82c",
+  "independent/outputs/tables/conditional.json": "4b5df3f6187f21ef2b2e30226b2d2a678ac88125c55152933879821a06098f05",
+  "independent/outputs/tables/forecast.json": "738523f5058b1b7abbd70e2313eda227fb9176112d83c4089be9c8ec554f1ebf",
+  "independent/outputs/tables/lifecycle.json": "de06684898285aca378c2571b6bf0ab0a2c367242fd511cb117ba7675dbe535e",
+  "independent/outputs/tables/outflow.json": "8d8c39f718b410e7371ec2172c8ca4bc42ca209a00ba03ca47917ea8f2ae7928",
+  "independent/outputs/tables/placebo.json": "bf39be54a83dbc9993cee28e707e9b9d891c32cf6ab8841422a6539513532166",
+  "results/authority_pinned_reads.json": "6450e78a8584a0a9d95203b0657134e98b3a8c1b423be1c005ab4736b712d6d7",
+  "results/coalition_audit.json": "6596f1b682e32632b838f24021b2e1dd84d3e76b68b97902757905e7d4b182fc",
+  "results/contribution_summary.json": "72a0e7d619e7ee8ea83ebd2091e5e32793cf087cf4b0c2b4aa1ca1d62f8ecc49",
+  "results/exact_outflows.json": "e5fc8c0c9b2d308d25b51491724c9c389ae065dd5f97362af82edf7a4d2f041e",
+  "results/lifecycle_survival.json": "3e7113d51ccf46b7d9390bbfcb0fac87af449fbd92378e8f1d2796393f4a6e00",
+  "results/outputs.json": "5beab9d34662d09e7381233b05ddb95d92bdf2e15b2699e03af2d2b05b038ef7",
+  "results/timing_model.json": "4fb98ee6067821457094e4b02b74b55c7a7be77dcdd943748fceb69c300920cd",
+  "results/timing_robustness.json": "f78d4a2674aa3eb54e3fd73f5323f4025ef72e39a0d1aadf45da1aa4a0c0d93d"
+ }
+}

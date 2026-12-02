@@ -1,0 +1,47 @@
+# gitleaks configuration (written for gitleaks 8.30). Every default rule stays on.
+#
+# Two kinds of public value read as a generic key to the default rules, because the key
+# they are stored under contains the word "token". Each is excused only in the files named
+# and only on a line of exactly the shape given; the same value anywhere else, or another
+# value on such a line, is still reported.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public contract address (0x + 40 hex, or Tron base58) as the value of a key named token"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)results/''',
+  '''(^|/)data/authority/''',
+  '''(^|/)scripts/coalition_audit\.py$''',
+]
+regexes = [
+  '''^\s*"token":\s*"(0x[0-9a-fA-F]{40}|T[1-9A-HJ-NP-Za-km-z]{33})",?\s*$''',
+]
+
+[[allowlists]]
+description = "The same public token addresses as rows of one Python table of the independent implementation"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)independent/enforcement/fetch/authority\.py$''',
+]
+regexes = [
+  '''^\s*"[A-Za-z]+":\s*\{"token":\s*"0x[0-9a-f]{40}"[,}]''',
+]
+
+[[allowlists]]
+description = "SHA-256 of a verified-source excerpt, keyed by contract and function name"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)tests/test_authority_source\.py$''',
+]
+regexes = [
+  '''^\s*"(token|wallet)\.[A-Za-z]+":\s*"[0-9a-f]{64}",?\s*$''',
+]

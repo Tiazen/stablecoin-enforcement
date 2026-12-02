@@ -1,0 +1,25 @@
+% First-event classification: release and destruction compete; the dashed branch is censoring.
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+ font=\fontsize{9}{11}\selectfont,
+ box/.style={draw=navy,rounded corners=2pt,fill=navy!4,
+ align=center,minimum height=9mm,inner sep=4pt},
+ event/.style={box,text width=2.45cm,fill=white},
+ observed/.style={->,thick,draw=navy}]
+\node[box,text width=3.2cm] (freeze) at (0,0)
+ {First observed\\freeze of address};
+\node[box,text width=3.3cm] (follow) at (0,-1.35)
+ {Follow to first\\release or destruction};
+\node[event] (release) at (-2.2,-2.8)
+ {First event:\\release};
+\node[event] (destruction) at (2.2,-2.8)
+ {First event:\\destruction};
+\node[box,dashed,fill=white,text width=3.3cm] (censor) at (0,-4.15)
+ {Right-censored:\\no first event by the\\snapshot block};
+\draw[observed] (freeze) -- (follow);
+\draw[observed] (follow.west) -| (release.north);
+\draw[observed] (follow.east) -| (destruction.north);
+\draw[observed,dashed] (follow.south) -- (censor.north);
+\node[anchor=north,align=center,text width=7.3cm,
+ font=\fontsize{9}{11}\selectfont] at (0,-4.82)
+ {Solid branches: competing first events.\\Dashed branch: censoring at the snapshot block.};
+\end{tikzpicture}

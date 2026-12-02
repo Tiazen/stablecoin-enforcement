@@ -1,0 +1,33 @@
+{
+ "token": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+ "owner": "TBPxhVAsuzoFnKyXtc1o2UySEydPHgATto",
+ "required": 2,
+ "signers": [
+  "TYn9kGVaNbXCsdqDCvKu4ubDvj3ZSxmyN1",
+  "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
+  "TRLi4KskHxfACnxKzLrf2wNHauWUQpwziN"
+ ],
+ "signer_count": 3,
+ "transaction_count": 12148,
+ "max_owner_count": 50,
+ "proposal_state_is_public": true,
+ "state_read": {
+  "chain": "tron",
+  "pinned": false,
+  "block_before": {
+   "number": 88438155,
+   "hash": "000000000545758b693680d72e6d13200daf5522eb70e422d4b6bfcdfb645e8f",
+   "timestamp": 1795988805,
+   "utc": "2026-11-29T21:46:45Z"
+  },
+  "block_after": {
+   "number": 88438158,
+   "hash": "000000000545758e5a5e4685ae2aab8c758b41d91da31789e0a96f2d4b9355a8",
+   "timestamp": 1795988814,
+   "utc": "2026-11-29T21:46:54Z"
+  },
+  "snapshot_block": 86077429,
+  "unchanged_since_snapshot": true,
+  "ledger": "results/authority_pinned_reads.json"
+ }
+}

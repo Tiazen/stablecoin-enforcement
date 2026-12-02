@@ -1,0 +1,491 @@
+{
+  "url": "https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025",
+  "retrieved_at_utc": "2026-11-29T21:36:21Z",
+  "content_type": "text/markdown; charset=utf-8",
+  "sha256_body": "18650ef1a050e19348d49627d714e86c30c30e516bd2d75b0134941750c151f2",
+  "extraction": 3,
+  "title": "USDT Blacklisting in 2025: $1.26B Frozen on Ethereum & Tron",
+  "published": "January 30, 2026",
+  "figures": {
+    "unique_addresses_total": {
+      "value": 4163,
+      "line": "| Unique addresses blacklisted | 4,163 |"
+    },
+    "addresses_removed": {
+      "value": 383,
+      "line": "| Addresses removed | 383 |"
+    },
+    "destroyed_usd_m": {
+      "value": 698.42,
+      "line": "| Funds permanently destroyed | $698.42M |"
+    },
+    "unique_addresses_tron": {
+      "value": 3506,
+      "line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+    },
+    "unique_addresses_eth": {
+      "value": 657,
+      "line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+    },
+    "same_year_removed": {
+      "value": 150,
+      "line": "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+    },
+    "removal_events_pre_2025_addresses": {
+      "value": 231,
+      "line": "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+    },
+    "removal_median_days": {
+      "value": 18.2,
+      "line": "- **Median time to removal**: 18.2 days (for those lucky few who do get removed)"
+    },
+    "removal_mean_days": {
+      "value": 55.4,
+      "line": "- **Average time to removal**: 55.4 days"
+    },
+    "removal_max_days": {
+      "value": 278,
+      "line": "- **Longest wait**: 278 days before removal"
+    }
+  },
+  "definition_lines": {
+    "scope": "We analyzed all `AddedBlackList`, `RemovedBlackList`, and `DestroyedBlackFunds` events for USDT across both Ethereum (ERC20) and Tron (TRC20) throughout 2025. Here's what we found.",
+    "deduplication": "Note: Our analysis counts unique addresses, not events. Three addresses on Tron were blacklisted multiple times during 2025 (two were removed then re-added, one appears to be a duplicate operation). We deduplicated by keeping only the first blacklisting event per address to avoid double-counting.",
+    "timezone": "All timestamps and dates in this article are in Coordinated Universal Time (UTC).",
+    "methodology": "*This analysis covers USDT on Ethereum (ERC20) and Tron (TRC20) only, which together represent the dominant majority of USDT circulation. USDT on other chains (Solana, Avalanche, etc.) is not included. All timestamps and dates in this article are in Coordinated Universal Time (UTC). All statistics are derived from `AddedBlackList`, `RemovedBlackList`, and `DestroyedBlackFunds` contract events for the full year of 2025, with deduplication applied to count unique addresses rather than events. Our data has been cross-validated against Dune Analytics queries (100% match for both Ethereum and Tron monthly counts) and verified through on-chain sampling of 20%+ of all records. Statistics were independently verified using both Python and Go implementations with identical results. External data points are sourced and linked inline.*"
+  },
+  "tables": {
+    "monthly_addresses": {
+      "Jan": {
+        "line": "| Jan | 248 | $113.32M |",
+        "addresses": 248
+      },
+      "Feb": {
+        "line": "| Feb | 208 | $79.31M |",
+        "addresses": 208
+      },
+      "Mar": {
+        "line": "| Mar | 288 | $71.02M |",
+        "addresses": 288
+      },
+      "Apr": {
+        "line": "| Apr | 286 | $168.65M |",
+        "addresses": 286
+      },
+      "May": {
+        "line": "| May | 400 | $67.66M |",
+        "addresses": 400
+      },
+      "Jun": {
+        "line": "| Jun | 194 | $98.81M |",
+        "addresses": 194
+      },
+      "Jul": {
+        "line": "| **Jul** | **1,158** | **$154.36M** |",
+        "addresses": 1158
+      },
+      "Aug": {
+        "line": "| Aug | 256 | $138.05M |",
+        "addresses": 256
+      },
+      "Sep": {
+        "line": "| Sep | 370 | $92.22M |",
+        "addresses": 370
+      },
+      "Oct": {
+        "line": "| Oct | 303 | $146.29M |",
+        "addresses": 303
+      },
+      "Nov": {
+        "line": "| Nov | 255 | $72.25M |",
+        "addresses": 255
+      },
+      "Dec": {
+        "line": "| Dec | 197 | $54.12M |",
+        "addresses": 197
+      }
+    },
+    "monthly_destroyed": {
+      "Jan": {
+        "line": "| Jan | 15 | $17.23M |",
+        "events": 15,
+        "usd_m": 17.23
+      },
+      "Feb": {
+        "line": "| Feb | 15 | $8.67M |",
+        "events": 15,
+        "usd_m": 8.67
+      },
+      "Mar": {
+        "line": "| Mar | 46 | $35.19M |",
+        "events": 46,
+        "usd_m": 35.19
+      },
+      "Apr": {
+        "line": "| Apr | 85 | $63.26M |",
+        "events": 85,
+        "usd_m": 63.26
+      },
+      "May": {
+        "line": "| May | 34 | $10.51M |",
+        "events": 34,
+        "usd_m": 10.51
+      },
+      "Jun": {
+        "line": "| **Jun** | **21** | **$238.87M** |",
+        "events": 21,
+        "usd_m": 238.87
+      },
+      "Jul": {
+        "line": "| Jul | 56 | $40.83M |",
+        "events": 56,
+        "usd_m": 40.83
+      },
+      "Aug": {
+        "line": "| Aug | 179 | $52.43M |",
+        "events": 179,
+        "usd_m": 52.43
+      },
+      "Sep": {
+        "line": "| Sep | 26 | $15.72M |",
+        "events": 26,
+        "usd_m": 15.72
+      },
+      "Oct": {
+        "line": "| Oct | 114 | $105.99M |",
+        "events": 114,
+        "usd_m": 105.99
+      },
+      "Nov": {
+        "line": "| Nov | 83 | $93.20M |",
+        "events": 83,
+        "usd_m": 93.2
+      },
+      "Dec": {
+        "line": "| Dec | 36 | $16.52M |",
+        "events": 36,
+        "usd_m": 16.52
+      }
+    },
+    "weekday_addresses": {
+      "Monday": {
+        "line": "| Monday | 786 | 18.9% |",
+        "addresses": 786
+      },
+      "Tuesday": {
+        "line": "| Tuesday | 565 | 13.6% |",
+        "addresses": 565
+      },
+      "Wednesday": {
+        "line": "| Wednesday | 535 | 12.9% |",
+        "addresses": 535
+      },
+      "Thursday": {
+        "line": "| Thursday | 566 | 13.6% |",
+        "addresses": 566
+      },
+      "Friday": {
+        "line": "| Friday | 693 | 16.6% |",
+        "addresses": 693
+      },
+      "Saturday": {
+        "line": "| **Saturday** | **932** | **22.4%** |",
+        "addresses": 932
+      },
+      "Sunday": {
+        "line": "| Sunday | 86 | 2.1% |",
+        "addresses": 86
+      }
+    }
+  },
+  "frozen": {
+    "total": {
+      "value": 1.26,
+      "unit": "B",
+      "decimals": 2,
+      "line": "| Total frozen balance | $1.26B |"
+    },
+    "tron": {
+      "value": 853.08,
+      "unit": "M",
+      "decimals": 2,
+      "line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+    },
+    "eth": {
+      "value": 402.97,
+      "unit": "M",
+      "decimals": 2,
+      "line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+    },
+    "avg_balance_tron": {
+      "value": 243319,
+      "unit": "",
+      "decimals": 0,
+      "line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+    },
+    "avg_balance_eth": {
+      "value": 613353,
+      "unit": "",
+      "decimals": 0,
+      "line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+    },
+    "largest_tron": {
+      "amount": {
+        "value": 15.21,
+        "unit": "M",
+        "decimals": 2
+      },
+      "date": "February 7",
+      "address": "TXRxg7DRpNsMCFYZtRjZMmhhZ9SfGhwzoq",
+      "line": "The largest single Tron freeze was $15.21M (February 7) at address [`TXRxg7DRpNsMCFYZtRjZMmhhZ9SfGhwzoq`]"
+    },
+    "monthly": {
+      "Jan": {
+        "line": "| Jan | 248 | $113.32M |",
+        "frozen": {
+          "value": 113.32,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Feb": {
+        "line": "| Feb | 208 | $79.31M |",
+        "frozen": {
+          "value": 79.31,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Mar": {
+        "line": "| Mar | 288 | $71.02M |",
+        "frozen": {
+          "value": 71.02,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Apr": {
+        "line": "| Apr | 286 | $168.65M |",
+        "frozen": {
+          "value": 168.65,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "May": {
+        "line": "| May | 400 | $67.66M |",
+        "frozen": {
+          "value": 67.66,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Jun": {
+        "line": "| Jun | 194 | $98.81M |",
+        "frozen": {
+          "value": 98.81,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Jul": {
+        "line": "| **Jul** | **1,158** | **$154.36M** |",
+        "frozen": {
+          "value": 154.36,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Aug": {
+        "line": "| Aug | 256 | $138.05M |",
+        "frozen": {
+          "value": 138.05,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Sep": {
+        "line": "| Sep | 370 | $92.22M |",
+        "frozen": {
+          "value": 92.22,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Oct": {
+        "line": "| Oct | 303 | $146.29M |",
+        "frozen": {
+          "value": 146.29,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Nov": {
+        "line": "| Nov | 255 | $72.25M |",
+        "frozen": {
+          "value": 72.25,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "Dec": {
+        "line": "| Dec | 197 | $54.12M |",
+        "frozen": {
+          "value": 54.12,
+          "unit": "M",
+          "decimals": 2
+        }
+      }
+    },
+    "bands": {
+      "Exactly $0": {
+        "line": "| Exactly $0 | 1,404 | $0 | 0% |",
+        "addresses": 1404,
+        "frozen": {
+          "value": 0,
+          "unit": "",
+          "decimals": 0
+        }
+      },
+      "$0.01 - $100": {
+        "line": "| $0.01 - $100 | 308 | $4,588 | <0.01% |",
+        "addresses": 308,
+        "frozen": {
+          "value": 4588,
+          "unit": "",
+          "decimals": 0
+        }
+      },
+      "$100 - $1K": {
+        "line": "| $100 - $1K | 129 | $56,115 | <0.01% |",
+        "addresses": 129,
+        "frozen": {
+          "value": 56115,
+          "unit": "",
+          "decimals": 0
+        }
+      },
+      "$1K - $10K": {
+        "line": "| $1K - $10K | 330 | $1.57M | 0.1% |",
+        "addresses": 330,
+        "frozen": {
+          "value": 1.57,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "$10K - $100K": {
+        "line": "| $10K - $100K | 813 | $35.66M | 2.8% |",
+        "addresses": 813,
+        "frozen": {
+          "value": 35.66,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "$100K - $1M": {
+        "line": "| $100K - $1M | 854 | $273.87M | 21.8% |",
+        "addresses": 854,
+        "frozen": {
+          "value": 273.87,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "$1M - $10M": {
+        "line": "| $1M - $10M | 257 | $631.74M | 50.3% |",
+        "addresses": 257,
+        "frozen": {
+          "value": 631.74,
+          "unit": "M",
+          "decimals": 2
+        }
+      },
+      "$10M+": {
+        "line": "| $10M+ | 18 | $313.15M | 24.9% |",
+        "addresses": 18,
+        "frozen": {
+          "value": 313.15,
+          "unit": "M",
+          "decimals": 2
+        }
+      }
+    },
+    "top_five": [
+      {
+        "rank": 1,
+        "amount": {
+          "value": 50.25,
+          "unit": "M",
+          "decimals": 2
+        },
+        "chain": "ERC20",
+        "date": "Jan 16",
+        "address": "0x1298500214c99cc9c844c2d99d741b44a869e427",
+        "tx": "0x76baea8a2b45c5780203f28e6fc869f6bfdcacfeca342290032d393d0249a493",
+        "line": "| 1 | $50.25M | ERC20 | Jan 16 | [`0x12985...e427`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x1298500214c99cc9c844c2d99d741b44a869e427) | [`0x76bae...a493`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x76baea8a2b45c5780203f28e6fc869f6bfdcacfeca342290032d393d0249a493) |"
+      },
+      {
+        "rank": 2,
+        "amount": {
+          "value": 40.26,
+          "unit": "M",
+          "decimals": 2
+        },
+        "chain": "ERC20",
+        "date": "Aug 18",
+        "address": "0x51dc0d08a01ce128897b200bc47639ffaa9ca8d5",
+        "tx": "0x901103fe48e3d818f1e281789b2ce28e5b404802b82c158bc9c9a5cc1572cd9e",
+        "line": "| 2 | $40.26M | ERC20 | Aug 18 | [`0x51dc0...a8d5`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x51dc0d08a01ce128897b200bc47639ffaa9ca8d5) | [`0x90110...cd9e`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x901103fe48e3d818f1e281789b2ce28e5b404802b82c158bc9c9a5cc1572cd9e) |"
+      },
+      {
+        "rank": 3,
+        "amount": {
+          "value": 26.12,
+          "unit": "M",
+          "decimals": 2
+        },
+        "chain": "ERC20",
+        "date": "Oct 30",
+        "address": "0xf3bfc88b752cfc435fcda87fb4119e80dadba3eb",
+        "tx": "0x44605cb3ab374ec2406d363fdcb4ad13f0c972a6cd0d56d2270517a80c2baeb8",
+        "line": "| 3 | $26.12M | ERC20 | Oct 30 | [`0xf3bfc...3eb`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0xf3bfc88b752cfc435fcda87fb4119e80dadba3eb) | [`0x44605...aeb8`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x44605cb3ab374ec2406d363fdcb4ad13f0c972a6cd0d56d2270517a80c2baeb8) |"
+      },
+      {
+        "rank": 4,
+        "amount": {
+          "value": 20.94,
+          "unit": "M",
+          "decimals": 2
+        },
+        "chain": "ERC20",
+        "date": "Feb 22",
+        "address": "0x3e1b373f18110bd7986b5cb6826300f5f3fd87b0",
+        "tx": "0xa1b3bf644641ee15c4e6119c3e0fca6ea648a6269b6bb641ae800f5ee0edd0ba",
+        "line": "| 4 | $20.94M | ERC20 | Feb 22 | [`0x3e1b3...87b0`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x3e1b373f18110bd7986b5cb6826300f5f3fd87b0) | [`0xa1b3b...d0ba`](https://app.blocksec.com/phalcon/explorer/tx/eth/0xa1b3bf644641ee15c4e6119c3e0fca6ea648a6269b6bb641ae800f5ee0edd0ba) |"
+      },
+      {
+        "rank": 5,
+        "amount": {
+          "value": 17.23,
+          "unit": "M",
+          "decimals": 2
+        },
+        "chain": "ERC20",
+        "date": "Apr 4",
+        "address": "0xe1e13a8d3d5b1596dc8849ae35c9f410a4ab49d1",
+        "tx": "0x9a13fefd25a9dc48d55e065fc7bc681e451694ee58e64b5c3a18ccf66b60d965",
+        "line": "| 5 | $17.23M | ERC20 | Apr 4 | [`0xe1e13...9d1`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0xe1e13a8d3d5b1596dc8849ae35c9f410a4ab49d1) | [`0x9a13f...d965`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x9a13fefd25a9dc48d55e065fc7bc681e451694ee58e64b5c3a18ccf66b60d965) |"
+      }
+    ],
+    "wording": {
+      "headline": "**4,163 unique USDT addresses were blacklisted**, locking up **$1.26 billion** in frozen funds.",
+      "at_the_time_of_freezing": "**33.7% of blacklisted addresses had exactly zero balance** at the time of freezing.",
+      "band_table_header": "| Balance Range | Addresses | Total Frozen | % of Total Value |",
+      "top_five_header": "| Rank | Amount | Chain | Date | Address | Transaction |"
+    }
+  },
+  "not_compared_lines": {
+    "dashboard": "You can check the latest USDT freeze data in [USDT Freeze Dashboard](https://blocksec.ai/usdt-freeze)."
+  }
+}

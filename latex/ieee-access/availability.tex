@@ -1,0 +1,40 @@
+\newcommand{\RepositoryURL}{https://github.com/Tiazen/stablecoin-enforcement}
+\newcommand{\ArchiveDOI}{}
+\section*{Data and Code Availability}
+\widowpenalty=\csname @M\endcsname
+The code, input data, result files and manuscript source are public at a
+repository whose uniform resource locator (URL) is
+\ifdefempty{\RepositoryURL}{\mbox{[repository URL]}}{\expandafter\url\expandafter{\RepositoryURL}}; the release used for this article
+is archived under the digital object identifier (DOI) \ifdefempty{\ArchiveDOI}{\mbox{[archive DOI]}}{\href{https://doi.org/\ArchiveDOI}{\ArchiveDOI}}.
+The archive ships the governance, blacklist, removal and destruction event
+logs of both chains, the outgoing Transfer logs inside the window of every
+paired freeze
+with the second provider's listing of the same transfers on Tron, the
+balances of the frozen addresses before the submission block and at the freeze,
+the role reads of Section~\ref{sec:setting} with their raw responses, the
+external comparison files of Section~\ref{sec:validation} and the raw
+responses that fix each snapshot block. From these inputs, once the Python
+packages are installed, the command
+\texttt{bash scripts/run\_all.sh -{}-offline} regenerates, without network
+access, the reconstruction, the external validation, the forecast evaluation,
+the in-window outflows, the lifecycle estimates and every data table, the data
+figure (Fig.~\ref{fig:rolling}) and every reported number in this article and in the
+Supplementary Note; result files are written in JSON with a manifest of input
+hashes. Figs.~\ref{fig:study}, \ref{fig:usdt-route}, \ref{fig:notice}
+and~\ref{fig:first-outcome} and the figure of the Supplementary Note are
+schematic drawings, and Table~\ref{tab:verification} is text. Some raw inputs lie outside
+that offline run, and the archive's \texttt{DATA.md} lists them all.
+The raw provider responses behind the outflow fetch are not
+shipped; the transfer logs parsed from them and the fetch script are. The
+transfer histories of the Tron addresses, from which the Tron balances at the
+freeze were derived, are too large to ship in raw form; the archive ships the
+balance derived for each freeze with its exactness class, the fetch records
+and the fetch script. The file \texttt{DATA.md} of the archive lists every
+input with its source and everything the offline run does not rebuild.
+Fetching any input again needs network access. Lifecycle follow-up ends
+at Ethereum block \EthSnapshotBlock{} and Tron block \TronSnapshotBlock{}
+(Table~\ref{tab:lifecycle}), and the wallet logs end at Ethereum block
+\EthWalletLastBlock{} and Tron block \TronWalletLastBlock{}. The role reads
+use Ethereum block \AuthorityPinBlock{}, the Tron configuration is derived at
+Tron block \TronReconstructionBlock{}, and Table~\ref{tab:audit} lists the
+block and date of each.

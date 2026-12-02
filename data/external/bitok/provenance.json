@@ -1,0 +1,121 @@
+{
+  "files": {
+    "data/eth_blacklist_events.csv": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/data/eth_blacklist_events.csv",
+      "role": "USDT blacklist events, Ethereum",
+      "bytes": 348833,
+      "sha256": "4428d6e56c1b1cfdfe8290551c3f0987f735c9a59169e8d5b3738c1a6ea6f20e",
+      "retrieved_at_utc": "2026-11-29T21:32:41Z"
+    },
+    "data/tron_blacklist_events.csv": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/data/tron_blacklist_events.csv",
+      "role": "USDT blacklist events, Tron",
+      "bytes": 1324144,
+      "sha256": "f894a1a1fac27e7f4f5c945fc17882762bcbb8a2f5e7e20b1b428a388e3a98df",
+      "retrieved_at_utc": "2026-11-29T21:32:45Z"
+    },
+    "data/summary/window_stats_by_action.csv": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/data/summary/window_stats_by_action.csv",
+      "role": "published window statistics",
+      "bytes": 1338,
+      "sha256": "42221dc0a15f9be36a8dedf2a440e6b084da800d43465b2f8c12a66a5d4a4e84",
+      "retrieved_at_utc": "2026-11-29T21:32:46Z"
+    },
+    "data/eth_blockings.csv": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/data/eth_blockings.csv",
+      "role": "per-proposal table behind the statistics, Ethereum",
+      "bytes": 588845,
+      "sha256": "17719bb2949705fb5168d97a98c515a9cdc7b2a31166e6a0a2f0805d1fdeabd9",
+      "retrieved_at_utc": "2026-11-29T21:32:47Z"
+    },
+    "data/tron_blockings.csv": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/data/tron_blockings.csv",
+      "role": "per-proposal table behind the statistics, Tron",
+      "bytes": 1504319,
+      "sha256": "1bb28b938db9b99dcf403794a8e1584d5d8832c43a2b8e9704f8687d4cf0276a",
+      "retrieved_at_utc": "2026-11-29T21:32:48Z"
+    },
+    "scripts/_chains.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/_chains.py",
+      "role": "study window timestamps",
+      "bytes": 6389,
+      "sha256": "184c881f44f221cf8b6f6a7cfa8aaa1b204e80255ca8f3ae5f8b089e01e84c39",
+      "retrieved_at_utc": "2026-11-29T21:32:49Z"
+    },
+    "scripts/build_blocking_table.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/build_blocking_table.py",
+      "role": "inclusion rules and period cut",
+      "bytes": 3795,
+      "sha256": "7b223850ea7e22271ab3b30769602a3d50b24895ebd60887dacc91d46b98162f",
+      "retrieved_at_utc": "2026-11-29T21:32:50Z"
+    },
+    "scripts/build_summary_tables.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/build_summary_tables.py",
+      "role": "definition of n and of the statistics",
+      "bytes": 4159,
+      "sha256": "bda4de3e63e95c621a02e1046aa5939b45508e325d8977f5aded3f01efb1933c",
+      "retrieved_at_utc": "2026-11-29T21:32:50Z"
+    },
+    "scripts/eth_multisig_events.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/eth_multisig_events.py",
+      "role": "event collection range, Ethereum multisig",
+      "bytes": 2852,
+      "sha256": "4764683465304165aaabed3cf284ba11d12b1e84c83dda74c7602fe92e66d451",
+      "retrieved_at_utc": "2026-11-29T21:32:51Z"
+    },
+    "scripts/tron_multisig_events.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/tron_multisig_events.py",
+      "role": "event collection range, Tron multisig",
+      "bytes": 2511,
+      "sha256": "c81a17b955b6a22a95f5f438a0f40d851f358f2917a373a44f453f29f01da238",
+      "retrieved_at_utc": "2026-11-29T21:32:52Z"
+    },
+    "scripts/eth_blacklist_events.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/eth_blacklist_events.py",
+      "role": "event collection range, Ethereum USDT",
+      "bytes": 2728,
+      "sha256": "1c61322fc45d8b8a88ee90bb79529981e203564d69f53b9b7b78bfc33c51254c",
+      "retrieved_at_utc": "2026-11-29T21:32:52Z"
+    },
+    "scripts/tron_blacklist_events.py": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/scripts/tron_blacklist_events.py",
+      "role": "event collection range, Tron USDT",
+      "bytes": 3110,
+      "sha256": "eaffc04d65eb991ca0e815d6dfdfd36ddb3bb5a62f15ba1771a89cd7c1212670",
+      "retrieved_at_utc": "2026-11-29T21:32:53Z"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/LICENSE",
+      "role": "code licence",
+      "bytes": 1232,
+      "sha256": "c0b842f51b095e9268e5c2aef18fbd36f83831af775133fd7f0bb5423bea7f70",
+      "retrieved_at_utc": "2026-11-29T21:32:54Z"
+    },
+    "LICENSE-DATA": {
+      "url": "https://raw.githubusercontent.com/BitOKorg/tether-blacklist-research/feb98a4c08ff3b85434d978266c0df811d1b2223/LICENSE-DATA",
+      "role": "data licence",
+      "bytes": 1153,
+      "sha256": "7ac78f3de7afa382bb2bbfb4767d0c7597fefb19409de522905e256e57c351ec",
+      "retrieved_at_utc": "2026-11-29T21:32:54Z"
+    }
+  },
+  "repository": "https://github.com/BitOKorg/tether-blacklist-research",
+  "commit": "feb98a4c08ff3b85434d978266c0df811d1b2223",
+  "licence": {
+    "data": "CC BY 4.0, see LICENSE-DATA",
+    "code": "MIT, see LICENSE",
+    "attribution": "BitOK (bitok.org)",
+    "changes": "none, files are verbatim"
+  },
+  "commit_api_url": "https://api.github.com/repos/BitOKorg/tether-blacklist-research/commits/feb98a4c08ff3b85434d978266c0df811d1b2223",
+  "commit_authored_at": "2026-07-27T14:36:05Z",
+  "commit_committed_at": "2026-07-27T14:36:05Z",
+  "bitok_article_read": {
+    "date": "2026-09-09",
+    "line": "https://bitok.org/blog/tether-blacklisting-one-year-later (read 2026-09-09), repo",
+    "stated_in": "an internal memo of the authors, not part of the published tree; the commit and hash below identify it in their repository",
+    "memo_first_commit": "a5dbb852b7162c2db7692b78b504f041c412cbc0",
+    "memo_committed_at": "2026-09-09T18:28:34+03:00",
+    "memo_sha256_at_that_commit": "b3f952a2a4c66398c6babb956848bf9c0bd878c348d1a69bbc07e1a709d7fa94"
+  }
+}

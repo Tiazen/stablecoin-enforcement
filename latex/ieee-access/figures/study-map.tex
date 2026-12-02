@@ -1,0 +1,19 @@
+% Editable vector schematic of the two research questions and the setting they rest on.
+\begin{tikzpicture}[font=\small, >=Latex,
+  box/.style={draw=navy, rounded corners=2pt, fill=navy!4,
+    text width=4.6cm, minimum height=1.9cm, align=center, inner sep=6pt},
+  base/.style={draw=navy, rounded corners=2pt, fill=white,
+    minimum height=0.8cm, align=center, inner sep=5pt},
+  note/.style={text width=4.6cm, align=center, font=\footnotesize}]
+\node[box] (setting) {\textbf{Setting} (Section~\ref{sec:setting})\\Who can freeze, and\\through which workflow?};
+\node[box, right=7mm of setting] (rqone) {\textbf{RQ1} (Section~\ref{sec:timing})\\Once a freeze proposal is public, how long does authorised execution take, how well can it be forecast, and what leaves the named address in the meantime?};
+\node[box, right=7mm of rqone] (rqtwo) {\textbf{RQ2} (Section~\ref{sec:lifecycle})\\What is the first recorded outcome for a frozen address, and how fast?};
+\draw[->, thick, navy] (setting) -- (rqone);
+\draw[->, thick, navy] (rqone) -- (rqtwo);
+\node[note, below=2mm of setting] (nsetting) {Ethereum roles read at one block;\\Tron roles derived at one block};
+\node[note, below=2mm of rqone] (nrqone) {Proposal, approval and execution logs;\\window transfers and freeze balances};
+\node[note, below=2mm of rqtwo] (nrqtwo) {Blacklist, removal and destruction\\logs up to one snapshot block};
+\node[base, fit=(nsetting.south west)(nrqtwo.south east), inner sep=0pt, minimum height=0.8cm,
+  below=2mm of nrqone, anchor=north] (data) {};
+\node at (data.center) {\textbf{Data, clocks and validation} (Section~\ref{sec:data}): one reconstruction, checked against BitOK (events) and BlockSec (aggregates)};
+\end{tikzpicture}

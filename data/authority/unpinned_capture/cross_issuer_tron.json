@@ -1,0 +1,14 @@
+{
+ "token": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
+ "owner": "TBPxhVAsuzoFnKyXtc1o2UySEydPHgATto",
+ "required": 2,
+ "signers": [
+  "TYn9kGVaNbXCsdqDCvKu4ubDvj3ZSxmyN1",
+  "TKHuVq1oKVruCGLvqVexFs6dawKv6fQgFs",
+  "TRLi4KskHxfACnxKzLrf2wNHauWUQpwziN"
+ ],
+ "signer_count": 3,
+ "transaction_count": 10776,
+ "max_owner_count": 50,
+ "proposal_state_is_public": true
+}

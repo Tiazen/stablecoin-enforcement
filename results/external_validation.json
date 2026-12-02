@@ -1,0 +1,4837 @@
+{
+  "generated_by": "scripts/external_validation.py",
+  "inputs_sha256": {
+    "data/eth_added.csv": "d3e69c5ff4e5bb1fc6aeefdc9854b8fe91f92becba571760d8531e5a3a2deaac",
+    "data/eth_removed.csv": "d651bb98f8cc4380db35bb1eb6460f06c40628bed384857e5735c4ff82fda661",
+    "data/eth_destroyed.csv": "8eef5453400ba85a943ee2d947cd518c5078d8f0ebae3f5a4341feb102b61c3f",
+    "data/tron_blacklist_events.csv": "1ad2ad8edfad451dcfa00efb7cf9ca2d7268df47e9e0b0db79a526ec99b8adca",
+    "data/eth_multisig_events.csv": "3fd3bdbe5ac6e1ca01e61b6557a7049f0175a0a90b941a120d917eb5ea840e07",
+    "data/tron_multisig_events.csv": "a483773cac4b699ea5626ec063e3080bb816a6a6e0826c6f24c0f17797bfafea",
+    "results/eth_windows_derived.csv": "6b5c2a5d46824ce4feeb0fc79400546e6175a66a75d6f155e286bfbb5cc7fa79",
+    "data/tron_freeze_windows_input.csv": "71878e07a06de5582e2fdab45be7902b2fe1573289715d919d45980ce59d688f",
+    "results/outputs.json": "5beab9d34662d09e7381233b05ddb95d92bdf2e15b2699e03af2d2b05b038ef7",
+    "data/external/bitok/data/eth_blacklist_events.csv": "4428d6e56c1b1cfdfe8290551c3f0987f735c9a59169e8d5b3738c1a6ea6f20e",
+    "data/external/bitok/data/tron_blacklist_events.csv": "f894a1a1fac27e7f4f5c945fc17882762bcbb8a2f5e7e20b1b428a388e3a98df",
+    "data/external/bitok/data/summary/window_stats_by_action.csv": "42221dc0a15f9be36a8dedf2a440e6b084da800d43465b2f8c12a66a5d4a4e84",
+    "data/external/bitok/data/eth_blockings.csv": "17719bb2949705fb5168d97a98c515a9cdc7b2a31166e6a0a2f0805d1fdeabd9",
+    "data/external/bitok/data/tron_blockings.csv": "1bb28b938db9b99dcf403794a8e1584d5d8832c43a2b8e9704f8687d4cf0276a",
+    "data/external/bitok/scripts/_chains.py": "184c881f44f221cf8b6f6a7cfa8aaa1b204e80255ca8f3ae5f8b089e01e84c39",
+    "data/external/bitok/scripts/build_blocking_table.py": "7b223850ea7e22271ab3b30769602a3d50b24895ebd60887dacc91d46b98162f",
+    "data/external/bitok/scripts/build_summary_tables.py": "bda4de3e63e95c621a02e1046aa5939b45508e325d8977f5aded3f01efb1933c",
+    "data/external/bitok/scripts/eth_multisig_events.py": "4764683465304165aaabed3cf284ba11d12b1e84c83dda74c7602fe92e66d451",
+    "data/external/bitok/scripts/tron_multisig_events.py": "c81a17b955b6a22a95f5f438a0f40d851f358f2917a373a44f453f29f01da238",
+    "data/external/bitok/scripts/eth_blacklist_events.py": "1c61322fc45d8b8a88ee90bb79529981e203564d69f53b9b7b78bfc33c51254c",
+    "data/external/bitok/scripts/tron_blacklist_events.py": "eaffc04d65eb991ca0e815d6dfdfd36ddb3bb5a62f15ba1771a89cd7c1212670",
+    "data/external/bitok/LICENSE": "c0b842f51b095e9268e5c2aef18fbd36f83831af775133fd7f0bb5423bea7f70",
+    "data/external/bitok/LICENSE-DATA": "7ac78f3de7afa382bb2bbfb4767d0c7597fefb19409de522905e256e57c351ec",
+    "data/external/blocksec/figures.json": "d4c2703f2fe479fe7e8f782b51a635ef0446a17ff9e856f5069dc5663492d4d4",
+    "data/external/onchain/submission_inputs.json": "eed5d5734f253ccc072d6fc89f1aa6c30fb3c1a540967171f582bdfe6d7b72a9",
+    "data/external/bitok/provenance.json": "3407897ad3427cd0ef876b0146b0571a399d861d4f97d673d56912a410538555",
+    "data/external/our_event_files_git.json": "75276719f44ec07f2698261cdbb9143c7892b3d2e1140d5ca4f62a6321fee14c",
+    "data/eth_balance_at_freeze.csv": "4d4f3661a216d3bc180fb030cd12f05d7876664665c6b973346d97709984819b",
+    "data/tron_balance_at_freeze.csv": "dbc1d8615ae018b5fbf76c56a59f5bac257f4a429a68499173eb193461df9816",
+    "results/balance_at_freeze.json": "23d59cfe02273df5d9b1efa819152826e0b35332aabc880e125d5fad787b91b2"
+  },
+  "bitok": {
+    "repository": "https://github.com/BitOKorg/tether-blacklist-research",
+    "commit": "feb98a4c08ff3b85434d978266c0df811d1b2223",
+    "licence": {
+      "data": "CC BY 4.0, see LICENSE-DATA",
+      "code": "MIT, see LICENSE",
+      "attribution": "BitOK (bitok.org)",
+      "changes": "none, files are verbatim"
+    },
+    "rules": {
+      "ts_start": 1714521600,
+      "ts_pivot": 1746057600,
+      "ts_end": 1778284800,
+      "ts_start_utc": "2024-05-01T00:00:00Z",
+      "ts_pivot_utc": "2025-05-01T00:00:00Z",
+      "ts_end_utc": "2026-05-09T00:00:00Z",
+      "statements": [
+        "Events are collected from the first block at or after the window start to the first block at or after its end on Ethereum, and by block timestamp between the two bounds on Tron (`scripts/{eth,tron}_multisig_events.py`). We apply the timestamp bounds inclusively on both chains; no event of ours lies close enough to a bound for the choice to matter (nearest distances are under events).",
+        "A proposal is included if it has a Submission event in the window, its destination is the USDT contract and its selector is addBlackList, removeBlackList or destroyBlackFunds (`scripts/build_blocking_table.py`).",
+        "Execution time is the first Execution event in the window; ExecutionFailure is not an execution; a proposal executed after the window counts as unexecuted.",
+        "Period is post when the submission timestamp is at or after the pivot, else pre.",
+        "n is the number of included proposals, executed or not; median, mean and percentiles are over executed proposals, with linear interpolation, rounded to two decimals of an hour (`scripts/build_summary_tables.py`)."
+      ]
+    },
+    "events": {
+      "eth": {
+        "match_key": "event, tx_hash, log_index",
+        "by_event": {
+          "AddedBlackList": {
+            "ours_in_window": 1493,
+            "theirs": 1493,
+            "matched": 1493,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 1436,
+            "ours_after_window": 180
+          },
+          "RemovedBlackList": {
+            "ours_in_window": 227,
+            "theirs": 227,
+            "matched": 227,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 62,
+            "ours_after_window": 58
+          },
+          "DestroyedBlackFunds": {
+            "ours_in_window": 532,
+            "theirs": 532,
+            "matched": 532,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 685,
+            "ours_after_window": 59
+          }
+        },
+        "field_mismatches": [],
+        "fields_compared": [
+          "address",
+          "block",
+          "ts",
+          "amount_raw"
+        ],
+        "unmatched": [],
+        "their_base58_vs_hex_address_mismatches": null,
+        "nearest_our_event_to_window_end_s": 38773,
+        "nearest_our_event_to_window_start_s": 52067
+      },
+      "tron": {
+        "match_key": "event, tx_hash",
+        "by_event": {
+          "AddedBlackList": {
+            "ours_in_window": 6069,
+            "theirs": 6069,
+            "matched": 6069,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 899,
+            "ours_after_window": 1334
+          },
+          "RemovedBlackList": {
+            "ours_in_window": 408,
+            "theirs": 408,
+            "matched": 408,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 51,
+            "ours_after_window": 507
+          },
+          "DestroyedBlackFunds": {
+            "ours_in_window": 727,
+            "theirs": 727,
+            "matched": 727,
+            "only_ours": 0,
+            "only_theirs": 0,
+            "ours_before_window": 300,
+            "ours_after_window": 147
+          }
+        },
+        "field_mismatches": [],
+        "fields_compared": [
+          "address",
+          "block",
+          "ts",
+          "amount_raw"
+        ],
+        "unmatched": [],
+        "their_base58_vs_hex_address_mismatches": 0,
+        "nearest_our_event_to_window_end_s": 19131,
+        "nearest_our_event_to_window_start_s": 14637
+      }
+    },
+    "windows": {
+      "eth": {
+        "rows": [
+          {
+            "chain": "eth",
+            "action": "addBlackList",
+            "period": "pre",
+            "ours": {
+              "n_executed": 775,
+              "median_h": 3.17,
+              "mean_h": 9.58,
+              "p90_h": 41.82,
+              "p99_h": 55.31,
+              "max_h": 103.6,
+              "n_unexecuted": 17,
+              "n": 792
+            },
+            "theirs": {
+              "n": 792,
+              "n_executed": 775,
+              "n_unexecuted": 17,
+              "median_h": 3.17,
+              "mean_h": 9.58,
+              "p90_h": 41.82,
+              "p99_h": 55.31,
+              "max_h": 103.6
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "addBlackList",
+            "period": "post",
+            "ours": {
+              "n_executed": 717,
+              "median_h": 1.77,
+              "mean_h": 7.71,
+              "p90_h": 20.41,
+              "p99_h": 123.83,
+              "max_h": 131.9,
+              "n_unexecuted": 22,
+              "n": 739
+            },
+            "theirs": {
+              "n": 739,
+              "n_executed": 717,
+              "n_unexecuted": 22,
+              "median_h": 1.77,
+              "mean_h": 7.71,
+              "p90_h": 20.41,
+              "p99_h": 123.83,
+              "max_h": 131.9
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "addBlackList",
+            "period": "all",
+            "ours": {
+              "n_executed": 1492,
+              "median_h": 2.38,
+              "mean_h": 8.68,
+              "p90_h": 25.14,
+              "p99_h": 77.47,
+              "max_h": 131.9,
+              "n_unexecuted": 39,
+              "n": 1531
+            },
+            "theirs": {
+              "n": 1531,
+              "n_executed": 1492,
+              "n_unexecuted": 39,
+              "median_h": 2.38,
+              "mean_h": 8.68,
+              "p90_h": 25.14,
+              "p99_h": 77.47,
+              "max_h": 131.9
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "removeBlackList",
+            "period": "pre",
+            "ours": {
+              "n_executed": 122,
+              "median_h": 3.1,
+              "mean_h": 6.42,
+              "p90_h": 11.12,
+              "p99_h": 64.05,
+              "max_h": 64.05,
+              "n_unexecuted": 1,
+              "n": 123
+            },
+            "theirs": {
+              "n": 123,
+              "n_executed": 122,
+              "n_unexecuted": 1,
+              "median_h": 3.1,
+              "mean_h": 6.42,
+              "p90_h": 11.12,
+              "p99_h": 64.05,
+              "max_h": 64.05
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "removeBlackList",
+            "period": "post",
+            "ours": {
+              "n_executed": 105,
+              "median_h": 9.09,
+              "mean_h": 15.29,
+              "p90_h": 66.21,
+              "p99_h": 116.99,
+              "max_h": 118.13,
+              "n_unexecuted": 0,
+              "n": 105
+            },
+            "theirs": {
+              "n": 105,
+              "n_executed": 105,
+              "n_unexecuted": 0,
+              "median_h": 9.09,
+              "mean_h": 15.29,
+              "p90_h": 66.21,
+              "p99_h": 116.99,
+              "max_h": 118.13
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "removeBlackList",
+            "period": "all",
+            "ours": {
+              "n_executed": 227,
+              "median_h": 3.11,
+              "mean_h": 10.53,
+              "p90_h": 23.84,
+              "p99_h": 83.59,
+              "max_h": 118.13,
+              "n_unexecuted": 1,
+              "n": 228
+            },
+            "theirs": {
+              "n": 228,
+              "n_executed": 227,
+              "n_unexecuted": 1,
+              "median_h": 3.11,
+              "mean_h": 10.53,
+              "p90_h": 23.84,
+              "p99_h": 83.59,
+              "max_h": 118.13
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "destroyBlackFunds",
+            "period": "pre",
+            "ours": {
+              "n_executed": 278,
+              "median_h": 12.09,
+              "mean_h": 21.24,
+              "p90_h": 41.97,
+              "p99_h": 75.29,
+              "max_h": 380.04,
+              "n_unexecuted": 2,
+              "n": 280
+            },
+            "theirs": {
+              "n": 280,
+              "n_executed": 278,
+              "n_unexecuted": 2,
+              "median_h": 12.09,
+              "mean_h": 21.24,
+              "p90_h": 41.97,
+              "p99_h": 75.29,
+              "max_h": 380.04
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "destroyBlackFunds",
+            "period": "post",
+            "ours": {
+              "n_executed": 254,
+              "median_h": 3.92,
+              "mean_h": 16.03,
+              "p90_h": 18.6,
+              "p99_h": 185.57,
+              "max_h": 1102.45,
+              "n_unexecuted": 1,
+              "n": 255
+            },
+            "theirs": {
+              "n": 255,
+              "n_executed": 254,
+              "n_unexecuted": 1,
+              "median_h": 3.92,
+              "mean_h": 16.03,
+              "p90_h": 18.6,
+              "p99_h": 185.57,
+              "max_h": 1102.45
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "eth",
+            "action": "destroyBlackFunds",
+            "period": "all",
+            "ours": {
+              "n_executed": 532,
+              "median_h": 4.86,
+              "mean_h": 18.76,
+              "p90_h": 41.8,
+              "p99_h": 75.29,
+              "max_h": 1102.45,
+              "n_unexecuted": 3,
+              "n": 535
+            },
+            "theirs": {
+              "n": 535,
+              "n_executed": 532,
+              "n_unexecuted": 3,
+              "median_h": 4.86,
+              "mean_h": 18.76,
+              "p90_h": 41.8,
+              "p99_h": 75.29,
+              "max_h": 1102.45
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          }
+        ],
+        "bitok_summary_rows_reproduced_from_their_table": 9,
+        "executed": {
+          "ours": 2251,
+          "theirs": 2251,
+          "only_ours_tx_ids": [],
+          "only_theirs_tx_ids": []
+        },
+        "unexecuted": {
+          "ours": 43,
+          "theirs": 43,
+          "only_ours_tx_ids": [],
+          "only_theirs_tx_ids": [],
+          "executed_later_in_our_snapshot": 0,
+          "our_snapshot_last_multisig_event_utc": "2026-09-09T14:46:59Z",
+          "bitok_target_disagreements": 0,
+          "proposals": [
+            {
+              "tx_id": 2997,
+              "submitted_utc": "2024-05-22T16:17:35Z",
+              "period": "pre",
+              "submission_tx_hash": "68e652cb8e1b41a0084d9c4ff142659c85190b0f342f4bfd05cbb7d749325342",
+              "destination": "0x02c65719da4317d84d808740920d6f6285045660",
+              "selector": "0x558a7297",
+              "target": "0x929ec21c928681ac4a67d351974b755fbee4d2f2",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 2998,
+              "submitted_utc": "2024-05-22T16:17:47Z",
+              "period": "pre",
+              "submission_tx_hash": "91259f6d81cbd6083e31e25d8ffdf06ef71f9ee7f37fbe39c269763923337dd6",
+              "destination": "0x02c65719da4317d84d808740920d6f6285045660",
+              "selector": "0x558a7297",
+              "target": "0xd4189dfc21d0dfb3e8fbb47ac53da86e7e05d4f2",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 2999,
+              "submitted_utc": "2024-05-22T16:17:59Z",
+              "period": "pre",
+              "submission_tx_hash": "556931f9f64a348792112e8a82ba5e392dc9652ddeae1380faa0c07ef2a514f5",
+              "destination": "0x02c65719da4317d84d808740920d6f6285045660",
+              "selector": "0x558a7297",
+              "target": "0x5b6a5d785a7462d23ed19e5b8a6a907b6b3ee684",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 3047,
+              "submitted_utc": "2024-06-04T13:56:47Z",
+              "period": "pre",
+              "submission_tx_hash": "297f22296854c3f7c3873f6ea0408ea926877246374b98c79dad5f12c43ed1f7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xc624e65580d71bb9a94d9be60db1a3b69a07e978",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3173,
+              "submitted_utc": "2024-07-02T18:26:59Z",
+              "period": "pre",
+              "submission_tx_hash": "695eb1d47369f0a1149021a4bed80d621c41d8ae40d6d2d0d9810b88d62611bc",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xdb006a75",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 3,
+              "revocations": 0,
+              "execution_failures": 1,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 3451,
+              "submitted_utc": "2024-09-05T21:22:23Z",
+              "period": "pre",
+              "submission_tx_hash": "2419041288f3df45eab909a206d62e61817942acf02c3b23418c5ed4c9e5daa1",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x9589153b3b566a4230b6eea2252be7d002e2668b",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3473,
+              "submitted_utc": "2024-09-18T14:50:35Z",
+              "period": "pre",
+              "submission_tx_hash": "a4ff3318364c205b1c0587f1df9e597e5f6c3cda20c240f5623105d2ea21021f",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xf3bdc228",
+              "target": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "action": "destroyBlackFunds",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "destroyBlackFunds",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3474,
+              "submitted_utc": "2024-09-18T14:50:59Z",
+              "period": "pre",
+              "submission_tx_hash": "a9acc8f804d7f93db4ca7bbde5603a13e87ede83e65a6c980eaf37fe2d194ab0",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xf3bdc228",
+              "target": "0x0000000000000000000000000000000000000000",
+              "action": "destroyBlackFunds",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "destroyBlackFunds",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3526,
+              "submitted_utc": "2024-10-11T15:49:35Z",
+              "period": "pre",
+              "submission_tx_hash": "f9e3d7837747c89d0058c8d6a66db2b329bc8119da54c27fe959b3d5508e2779",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x9640f56735a50663b392f71625696ecf15d7f63f",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3527,
+              "submitted_utc": "2024-10-11T15:50:47Z",
+              "period": "pre",
+              "submission_tx_hash": "d08ca91453768eb892c9e88cf0e2fdcfd07f6a25d6a3d12e67c3f046dfe7a637",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x51f041c2776f86cba486d83778fedd5bcf12aff3",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3698,
+              "submitted_utc": "2024-11-26T14:24:59Z",
+              "period": "pre",
+              "submission_tx_hash": "b0636524d33a3ab7fb4001c73f83e79931e10d8c0de3d0192ab39d0348cc7eee",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xe4997dc5",
+              "target": "0xa3ff79276c4bd9d73d44ae26944b8312794e9008",
+              "action": "removeBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "removeBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3701,
+              "submitted_utc": "2024-11-27T14:00:47Z",
+              "period": "pre",
+              "submission_tx_hash": "7a7ee23647434ec58d7594cac86542a06d5e2f7083e8176c5a84e59e4dd46090",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x79e79d4a88fa2b8504d5b41d6f0178c8a40f645a",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3723,
+              "submitted_utc": "2024-12-06T15:21:47Z",
+              "period": "pre",
+              "submission_tx_hash": "3d90361d1e3cd8a30709f37b4ff54a2f25f604f324539c25e6809df276ee40eb",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xb06f23e058c4b2fedc1a933b5722471513d12f05",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3724,
+              "submitted_utc": "2024-12-06T15:21:47Z",
+              "period": "pre",
+              "submission_tx_hash": "40956eb931b328451c69b8639eef0d33d4040956bad80509079019e7ca52df38",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x062d0a98992a9cb68bf396410ceb4841e7e178cd",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3725,
+              "submitted_utc": "2024-12-06T15:21:47Z",
+              "period": "pre",
+              "submission_tx_hash": "b9672ad0afa57a69d17932062404c3282274892c9b8903c5f7f9d1b7005afc87",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x6a1570a30d95276c8015a8b4fc3aad18a88102ed",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3813,
+              "submitted_utc": "2025-01-10T21:36:59Z",
+              "period": "pre",
+              "submission_tx_hash": "fc40309bba88e7c2a023cfa6454276a1e3ccf4236d21fe1625e667b9a9d23d46",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xecec07e601cebeb9c2503b4e91a01118ca3ceb9c",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3864,
+              "submitted_utc": "2025-01-28T01:44:59Z",
+              "period": "pre",
+              "submission_tx_hash": "960a52279721119d589bdd665c7c6d93c5885a5165c3951bf4f7cfc0b41fed11",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x33798a5f28c2c39eff8dccf493416dc15ddaf25c",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3872,
+              "submitted_utc": "2025-02-03T14:46:23Z",
+              "period": "pre",
+              "submission_tx_hash": "2dd327881b3ccba942788a1eb1578227370a1fa08adeb9e1d3c55974a8c83408",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x87ffe7a595c446f3b4760cc0d2452b52ef9751a8",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3946,
+              "submitted_utc": "2025-03-06T18:08:35Z",
+              "period": "pre",
+              "submission_tx_hash": "f630d7388f0178c5624f07b43aea6d96978b983deb264fd4782676e1b2e5e475",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xe7fd21e49c412ade6703205f93124faa4f44737c",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3985,
+              "submitted_utc": "2025-03-18T15:57:47Z",
+              "period": "pre",
+              "submission_tx_hash": "f8ceb06369523e27013857bd3aa00408e40bfd34b9f7c8d8d78ab34cbf30fc84",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x2f5017efb58a077aeaf1b22d14cf4e239af59f6e",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3986,
+              "submitted_utc": "2025-03-18T15:57:59Z",
+              "period": "pre",
+              "submission_tx_hash": "4419e0c41c308f03b4c9615d832b45c003e9bcacb40472149a7fcd0134d786e7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xb3371ecee95373adcbd695b219d90572a3f07d4a",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3987,
+              "submitted_utc": "2025-03-18T15:57:59Z",
+              "period": "pre",
+              "submission_tx_hash": "02b9c741d2bb05bae4917b3d235723b75d01a0e9bf4723d9479df344be479f8c",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x31d3dcbb2c5d8db250543715612ce6717ca76595",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3988,
+              "submitted_utc": "2025-03-18T15:57:59Z",
+              "period": "pre",
+              "submission_tx_hash": "35b866264f9fac913a96048c73e5c9629a5cd66ed6bb67cc302fd9c7a7737795",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x83b45d7c41ae79ea0dac0784739a0411ab724207",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4146,
+              "submitted_utc": "2025-04-21T14:07:47Z",
+              "period": "pre",
+              "submission_tx_hash": "254b7112853b8c43d165e401d092298914b2c7f9b801894d59eafb4abef27d58",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xdb006a75",
+              "target": "0x0000000000000000000000000005543df729c000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 4155,
+              "submitted_utc": "2025-04-22T17:42:11Z",
+              "period": "pre",
+              "submission_tx_hash": "a55cdbfb816739fff1dcf9efade356d94c9d2fb2a2d5aedca7c3e46d99d524f7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x36468e1d43298a5e3038dbb2a2c5f1b7be838889",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4481,
+              "submitted_utc": "2025-07-29T19:46:23Z",
+              "period": "post",
+              "submission_tx_hash": "09ec4e5483f48ed7193c5a92c01119ef55b1779929b17cd176abba91514d3b34",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x8ae26ff861bdf9ca0a4f207803ea29b697b03c85",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4483,
+              "submitted_utc": "2025-07-29T20:18:23Z",
+              "period": "post",
+              "submission_tx_hash": "1d0296f40e185ec7028062e56a7ed8b8c1854ad73b8a96361ba3b606fb5e9524",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x8e90c226be3bac4102289fc6f063e03cbd0ae342",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 2,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4484,
+              "submitted_utc": "2025-07-29T20:24:11Z",
+              "period": "post",
+              "submission_tx_hash": "57c25806882cf1d22dde1c22b6143a2605f43f694d1464cab5aab21b0a11892f",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x268eabbcd9451acc98d2996244a76aa27f144c9b",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4583,
+              "submitted_utc": "2025-08-21T21:52:23Z",
+              "period": "post",
+              "submission_tx_hash": "1cd3b0e3468fcbf9b48c3e58c9c3076bde624a21b56991aed887e728fa0d50a2",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xd365849035325a1a49bd43f5f43063f1aec0ccd6",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4584,
+              "submitted_utc": "2025-08-21T21:52:35Z",
+              "period": "post",
+              "submission_tx_hash": "2721b645446a48a8e44bfcbf85d6583b952a847308261a060c244158c6203356",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x2341e30eacd99d3cb3f9b7831144c82be18157c2",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4585,
+              "submitted_utc": "2025-08-21T21:52:35Z",
+              "period": "post",
+              "submission_tx_hash": "20d1a75e04dfe3f76b01bd932bb106f775c1a51a9a393bc0bb4b79cb007d3da5",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x3760cd4e92f8bae88bc4541bf5a8a5531eea2c80",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4586,
+              "submitted_utc": "2025-08-21T21:52:47Z",
+              "period": "post",
+              "submission_tx_hash": "d0b6aca8fe13fb434d5c24b2c788b4c6c9916d43a775ab510c771b4a026cd6a0",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xa6173a4128bb9adef4fbe4d858363fbcda23c089",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4587,
+              "submitted_utc": "2025-08-21T21:52:47Z",
+              "period": "post",
+              "submission_tx_hash": "28f78baa57ced47dad8a747849e8f4fdcce1e0a4c0e87357dfb7a4672002115c",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x4663c4df09d4dd347197507defd1551b6ce10067",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4662,
+              "submitted_utc": "2025-09-17T22:45:11Z",
+              "period": "post",
+              "submission_tx_hash": "c7b7c9af48b8edfabb944432e487862d99235df7f00fc2e96b53b4ae02b823d0",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x0fe4a64e6d0815bf40fcfb057c74943dae267b09",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4749,
+              "submitted_utc": "2025-10-11T12:56:47Z",
+              "period": "post",
+              "submission_tx_hash": "00fb800990ed99685141e7f41afcef2e88f9819c4208cedd9541727871654c36",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x794021ecb866bdd5083b72dfefc978225b9e0a83",
+              "action": "addBlackList",
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4857,
+              "submitted_utc": "2025-11-07T21:54:47Z",
+              "period": "post",
+              "submission_tx_hash": "fdd11a077941a69f37783896291b0e333f3b794537f08d118be416e0aeef13b3",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x8c4b9f38e5331ce8e3d925309cc52e3cf0b2fcb8",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4858,
+              "submitted_utc": "2025-11-07T21:54:47Z",
+              "period": "post",
+              "submission_tx_hash": "7eb281412fff240babda7566db906542a93c66e5cfb8343db1501e984bf85882",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xf3bdc228",
+              "target": "0x8c4b9f38e5331ce8e3d925309cc52e3cf0b2fcb8",
+              "action": "destroyBlackFunds",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "destroyBlackFunds",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4875,
+              "submitted_utc": "2025-11-16T15:09:59Z",
+              "period": "post",
+              "submission_tx_hash": "1716aed35532673efd54581b431e8e2bd309fad24724b47e225f18503119d66e",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x519ea29b2c848576aaa535136e23f700688d6e8e",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4876,
+              "submitted_utc": "2025-11-16T15:10:11Z",
+              "period": "post",
+              "submission_tx_hash": "f12e3e91894004df14990133f4825d7550ac42c8a28a4fb280315e5c5d278d9b",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xa47a42c68f41c14f16052da29df9a060026449ad",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4925,
+              "submitted_utc": "2025-12-09T19:20:11Z",
+              "period": "post",
+              "submission_tx_hash": "46f1717cb722844d5038f70e8ebc9b899237506ca3e1d63a56d4ec917f2a42a7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x568cde2f5e8e2710a4388425fb2e98657cfe75a1",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4980,
+              "submitted_utc": "2026-01-07T18:38:35Z",
+              "period": "post",
+              "submission_tx_hash": "67291fc9f8536ff0b80ed9c785372f976783b1f7bcd76b82603a8058ce778bd7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xe0d130c26167c7d1f5cc5f9d53a6baea62513021",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4981,
+              "submitted_utc": "2026-01-08T00:22:59Z",
+              "period": "post",
+              "submission_tx_hash": "38990423aa9254de18fb97ff50e8eecb781918a196f6491e9ddc1fe470b56a2e",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0xd139b0fe687fbef041c410bde469eb83373cdd9d",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4997,
+              "submitted_utc": "2026-01-13T18:41:23Z",
+              "period": "post",
+              "submission_tx_hash": "2aa2657de2d1585b758a902dbf5874a49fd0bdc4cd1bfc97c7ab69aa37afcba2",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x3067cba034483b6de217e9863411faa082675c94",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4998,
+              "submitted_utc": "2026-01-13T18:49:23Z",
+              "period": "post",
+              "submission_tx_hash": "d30464df8ebd2d8195a94a09cf3e40164ee8412b34773f37269ec3e6dff0acfe",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x5e51aa6bb53bfe59f67b2b233ef5108cb72b4ac6",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5037,
+              "submitted_utc": "2026-01-29T13:58:35Z",
+              "period": "post",
+              "submission_tx_hash": "3422b47595f5685ec89f1d00b1c5bc851c4b351c4619ad6a1dcd1d5f8101d886",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x867045a5f72aef2bdea47fcba754ebdeebcc2e44",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5130,
+              "submitted_utc": "2026-03-05T14:24:23Z",
+              "period": "post",
+              "submission_tx_hash": "b503cb7e5936436ec2d01f38e70d2956b39a8458ab2cebd1127600e19ff55e13",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x34abe30b9bcb461d051ed1bcd8b5b12320cd0e3b",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5132,
+              "submitted_utc": "2026-03-05T14:28:35Z",
+              "period": "post",
+              "submission_tx_hash": "bd45527d674e847a29ff12c30bc2e7acf34bf9250cbbfab486c7495fcd43fc7d",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xdb006a75",
+              "target": "0x0000000000000000000000000008e1bc9bf04000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5139,
+              "submitted_utc": "2026-03-08T15:51:35Z",
+              "period": "post",
+              "submission_tx_hash": "d5d5e8c68bf5d5a7e00ce0e519fdc455a2362d0dc64667a7232d34196eb2efe9",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x04aa1e6a636191d78ce1e49bb520038d64dfd3cc",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5164,
+              "submitted_utc": "2026-03-14T19:39:59Z",
+              "period": "post",
+              "submission_tx_hash": "81ff83eac2dda76db5f58dc7dd8ddebd26913b23b79afb22dc3d7c4fa938461a",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0x0ecb93c0",
+              "target": "0x9d357ad391400a7b00c92c9cef4cc49bc5ca83bb",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5215,
+              "submitted_utc": "2026-03-24T20:02:11Z",
+              "period": "post",
+              "submission_tx_hash": "8d3ddbb85fc1ff646b2059ba2f430c7d5df6d332f2834a497b6a54e339ce3ce7",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xdb006a75",
+              "target": "0x0000000000000000000000000008e1bc9bf04000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5329,
+              "submitted_utc": "2026-04-14T19:21:35Z",
+              "period": "post",
+              "submission_tx_hash": "96be23b03c8c706ebd422e3d876affe4230319d6a8d0319e3d8ba38513a77138",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5331,
+              "submitted_utc": "2026-04-14T19:21:35Z",
+              "period": "post",
+              "submission_tx_hash": "70a90c264b7ede9f05c602209ce8ce9f39e10e905aa12af0ef71da7e3c1fb74a",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xa9059cbb",
+              "target": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5341,
+              "submitted_utc": "2026-04-21T12:31:35Z",
+              "period": "post",
+              "submission_tx_hash": "bd4a2c89002a5b283769217f4c2cd2a5ab30fdc2063eebb09c5fb27f486697ae",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5343,
+              "submitted_utc": "2026-04-21T12:31:47Z",
+              "period": "post",
+              "submission_tx_hash": "bd7f565e22ffad9a6c2a7c7aefe942ec39e6f802213bbe32b59c2b82a6fb0806",
+              "destination": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+              "selector": "0xa9059cbb",
+              "target": "0x5754284f345afc66a98fbb0a0afe71e0f007b949",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            }
+          ],
+          "reconciliation": {
+            "all_three_actions": {
+              "n": 43,
+              "definition": "proposals submitted inside BitOK's window with no Execution event in it, whose calldata is addBlackList, removeBlackList or destroyBlackFunds on the USDT contract"
+            },
+            "addBlackList_only": {
+              "n": 39,
+              "definition": "the same, restricted to addBlackList: n_unexecuted of the addBlackList / all row"
+            },
+            "difference": {
+              "n": 4,
+              "explanation": "action set only: the larger count adds removeBlackList and destroyBlackFunds proposals; window bounds and period split are shared, and every proposal falls in pre or post",
+              "tx_ids_by_action": {
+                "removeBlackList": [
+                  3698
+                ],
+                "destroyBlackFunds": [
+                  3473,
+                  3474,
+                  4858
+                ]
+              }
+            },
+            "tx_ids_by_action_and_period": {
+              "addBlackList": {
+                "pre": [
+                  3047,
+                  3451,
+                  3526,
+                  3527,
+                  3701,
+                  3723,
+                  3724,
+                  3725,
+                  3813,
+                  3864,
+                  3872,
+                  3946,
+                  3985,
+                  3986,
+                  3987,
+                  3988,
+                  4155
+                ],
+                "post": [
+                  4481,
+                  4483,
+                  4484,
+                  4583,
+                  4584,
+                  4585,
+                  4586,
+                  4587,
+                  4662,
+                  4749,
+                  4857,
+                  4875,
+                  4876,
+                  4925,
+                  4980,
+                  4981,
+                  4997,
+                  4998,
+                  5037,
+                  5130,
+                  5139,
+                  5164
+                ]
+              },
+              "removeBlackList": {
+                "pre": [
+                  3698
+                ],
+                "post": []
+              },
+              "destroyBlackFunds": {
+                "pre": [
+                  3473,
+                  3474
+                ],
+                "post": [
+                  4858
+                ]
+              }
+            },
+            "checks": {
+              "actions_and_periods_partition_the_set": true,
+              "table_rows_agree": true
+            }
+          }
+        },
+        "field_differences_on_shared_proposals": [],
+        "in_window_proposals_outside_both_tables": {
+          "executed, execution transaction carries no USDT blacklist event": 143,
+          "unexecuted, calldata is not one of the three USDT blacklist calls": 11
+        },
+        "blacklist_executions_in_window_submitted_before_it": [
+          {
+            "tx_id": 2090,
+            "action": "addBlackList",
+            "submitted_utc": "2022-11-12T22:25:23Z",
+            "executed_utc": "2024-09-20T20:29:35Z",
+            "window_h": 16270.07
+          }
+        ]
+      },
+      "tron": {
+        "rows": [
+          {
+            "chain": "tron",
+            "action": "addBlackList",
+            "period": "pre",
+            "ours": {
+              "n_executed": 1780,
+              "median_h": 1.96,
+              "mean_h": 4.89,
+              "p90_h": 11.77,
+              "p99_h": 40.61,
+              "max_h": 151.91,
+              "n_unexecuted": 8,
+              "n": 1788
+            },
+            "theirs": {
+              "n": 1788,
+              "n_executed": 1780,
+              "n_unexecuted": 8,
+              "median_h": 1.96,
+              "mean_h": 4.89,
+              "p90_h": 11.77,
+              "p99_h": 40.61,
+              "max_h": 151.91
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "addBlackList",
+            "period": "post",
+            "ours": {
+              "n_executed": 4289,
+              "median_h": 1.5,
+              "mean_h": 9.11,
+              "p90_h": 36.26,
+              "p99_h": 36.54,
+              "max_h": 166.81,
+              "n_unexecuted": 49,
+              "n": 4338
+            },
+            "theirs": {
+              "n": 4338,
+              "n_executed": 4289,
+              "n_unexecuted": 49,
+              "median_h": 1.5,
+              "mean_h": 9.11,
+              "p90_h": 36.26,
+              "p99_h": 36.54,
+              "max_h": 166.81
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "addBlackList",
+            "period": "all",
+            "ours": {
+              "n_executed": 6069,
+              "median_h": 1.64,
+              "mean_h": 7.87,
+              "p90_h": 36.08,
+              "p99_h": 36.58,
+              "max_h": 166.81,
+              "n_unexecuted": 57,
+              "n": 6126
+            },
+            "theirs": {
+              "n": 6126,
+              "n_executed": 6069,
+              "n_unexecuted": 57,
+              "median_h": 1.64,
+              "mean_h": 7.87,
+              "p90_h": 36.08,
+              "p99_h": 36.58,
+              "max_h": 166.81
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "removeBlackList",
+            "period": "pre",
+            "ours": {
+              "n_executed": 81,
+              "median_h": 1.26,
+              "mean_h": 9.26,
+              "p90_h": 12.42,
+              "p99_h": 184.84,
+              "max_h": 184.85,
+              "n_unexecuted": 0,
+              "n": 81
+            },
+            "theirs": {
+              "n": 81,
+              "n_executed": 81,
+              "n_unexecuted": 0,
+              "median_h": 1.26,
+              "mean_h": 9.26,
+              "p90_h": 12.42,
+              "p99_h": 184.84,
+              "max_h": 184.85
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "removeBlackList",
+            "period": "post",
+            "ours": {
+              "n_executed": 327,
+              "median_h": 2.45,
+              "mean_h": 9.49,
+              "p90_h": 9.85,
+              "p99_h": 188.43,
+              "max_h": 188.43,
+              "n_unexecuted": 0,
+              "n": 327
+            },
+            "theirs": {
+              "n": 327,
+              "n_executed": 327,
+              "n_unexecuted": 0,
+              "median_h": 2.45,
+              "mean_h": 9.49,
+              "p90_h": 9.85,
+              "p99_h": 188.43,
+              "max_h": 188.43
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "removeBlackList",
+            "period": "all",
+            "ours": {
+              "n_executed": 408,
+              "median_h": 2.09,
+              "mean_h": 9.45,
+              "p90_h": 12.02,
+              "p99_h": 188.43,
+              "max_h": 188.43,
+              "n_unexecuted": 0,
+              "n": 408
+            },
+            "theirs": {
+              "n": 408,
+              "n_executed": 408,
+              "n_unexecuted": 0,
+              "median_h": 2.09,
+              "mean_h": 9.45,
+              "p90_h": 12.02,
+              "p99_h": 188.43,
+              "max_h": 188.43
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "destroyBlackFunds",
+            "period": "pre",
+            "ours": {
+              "n_executed": 138,
+              "median_h": 3.11,
+              "mean_h": 8.36,
+              "p90_h": 10.09,
+              "p99_h": 108.75,
+              "max_h": 379.43,
+              "n_unexecuted": 0,
+              "n": 138
+            },
+            "theirs": {
+              "n": 138,
+              "n_executed": 138,
+              "n_unexecuted": 0,
+              "median_h": 3.11,
+              "mean_h": 8.36,
+              "p90_h": 10.09,
+              "p99_h": 108.75,
+              "max_h": 379.43
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "destroyBlackFunds",
+            "period": "post",
+            "ours": {
+              "n_executed": 589,
+              "median_h": 2.75,
+              "mean_h": 5.39,
+              "p90_h": 13.08,
+              "p99_h": 22.3,
+              "max_h": 97.22,
+              "n_unexecuted": 1,
+              "n": 590
+            },
+            "theirs": {
+              "n": 590,
+              "n_executed": 589,
+              "n_unexecuted": 1,
+              "median_h": 2.75,
+              "mean_h": 5.39,
+              "p90_h": 13.08,
+              "p99_h": 22.3,
+              "max_h": 97.22
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          },
+          {
+            "chain": "tron",
+            "action": "destroyBlackFunds",
+            "period": "all",
+            "ours": {
+              "n_executed": 727,
+              "median_h": 2.75,
+              "mean_h": 5.95,
+              "p90_h": 13.03,
+              "p99_h": 36.06,
+              "max_h": 379.43,
+              "n_unexecuted": 1,
+              "n": 728
+            },
+            "theirs": {
+              "n": 728,
+              "n_executed": 727,
+              "n_unexecuted": 1,
+              "median_h": 2.75,
+              "mean_h": 5.95,
+              "p90_h": 13.03,
+              "p99_h": 36.06,
+              "max_h": 379.43
+            },
+            "difference": {
+              "n": 0,
+              "n_executed": 0,
+              "n_unexecuted": 0,
+              "median_h": 0.0,
+              "mean_h": 0.0,
+              "p90_h": 0.0,
+              "p99_h": 0.0,
+              "max_h": 0.0
+            }
+          }
+        ],
+        "bitok_summary_rows_reproduced_from_their_table": 9,
+        "executed": {
+          "ours": 7204,
+          "theirs": 7204,
+          "only_ours_tx_ids": [],
+          "only_theirs_tx_ids": []
+        },
+        "unexecuted": {
+          "ours": 58,
+          "theirs": 58,
+          "only_ours_tx_ids": [],
+          "only_theirs_tx_ids": [],
+          "executed_later_in_our_snapshot": 0,
+          "our_snapshot_last_multisig_event_utc": "2026-09-08T21:50:21Z",
+          "bitok_target_disagreements": 0,
+          "proposals": [
+            {
+              "tx_id": 1407,
+              "submitted_utc": "2024-05-10T16:15:09Z",
+              "period": "pre",
+              "submission_tx_hash": "0fe9abce79969ed058f07538fa0cd5e037da2f8d5d48cf855b2b866b754b9df6",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xfa5b3272b423d0583311e43d50619fddbf3c0ff6",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 1418,
+              "submitted_utc": "2024-05-16T16:56:45Z",
+              "period": "pre",
+              "submission_tx_hash": "464ae50beb319c651f083e0d57ed7866220a3e3afc0838474293e8ce25e7a13b",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": "2026-07-09T07:42:03Z",
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 1419,
+              "submitted_utc": "2024-05-16T16:56:48Z",
+              "period": "pre",
+              "submission_tx_hash": "117b9a013f086a380e4b86f640dadd0e7c115597c9369d96c3fc601ee290a560",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xa9059cbb",
+              "target": "0x66426c7ac3d98b29191063833345b6bc540d7278",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": "2026-07-09T07:42:06Z",
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 1507,
+              "submitted_utc": "2024-06-17T17:03:24Z",
+              "period": "pre",
+              "submission_tx_hash": "6307bac7a3eefc7d2480379e311c5d0fea33c06450065080f86d0db403b9616f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x06025c7db407c6885136cfa2a23dff0a52097cc8",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 1932,
+              "submitted_utc": "2024-10-04T19:16:42Z",
+              "period": "pre",
+              "submission_tx_hash": "cd46fa18b14825220ac492f9d125f1317b20f593b588105585aa2a6e4e40e4ef",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xb0c2fea8d254e252ae1516946cd4b02831ba6469",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 2010,
+              "submitted_utc": "2024-10-15T17:26:54Z",
+              "period": "pre",
+              "submission_tx_hash": "26babdc4c073ec837662673b6c984ab113826447df889a84b4d65bec474d9d95",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x1831c3699fc3fe1fb7eaec3908cd5d519a6abcd4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 2140,
+              "submitted_utc": "2024-11-11T23:27:33Z",
+              "period": "pre",
+              "submission_tx_hash": "216ddb940c1f5e50500973b1f7ee67df2e2ec6303854ee6c3463b2a4e8bd7ff3",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xdb006a75",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 2165,
+              "submitted_utc": "2024-11-17T02:08:51Z",
+              "period": "pre",
+              "submission_tx_hash": "107f28b58db48a38ca0b961b325bcd716cc3694e4b25d3a05dce69846aa4284b",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x1b916f56f80a751f247b985066d92770b28a9a08",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 2522,
+              "submitted_utc": "2025-01-20T21:10:54Z",
+              "period": "pre",
+              "submission_tx_hash": "38d7c495f8316e2ef337f7aa1ebc085d94806942aafb0f57912cc8ddcf7ef052",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x964dfaeb810fa411ccc4c97479665de8d3ec4d30",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 2893,
+              "submitted_utc": "2025-03-04T14:20:36Z",
+              "period": "pre",
+              "submission_tx_hash": "8a3e9783bb129cd6c6c0e4225196008bd16d6cfe31d09823f6ec44141cd75558",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x599265e23db1fb0edf0b8ec4d400dfdcb43733e4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 2943,
+              "submitted_utc": "2025-03-07T15:37:39Z",
+              "period": "pre",
+              "submission_tx_hash": "fb4f68e19632c7891fcc572671bba812f2ba3ad794120c4edf71606bf8034115",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x1a14f449",
+              "target": "0xf92bd363d377d81d5cc3dc4d61907bbce4574b6a",
+              "action": null,
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 1,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 2981,
+              "submitted_utc": "2025-03-11T13:00:06Z",
+              "period": "pre",
+              "submission_tx_hash": "4d79545c408c42377ec3d328b88763b8b00a72ea647155d4339e706c3aef5a1f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x3c7c9b90",
+              "target": "0x9819b8072a133c617a065549d15617db6f3fe058",
+              "action": null,
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 1,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 3370,
+              "submitted_utc": "2025-04-25T21:01:27Z",
+              "period": "pre",
+              "submission_tx_hash": "64bfd6ea72eb92caaab6295a9e18aef416f2de540c6f8ffe5f3fa70734f7d7ad",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x555b327193b3f089efe6fa9796bf2b78abbc01ad",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 3825,
+              "submitted_utc": "2025-06-03T21:44:51Z",
+              "period": "post",
+              "submission_tx_hash": "656ce92309e338ac826a28ea0df9b7d06232c886954bd1fc0c821e66586e7114",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x9411706d9acfb7a7bc1df3800681860fc13bd258",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 4216,
+              "submitted_utc": "2025-07-10T13:39:39Z",
+              "period": "post",
+              "submission_tx_hash": "5ba90d14307a4b103c08c9584bde431cb4372636bb13ca4c16ca95a31c0a7a0c",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xe62ddac47ebbcbb9a8066386f95366f669394083",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5026,
+              "submitted_utc": "2025-07-13T12:02:54Z",
+              "period": "post",
+              "submission_tx_hash": "6cf7737f41864c028444100d193ff28e9e6df98c8aa28a320104b201633fb69d",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x5cd1b059abd12d7bce6bd4d43f03ce02f0ec1f9d",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5088,
+              "submitted_utc": "2025-07-16T13:11:12Z",
+              "period": "post",
+              "submission_tx_hash": "b283c70438071f6988722638a9f6a4e22d7b51fe57b725025d8d4740a870a136",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x0000000000000000000000000000000000000000",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5125,
+              "submitted_utc": "2025-07-23T18:30:39Z",
+              "period": "post",
+              "submission_tx_hash": "0d14ea285c60851e98bdb26e1a5b68c9e2fb43ebcd415e10f97bfa91668a7113",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xcc4821a5a1a15fc7ab4d80ace1bee1b7b6d844bc",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5153,
+              "submitted_utc": "2025-07-28T13:00:39Z",
+              "period": "post",
+              "submission_tx_hash": "59bc7dd5bc35347119db83bfca6c600351a505d30702ca22ed1a819670fa6d7f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xa9059cbb",
+              "target": "0x66426c7ac3d98b29191063833345b6bc540d7278",
+              "action": null,
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 1,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5154,
+              "submitted_utc": "2025-07-28T13:00:42Z",
+              "period": "post",
+              "submission_tx_hash": "9077bb6061f13eecc5262fba8c975a317e2ff66d3c93b1ec02017e2876a47a46",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5403,
+              "submitted_utc": "2025-08-12T19:29:12Z",
+              "period": "post",
+              "submission_tx_hash": "a56b4e932b0699e9c435126fbe8851ff6bbfb14ae52b64ecaae107a7ffb01feb",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x0000000000000000000000000000000000000000",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5524,
+              "submitted_utc": "2025-08-22T14:46:57Z",
+              "period": "post",
+              "submission_tx_hash": "ed4062224b94b59d4c1c872202e3f02fce8c93c53422b2449b6372d0d989a3bf",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xeed8577506691b391f67896837a19742b0de31c8",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5561,
+              "submitted_utc": "2025-09-04T16:07:45Z",
+              "period": "post",
+              "submission_tx_hash": "a1767a6050d033b62e062efdc425668ef2785a1b37f8f1a8c0d445e4df244af0",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xdb006a75",
+              "target": "0x00000000000000000000000000071afd498d0000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 5863,
+              "submitted_utc": "2025-09-27T02:18:45Z",
+              "period": "post",
+              "submission_tx_hash": "381ed39a8a6bfce74e47236ad490708636fea338a09cf3d6fe586d1cadef10a3",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x93c484b7e3494598fbd708780b2b606135482bb4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5864,
+              "submitted_utc": "2025-09-27T02:18:48Z",
+              "period": "post",
+              "submission_tx_hash": "5060025df832d6aea0c02bd9b826cf4ccb5ea8d21e18bcc02dfff2fc9da8ae49",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xf16b8c222962c26752363952035cd6abc43fa84e",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5865,
+              "submitted_utc": "2025-09-27T02:18:51Z",
+              "period": "post",
+              "submission_tx_hash": "71bca7c18bc28035b3db6a7af2569424c70055ad88c7bb3672a44a3958b9db55",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x2afe0ad89405fc7abcf508e0f4024fb1fceb5fa4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5866,
+              "submitted_utc": "2025-09-27T02:19:36Z",
+              "period": "post",
+              "submission_tx_hash": "5ab9fa0db95167e02250c246a9e65b020bb1d45be48621d3c3a5838cdf16fcd2",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x93c484b7e3494598fbd708780b2b606135482bb4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5867,
+              "submitted_utc": "2025-09-27T02:19:39Z",
+              "period": "post",
+              "submission_tx_hash": "6ce6c90cb51e708b891705be5e0c918c98d02e7e5fe1cfab248541b32b48ace3",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xf16b8c222962c26752363952035cd6abc43fa84e",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5868,
+              "submitted_utc": "2025-09-27T02:19:45Z",
+              "period": "post",
+              "submission_tx_hash": "4efa0d10719ba619a4321e4f48f603ae56e32571eb4016904f3af07bfacd2d68",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x2afe0ad89405fc7abcf508e0f4024fb1fceb5fa4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5932,
+              "submitted_utc": "2025-10-03T13:46:42Z",
+              "period": "post",
+              "submission_tx_hash": "7cf10c1b66dc9619a0cf1faae2b8a613e2cd0877c95d742415a3d8c90b252e1f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x0000000000000000000000000000000000000000",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 5972,
+              "submitted_utc": "2025-10-03T15:50:42Z",
+              "period": "post",
+              "submission_tx_hash": "ca699b56ed8ec8e1454f3d51390a61ce0cfdd18f73713e8d581c828f47ea0bec",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x2aa77b7dba14a7c934346ea71cb213b69ff7e25b",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6022,
+              "submitted_utc": "2025-10-10T16:19:51Z",
+              "period": "post",
+              "submission_tx_hash": "ab0442266c4d470f3a1d2566390777e66ac4cd5651a1cae33a531075dddfc6b1",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xfa95d62563b2a1b17875e5aef18439237c8bfec0",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6023,
+              "submitted_utc": "2025-10-10T16:19:54Z",
+              "period": "post",
+              "submission_tx_hash": "4053d37914111c79a00126259fb6efcd59e481916c9474b35dce5911f06f8ae3",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xe5552c7e7f008bb9f991b8a7719913366b966821",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6024,
+              "submitted_utc": "2025-10-10T16:19:57Z",
+              "period": "post",
+              "submission_tx_hash": "d258d10ea8e4924bffff69d346ca10f25cb98f8f779b63cd959365022f71b33c",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xb095509bb7bd28f633a45b662cc08f1bb6cb42d2",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6025,
+              "submitted_utc": "2025-10-10T16:19:57Z",
+              "period": "post",
+              "submission_tx_hash": "33fa759c46c1ef3353599429f62fbc9fe70a93fc6e63cf9b2133fbc85b3fafaa",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xf9b3ec1acc471b0c102c2e88ab3a59645b7143ee",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6026,
+              "submitted_utc": "2025-10-10T16:20:00Z",
+              "period": "post",
+              "submission_tx_hash": "32e040e4abaf5cc728dfb753f7e6a555fbdaaac1e9402ee6b5196604dd93808c",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xd6519392003dd34a2862b2c443069af6657a1c25",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6027,
+              "submitted_utc": "2025-10-10T16:20:03Z",
+              "period": "post",
+              "submission_tx_hash": "134f4412dbf7c3195fc5ee085486f76a0d226e157eaef4256125759aae4568c8",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x06ce34ebe77032d1950c1cfdcf4e6e6388c295ae",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6028,
+              "submitted_utc": "2025-10-10T16:20:06Z",
+              "period": "post",
+              "submission_tx_hash": "bb1c6537c3b28b7044a524fc37a74cb6a8a395ee4c0aef8accf8fbbe91bba52f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x28477e563d382ebc58fb8d5d8713e24c472c763e",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6029,
+              "submitted_utc": "2025-10-10T16:20:09Z",
+              "period": "post",
+              "submission_tx_hash": "5482353478ee441d39971abbaa6d8bf680a8269eb5be3423cc12e99a0cca3417",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xde30aaa987565b666f5aa4642613ce0ed22bb497",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6030,
+              "submitted_utc": "2025-10-10T16:20:12Z",
+              "period": "post",
+              "submission_tx_hash": "0a015d206c643e410a02861e5293cb14cd7593c074eee67c1bb8075565b20761",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xc7c487cdbf85d8701d65eed98e4a33acbed049a6",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6031,
+              "submitted_utc": "2025-10-10T16:20:15Z",
+              "period": "post",
+              "submission_tx_hash": "a07c8fcf2d6c53c6566d46a127dbf56f59dbbac7f0487af33b7c31a2efa84d1f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x49debd86fb95a890d605f46348af260bec1ff214",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6032,
+              "submitted_utc": "2025-10-10T16:20:15Z",
+              "period": "post",
+              "submission_tx_hash": "ca5977ee46bf3f9960827e74e55e722d1ff64603e282d461730731c80af3e214",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x03c48fd455cccdb58979987751a5d4cc86b3b815",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6033,
+              "submitted_utc": "2025-10-10T16:20:21Z",
+              "period": "post",
+              "submission_tx_hash": "f278dd3876baf945f34d66797e288d89129e28da97887d175f1efd208d1980ab",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x4108b6bd0a2973248e9ce53c8ac179b89be8f68f",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6034,
+              "submitted_utc": "2025-10-10T16:20:24Z",
+              "period": "post",
+              "submission_tx_hash": "bc6a6c69b5f87ef8983d5aa0ad8a63c37bee97d28eeaaf8a5d6da770889d4485",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x05031bb5e5980627a03684199d89cb09f94fe6a2",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6035,
+              "submitted_utc": "2025-10-10T16:20:24Z",
+              "period": "post",
+              "submission_tx_hash": "27bb1c4dbe9747093a64e6afab8f1ce5c926db3407825a011985989fea72f0c7",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xd87f5e1d0ddc2bf9f6daa255d3d926386278c534",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6036,
+              "submitted_utc": "2025-10-10T16:20:27Z",
+              "period": "post",
+              "submission_tx_hash": "6b0557b103b589889b46b50fe9f1642b7692bd7d6fc7821ebe6717a15daa0bac",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x7ab7fd5a7d6bbc66d2bf12bb61e589368f2f2581",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6037,
+              "submitted_utc": "2025-10-10T16:20:30Z",
+              "period": "post",
+              "submission_tx_hash": "db03f0e0036a6882ec16bad8d5bfe5c1e9c1b94b7e464910b2919f944020412f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xd61b81cf72e86d723c8ed6a2a8d2add45e419114",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6110,
+              "submitted_utc": "2025-10-20T18:39:39Z",
+              "period": "post",
+              "submission_tx_hash": "cccaa58d345773f320b472d24e447d1637c11c872b7ebf1189967f4b7c192374",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x5aa60a827066a00d00ea45e36b5e9b9f481b6160",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6220,
+              "submitted_utc": "2025-10-29T16:39:03Z",
+              "period": "post",
+              "submission_tx_hash": "f888e7a526a4e950fa3fff8c7691b33610ed5fc1a7ab7dcde44473013544ce96",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x81c0b7d29c0c19a3859b2038502ee063081824af",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6419,
+              "submitted_utc": "2025-11-16T15:10:42Z",
+              "period": "post",
+              "submission_tx_hash": "6e9e560e4066694592ced44b71ef76d331ca81ad723b983103cf96603db868e0",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x442e89542b8c92e38b6abd4f5a0c7eaedf6dd3e4",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6640,
+              "submitted_utc": "2025-12-15T16:16:54Z",
+              "period": "post",
+              "submission_tx_hash": "1d30bfb995303a331a6536ecffc8f0d167af14e71bcd45b8d96e765919091085",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xf3bdc228",
+              "target": "0x004cc291e04c83e63c818a8189fb3a53f0e1d48f",
+              "action": "destroyBlackFunds",
+              "confirmations_in_window": 2,
+              "revocations": 0,
+              "execution_failures": 1,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "destroyBlackFunds",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6884,
+              "submitted_utc": "2026-01-20T15:49:18Z",
+              "period": "post",
+              "submission_tx_hash": "509c4c2ec6455332a9fdcec1036b4acd7cd8aa537b18c4cccfbb882a4c3635ee",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x136bfa257f865ced96e5c56737f41a69554a252a",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6904,
+              "submitted_utc": "2026-01-25T12:49:21Z",
+              "period": "post",
+              "submission_tx_hash": "087b481fff85abba6471a0ba2d79b845c1a98ebf1c5756188ee3ba04176a5ffd",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x27c6d10d640cd6ba5d91c967f2c675d3e39a87fb",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6905,
+              "submitted_utc": "2026-01-25T12:49:24Z",
+              "period": "post",
+              "submission_tx_hash": "14e0451a5950cdc42cb18cd9b0749196b72d83886b87683afaecbc1b0a251ad4",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x9019b1fdf2ca1926a935d38856cae929535b4196",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 6906,
+              "submitted_utc": "2026-01-25T12:49:27Z",
+              "period": "post",
+              "submission_tx_hash": "b42321fb3f48cbf8aeb7261dc77d1b1241242c92487c594445f45d460f4bddc4",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xb533e6b0f6712806864ff97847cfaa1b246799f2",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7372,
+              "submitted_utc": "2026-03-10T19:08:27Z",
+              "period": "post",
+              "submission_tx_hash": "7d5f0780ffbead1faf134ff1438c496f4e45559a31ecbc00e729be79f95adbb4",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x282ec1c85d8b27b965a418a8236b7bbf7167ee4a",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7577,
+              "submitted_utc": "2026-03-25T19:10:30Z",
+              "period": "post",
+              "submission_tx_hash": "3751362f61a6fc5e8ea1401f4cdce74db920fd07c576828db435f07324e303a4",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x8bd928da769677624c727236ef2d7a4c3924a10f",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7578,
+              "submitted_utc": "2026-03-25T19:10:33Z",
+              "period": "post",
+              "submission_tx_hash": "9fa3208c1dcebb8a202239d79692273741c4b1467f7eebbe166ac1790b1f10e5",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xa4afda19d7680a1891e7fefbb334206f2cf502e1",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 1,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7686,
+              "submitted_utc": "2026-03-26T13:21:18Z",
+              "period": "post",
+              "submission_tx_hash": "8413f1d42eb7f7acc91b2dfd78352c25aa4976fa0e338b58d4d15b63f1e2f3c3",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x0000000000000000000000000000000000000000",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7925,
+              "submitted_utc": "2026-03-31T13:50:57Z",
+              "period": "post",
+              "submission_tx_hash": "95694290087014d63f353cd3811fb2338a8ef755da590015296751b57c96a0c0",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0xea775fc4e72522cd80b8d4bdaeddae57e0ebe887",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 7926,
+              "submitted_utc": "2026-03-31T13:51:03Z",
+              "period": "post",
+              "submission_tx_hash": "83edfc2340593be6d01539d60310b03e6c9dd54cfbf1b2299e83e0e30a229dea",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x385cc67f1b8e49576aeeefa6e228c30569ea62e0",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 8579,
+              "submitted_utc": "2026-04-28T23:50:42Z",
+              "period": "post",
+              "submission_tx_hash": "7d07fd8399011ba7465892ce995d698c24370fe6afe277ae1e216c26d592f3b7",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x1a09b59d3d9f2dae9e78ba09d302b0879c2b5bcd",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 8586,
+              "submitted_utc": "2026-04-29T15:04:21Z",
+              "period": "post",
+              "submission_tx_hash": "f3f8fc793375e0c6d7175dd86185b7d3b07fe984d8a4b20a8b6bfdbc8d278f61",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x7f42cab4c28b228cfe56669a50355126140e7968",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 8587,
+              "submitted_utc": "2026-04-29T15:04:24Z",
+              "period": "post",
+              "submission_tx_hash": "99de32f0f6ec1e84288bbae78aea394183d139d36d32776c3c9ab19c210b74aa",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x67ecd56d0519902d7dd9a97381759f5f5bfdbe44",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 8588,
+              "submitted_utc": "2026-04-29T15:04:27Z",
+              "period": "post",
+              "submission_tx_hash": "7a937a3f2456d6162da54ffc75209b303c055b0002e1eab8e9ce8b837004b00a",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x1797037faea66885ba454640ce65bcb74b8f7eb6",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            },
+            {
+              "tx_id": 8619,
+              "submitted_utc": "2026-04-30T13:16:36Z",
+              "period": "post",
+              "submission_tx_hash": "9bff55de4ffb9f4787136b34322d58780c187ec640ff3b92f2cb8b32960fe13f",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": "2026-05-11T12:17:30Z",
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 8620,
+              "submitted_utc": "2026-04-30T13:16:39Z",
+              "period": "post",
+              "submission_tx_hash": "f9877455c07c99bb83d4b79f02c69b0df1b7ae0bf952daac51ff5e92e2880ea8",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xa9059cbb",
+              "target": "0x66426c7ac3d98b29191063833345b6bc540d7278",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": "2026-05-11T12:17:33Z",
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 8621,
+              "submitted_utc": "2026-04-30T13:16:42Z",
+              "period": "post",
+              "submission_tx_hash": "176947e557a3a5b21510b38bb099e3bc5cd4bf631dd0a3fb7a39ce0ddd26ac08",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xcc872b66",
+              "target": "0x00000000000000000000000000038d7ea4c68000",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 8622,
+              "submitted_utc": "2026-04-30T13:16:45Z",
+              "period": "post",
+              "submission_tx_hash": "5c83b42de2d8b75456fe9be33a68b1d8eeadbc6b021fb056cd53d1807965a422",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0xa9059cbb",
+              "target": "0x66426c7ac3d98b29191063833345b6bc540d7278",
+              "action": null,
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": false,
+              "bitok_action": null,
+              "bitok_target_agrees": null
+            },
+            {
+              "tx_id": 8623,
+              "submitted_utc": "2026-04-30T13:27:57Z",
+              "period": "post",
+              "submission_tx_hash": "1f13b37f98c8e63047f4c3d2d4daa849bcf80132374271140b8f01e85325df05",
+              "destination": "0xa614f803b6fd780986a42c78ec9c7f77e6ded13c",
+              "selector": "0x0ecb93c0",
+              "target": "0x25cd3a5401211672be6a6690437ea43697da4c04",
+              "action": "addBlackList",
+              "confirmations_in_window": 1,
+              "revocations": 0,
+              "execution_failures": 0,
+              "executed_after_window_utc": null,
+              "in_bitok_table": true,
+              "bitok_action": "addBlackList",
+              "bitok_target_agrees": true
+            }
+          ],
+          "reconciliation": {
+            "all_three_actions": {
+              "n": 58,
+              "definition": "proposals submitted inside BitOK's window with no Execution event in it, whose calldata is addBlackList, removeBlackList or destroyBlackFunds on the USDT contract"
+            },
+            "addBlackList_only": {
+              "n": 57,
+              "definition": "the same, restricted to addBlackList: n_unexecuted of the addBlackList / all row"
+            },
+            "difference": {
+              "n": 1,
+              "explanation": "action set only: the larger count adds removeBlackList and destroyBlackFunds proposals; window bounds and period split are shared, and every proposal falls in pre or post",
+              "tx_ids_by_action": {
+                "removeBlackList": [],
+                "destroyBlackFunds": [
+                  6640
+                ]
+              }
+            },
+            "tx_ids_by_action_and_period": {
+              "addBlackList": {
+                "pre": [
+                  1407,
+                  1507,
+                  1932,
+                  2010,
+                  2165,
+                  2522,
+                  2893,
+                  3370
+                ],
+                "post": [
+                  3825,
+                  4216,
+                  5026,
+                  5088,
+                  5125,
+                  5403,
+                  5524,
+                  5863,
+                  5864,
+                  5865,
+                  5866,
+                  5867,
+                  5868,
+                  5932,
+                  5972,
+                  6022,
+                  6023,
+                  6024,
+                  6025,
+                  6026,
+                  6027,
+                  6028,
+                  6029,
+                  6030,
+                  6031,
+                  6032,
+                  6033,
+                  6034,
+                  6035,
+                  6036,
+                  6037,
+                  6110,
+                  6220,
+                  6419,
+                  6884,
+                  6904,
+                  6905,
+                  6906,
+                  7372,
+                  7577,
+                  7578,
+                  7686,
+                  7925,
+                  7926,
+                  8579,
+                  8586,
+                  8587,
+                  8588,
+                  8623
+                ]
+              },
+              "removeBlackList": {
+                "pre": [],
+                "post": []
+              },
+              "destroyBlackFunds": {
+                "pre": [],
+                "post": [
+                  6640
+                ]
+              }
+            },
+            "checks": {
+              "actions_and_periods_partition_the_set": true,
+              "table_rows_agree": true
+            }
+          }
+        },
+        "field_differences_on_shared_proposals": [],
+        "in_window_proposals_outside_both_tables": {
+          "executed, execution transaction carries no USDT blacklist event": 81,
+          "unexecuted, calldata is not one of the three USDT blacklist calls": 12
+        },
+        "blacklist_executions_in_window_submitted_before_it": []
+      }
+    },
+    "pipeline_tables": {
+      "eth": {
+        "table": "results/eth_windows_derived.csv",
+        "rows_in_bitok_window": 1492,
+        "this_script": 1492,
+        "rows_not_shared": 0
+      },
+      "tron": {
+        "table": "data/tron_freeze_windows_input.csv",
+        "rows_in_bitok_window": 6069,
+        "this_script": 6069,
+        "rows_not_shared": 0
+      }
+    },
+    "decline": {
+      "eth": {
+        "by_period": {
+          "pre": {
+            "ours": {
+              "n": 775,
+              "median_h": 3.17
+            },
+            "bitok": {
+              "n": 775,
+              "median_h": 3.17
+            }
+          },
+          "post": {
+            "ours": {
+              "n": 717,
+              "median_h": 1.77
+            },
+            "bitok": {
+              "n": 717,
+              "median_h": 1.77
+            }
+          }
+        },
+        "period_change_pct": {
+          "ours": -44.2,
+          "bitok": -44.2
+        },
+        "by_submission_year": {
+          "2024": {
+            "ours_in_bitok_window": {
+              "n": 568,
+              "median_h": 3.48
+            },
+            "bitok_in_bitok_window": {
+              "n": 568,
+              "median_h": 3.48
+            },
+            "ours_full_calendar_year": {
+              "n": 754,
+              "median_h": 4.62
+            },
+            "published_outputs_json": {
+              "n": 754,
+              "median_h": 4.62
+            }
+          },
+          "2025": {
+            "ours_in_bitok_window": {
+              "n": 657,
+              "median_h": 2.68
+            },
+            "bitok_in_bitok_window": {
+              "n": 657,
+              "median_h": 2.68
+            },
+            "ours_full_calendar_year": {
+              "n": 657,
+              "median_h": 2.68
+            },
+            "published_outputs_json": {
+              "n": 657,
+              "median_h": 2.68
+            }
+          },
+          "2026": {
+            "ours_in_bitok_window": {
+              "n": 267,
+              "median_h": 0.39
+            },
+            "bitok_in_bitok_window": {
+              "n": 267,
+              "median_h": 0.39
+            },
+            "ours_full_calendar_year": {
+              "n": 447,
+              "median_h": 0.55
+            },
+            "published_outputs_json": {
+              "n": 447,
+              "median_h": 0.55
+            }
+          }
+        },
+        "year_change_pct": {
+          "2024->2025": {
+            "ours_in_bitok_window": -23.0,
+            "bitok_in_bitok_window": -23.0,
+            "ours_full_calendar_year": -42.0
+          },
+          "2025->2026": {
+            "ours_in_bitok_window": -85.4,
+            "bitok_in_bitok_window": -85.4,
+            "ours_full_calendar_year": -79.5
+          }
+        }
+      },
+      "tron": {
+        "by_period": {
+          "pre": {
+            "ours": {
+              "n": 1780,
+              "median_h": 1.96
+            },
+            "bitok": {
+              "n": 1780,
+              "median_h": 1.96
+            }
+          },
+          "post": {
+            "ours": {
+              "n": 4289,
+              "median_h": 1.5
+            },
+            "bitok": {
+              "n": 4289,
+              "median_h": 1.5
+            }
+          }
+        },
+        "period_change_pct": {
+          "ours": -23.5,
+          "bitok": -23.5
+        },
+        "by_submission_year": {
+          "2024": {
+            "ours_in_bitok_window": {
+              "n": 954,
+              "median_h": 1.39
+            },
+            "bitok_in_bitok_window": {
+              "n": 954,
+              "median_h": 1.39
+            },
+            "ours_full_calendar_year": {
+              "n": 1225,
+              "median_h": 1.43
+            },
+            "published_outputs_json": {
+              "n": 1225,
+              "median_h": 1.43
+            }
+          },
+          "2025": {
+            "ours_in_bitok_window": {
+              "n": 3509,
+              "median_h": 2.67
+            },
+            "bitok_in_bitok_window": {
+              "n": 3509,
+              "median_h": 2.67
+            },
+            "ours_full_calendar_year": {
+              "n": 3509,
+              "median_h": 2.67
+            },
+            "published_outputs_json": {
+              "n": 3509,
+              "median_h": 2.67
+            }
+          },
+          "2026": {
+            "ours_in_bitok_window": {
+              "n": 1606,
+              "median_h": 0.22
+            },
+            "bitok_in_bitok_window": {
+              "n": 1606,
+              "median_h": 0.22
+            },
+            "ours_full_calendar_year": {
+              "n": 2940,
+              "median_h": 0.19
+            },
+            "published_outputs_json": {
+              "n": 2940,
+              "median_h": 0.19
+            }
+          }
+        },
+        "year_change_pct": {
+          "2024->2025": {
+            "ours_in_bitok_window": 92.1,
+            "bitok_in_bitok_window": 92.1,
+            "ours_full_calendar_year": 86.7
+          },
+          "2025->2026": {
+            "ours_in_bitok_window": -91.8,
+            "bitok_in_bitok_window": -91.8,
+            "ours_full_calendar_year": -92.9
+          }
+        }
+      }
+    }
+  },
+  "blocksec": {
+    "removal_lines": [
+      "| Addresses removed | 383 |",
+      "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+    ],
+    "source": {
+      "url": "https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025",
+      "title": "USDT Blacklisting in 2025: $1.26B Frozen on Ethereum & Tron",
+      "published": "January 30, 2026",
+      "retrieved_at_utc": "2026-11-29T21:36:21Z",
+      "sha256_body": "18650ef1a050e19348d49627d714e86c30c30e516bd2d75b0134941750c151f2"
+    },
+    "definition_lines": {
+      "scope": "We analyzed all `AddedBlackList`, `RemovedBlackList`, and `DestroyedBlackFunds` events for USDT across both Ethereum (ERC20) and Tron (TRC20) throughout 2025. Here's what we found.",
+      "deduplication": "Note: Our analysis counts unique addresses, not events. Three addresses on Tron were blacklisted multiple times during 2025 (two were removed then re-added, one appears to be a duplicate operation). We deduplicated by keeping only the first blacklisting event per address to avoid double-counting.",
+      "timezone": "All timestamps and dates in this article are in Coordinated Universal Time (UTC).",
+      "methodology": "*This analysis covers USDT on Ethereum (ERC20) and Tron (TRC20) only, which together represent the dominant majority of USDT circulation. USDT on other chains (Solana, Avalanche, etc.) is not included. All timestamps and dates in this article are in Coordinated Universal Time (UTC). All statistics are derived from `AddedBlackList`, `RemovedBlackList`, and `DestroyedBlackFunds` contract events for the full year of 2025, with deduplication applied to count unique addresses rather than events. Our data has been cross-validated against Dune Analytics queries (100% match for both Ethereum and Tron monthly counts) and verified through on-chain sampling of 20%+ of all records. Statistics were independently verified using both Python and Go implementations with identical results. External data points are sourced and linked inline.*"
+    },
+    "year": 2025,
+    "timezone": "UTC (stated on the page; every compared cell agrees under it, see timezone_test)",
+    "ours_by_chain": {
+      "eth": {
+        "added_events": 657,
+        "unique_addresses": 657,
+        "first_ever_frozen_in_year": 656,
+        "removal_events": 173,
+        "destroyed_events": 255,
+        "destroyed_usd_m": 430.76
+      },
+      "tron": {
+        "added_events": 3509,
+        "unique_addresses": 3506,
+        "first_ever_frozen_in_year": 3506,
+        "removal_events": 210,
+        "destroyed_events": 455,
+        "destroyed_usd_m": 267.66
+      }
+    },
+    "repeats": [
+      {
+        "chain": "tron",
+        "address": "0x3d3749debc04e8f3e6bbdc5575632d1ff849a954",
+        "added_utc": [
+          "2025-03-06T13:19:33Z",
+          "2025-08-14T07:54:42Z"
+        ],
+        "removed_in_between": true
+      },
+      {
+        "chain": "tron",
+        "address": "0xf53aadc3ec524a219b33fd867e9428793ea0222f",
+        "added_utc": [
+          "2025-06-03T20:50:39Z",
+          "2025-06-05T15:52:36Z"
+        ],
+        "removed_in_between": true
+      },
+      {
+        "chain": "tron",
+        "address": "0x6cab4e758cc98b324e0ad1fe8de5cb36998f1aea",
+        "added_utc": [
+          "2025-10-02T15:48:51Z",
+          "2025-10-03T15:54:57Z"
+        ],
+        "removed_in_between": false
+      }
+    ],
+    "comparisons": [
+      {
+        "quantity": "Unique addresses blacklisted, Ethereum",
+        "definition": "addresses with at least one AddedBlackList event in calendar 2025 (UTC), counted once",
+        "ours": 657,
+        "theirs": 657,
+        "difference": 0,
+        "explanation": "",
+        "source_line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+      },
+      {
+        "quantity": "Unique addresses blacklisted, Tron",
+        "definition": "addresses with at least one AddedBlackList event in calendar 2025 (UTC), counted once",
+        "ours": 3506,
+        "theirs": 3506,
+        "difference": 0,
+        "explanation": "",
+        "source_line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+      },
+      {
+        "quantity": "Unique addresses blacklisted, both chains",
+        "definition": "addresses with at least one AddedBlackList event in calendar 2025 (UTC), counted once",
+        "ours": 4163,
+        "theirs": 4163,
+        "difference": 0,
+        "explanation": "",
+        "source_line": "| Unique addresses blacklisted | 4,163 |"
+      },
+      {
+        "quantity": "AddedBlackList events, both chains",
+        "definition": "events, not deduplicated",
+        "ours": 4166,
+        "theirs": 4163,
+        "difference": 3,
+        "explanation": "3 addresses were blacklisted more than once in 2025 (listed under repeats); BlockSec's deduplication note is the source line",
+        "source_line": "Note: Our analysis counts unique addresses, not events. Three addresses on Tron were blacklisted multiple times during 2025 (two were removed then re-added, one appears to be a duplicate operation). We deduplicated by keeping only the first blacklisting event per address to avoid double-counting."
+      },
+      {
+        "quantity": "Addresses first ever frozen in 2025, both chains",
+        "definition": "first AddedBlackList of the address over all history falls in 2025",
+        "ours": 4162,
+        "theirs": 4163,
+        "difference": -1,
+        "explanation": "narrower definition than BlockSec's: an address frozen before 2025 and frozen again in 2025 is in their count and not in this one",
+        "source_line": "| Unique addresses blacklisted | 4,163 |"
+      },
+      {
+        "quantity": "Removals in 2025, both chains",
+        "definition": "RemovedBlackList events in calendar 2025",
+        "ours": 383,
+        "theirs": 383,
+        "difference": 0,
+        "explanation": "BlockSec labels the figure addresses; it equals our event count, and our count of distinct removed addresses is 382",
+        "source_line": "| Addresses removed | 383 |"
+      },
+      {
+        "quantity": "2025 cohort removed within 2025",
+        "definition": "cohort address with a RemovedBlackList in 2025 after its first 2025 blacklisting",
+        "ours": 150,
+        "theirs": 150,
+        "difference": 0,
+        "explanation": "",
+        "source_line": "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+      },
+      {
+        "quantity": "2025 removal events for addresses not blacklisted in 2025",
+        "definition": "RemovedBlackList in 2025 whose address has no AddedBlackList in 2025",
+        "ours": 231,
+        "theirs": 231,
+        "difference": 0,
+        "explanation": "the page's two parts sum to 381 against its total of 383; ours are 150 + 231 + 2 = 383, the last term being removals of 2025-cohort addresses that precede the address's first 2025 blacklisting or repeat an earlier 2025 removal",
+        "source_line": "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+      },
+      {
+        "quantity": "Time to removal, mean (days)",
+        "definition": "first 2025 blacklisting to first later 2025 removal",
+        "ours": 55.4,
+        "theirs": 55.4,
+        "difference": 0.0,
+        "explanation": "",
+        "source_line": "- **Average time to removal**: 55.4 days"
+      },
+      {
+        "quantity": "Time to removal, longest (days)",
+        "definition": "same",
+        "ours": 278,
+        "theirs": 278,
+        "difference": 0,
+        "explanation": "",
+        "source_line": "- **Longest wait**: 278 days before removal"
+      },
+      {
+        "quantity": "Time to removal, median (days)",
+        "definition": "same; interpolated median of an even-sized sample",
+        "ours": 16.0,
+        "theirs": 18.2,
+        "difference": -2.2,
+        "explanation": "the two middle observations are 13.8 and 18.2 days; BlockSec's figure is the upper one, ours their mean",
+        "source_line": "- **Median time to removal**: 18.2 days (for those lucky few who do get removed)"
+      },
+      {
+        "quantity": "USDT destroyed in 2025, both chains (USD million)",
+        "definition": "sum of DestroyedBlackFunds amounts, 6 decimals, calendar 2025",
+        "ours": 698.42,
+        "theirs": 698.42,
+        "difference": 0.0,
+        "explanation": "",
+        "source_line": "| Funds permanently destroyed | $698.42M |"
+      },
+      {
+        "quantity": "DestroyedBlackFunds events in 2025, both chains",
+        "definition": "events",
+        "ours": 710,
+        "theirs": 710,
+        "difference": 0,
+        "explanation": "their figure is the sum of their monthly table",
+        "source_line": null
+      }
+    ],
+    "table_comparisons": [
+      {
+        "quantity": "Unique addresses blacklisted per month",
+        "definition": "addresses with at least one AddedBlackList event in calendar 2025 (UTC), counted once, month of first 2025 event",
+        "ours": {
+          "Jan": 248,
+          "Feb": 208,
+          "Mar": 288,
+          "Apr": 286,
+          "May": 400,
+          "Jun": 194,
+          "Jul": 1158,
+          "Aug": 256,
+          "Sep": 370,
+          "Oct": 303,
+          "Nov": 255,
+          "Dec": 197
+        },
+        "theirs": {
+          "Jan": 248,
+          "Feb": 208,
+          "Mar": 288,
+          "Apr": 286,
+          "May": 400,
+          "Jun": 194,
+          "Jul": 1158,
+          "Aug": 256,
+          "Sep": 370,
+          "Oct": 303,
+          "Nov": 255,
+          "Dec": 197
+        },
+        "cells_equal": 12,
+        "cells": 12,
+        "difference": {},
+        "explanation": "",
+        "source_line": [
+          "| Jan | 248 | $113.32M |",
+          "| Feb | 208 | $79.31M |",
+          "| Mar | 288 | $71.02M |",
+          "| Apr | 286 | $168.65M |",
+          "| May | 400 | $67.66M |",
+          "| Jun | 194 | $98.81M |",
+          "| **Jul** | **1,158** | **$154.36M** |",
+          "| Aug | 256 | $138.05M |",
+          "| Sep | 370 | $92.22M |",
+          "| Oct | 303 | $146.29M |",
+          "| Nov | 255 | $72.25M |",
+          "| Dec | 197 | $54.12M |"
+        ]
+      },
+      {
+        "quantity": "DestroyedBlackFunds events per month",
+        "definition": "events",
+        "ours": {
+          "Jan": 15,
+          "Feb": 15,
+          "Mar": 46,
+          "Apr": 85,
+          "May": 34,
+          "Jun": 21,
+          "Jul": 56,
+          "Aug": 179,
+          "Sep": 26,
+          "Oct": 114,
+          "Nov": 83,
+          "Dec": 36
+        },
+        "theirs": {
+          "Jan": 15,
+          "Feb": 15,
+          "Mar": 46,
+          "Apr": 85,
+          "May": 34,
+          "Jun": 21,
+          "Jul": 56,
+          "Aug": 179,
+          "Sep": 26,
+          "Oct": 114,
+          "Nov": 83,
+          "Dec": 36
+        },
+        "cells_equal": 12,
+        "cells": 12,
+        "difference": {},
+        "explanation": "",
+        "source_line": [
+          "| Jan | 15 | $17.23M |",
+          "| Feb | 15 | $8.67M |",
+          "| Mar | 46 | $35.19M |",
+          "| Apr | 85 | $63.26M |",
+          "| May | 34 | $10.51M |",
+          "| **Jun** | **21** | **$238.87M** |",
+          "| Jul | 56 | $40.83M |",
+          "| Aug | 179 | $52.43M |",
+          "| Sep | 26 | $15.72M |",
+          "| Oct | 114 | $105.99M |",
+          "| Nov | 83 | $93.20M |",
+          "| Dec | 36 | $16.52M |"
+        ]
+      },
+      {
+        "quantity": "USDT destroyed per month (USD million)",
+        "definition": "sum of amounts",
+        "ours": {
+          "Jan": 17.23,
+          "Feb": 8.67,
+          "Mar": 35.19,
+          "Apr": 63.26,
+          "May": 10.51,
+          "Jun": 238.87,
+          "Jul": 40.83,
+          "Aug": 52.43,
+          "Sep": 15.72,
+          "Oct": 105.99,
+          "Nov": 93.2,
+          "Dec": 16.52
+        },
+        "theirs": {
+          "Jan": 17.23,
+          "Feb": 8.67,
+          "Mar": 35.19,
+          "Apr": 63.26,
+          "May": 10.51,
+          "Jun": 238.87,
+          "Jul": 40.83,
+          "Aug": 52.43,
+          "Sep": 15.72,
+          "Oct": 105.99,
+          "Nov": 93.2,
+          "Dec": 16.52
+        },
+        "cells_equal": 12,
+        "cells": 12,
+        "difference": {},
+        "explanation": "",
+        "source_line": [
+          "| Jan | 15 | $17.23M |",
+          "| Feb | 15 | $8.67M |",
+          "| Mar | 46 | $35.19M |",
+          "| Apr | 85 | $63.26M |",
+          "| May | 34 | $10.51M |",
+          "| **Jun** | **21** | **$238.87M** |",
+          "| Jul | 56 | $40.83M |",
+          "| Aug | 179 | $52.43M |",
+          "| Sep | 26 | $15.72M |",
+          "| Oct | 114 | $105.99M |",
+          "| Nov | 83 | $93.20M |",
+          "| Dec | 36 | $16.52M |"
+        ]
+      },
+      {
+        "quantity": "Unique addresses blacklisted per weekday",
+        "definition": "addresses with at least one AddedBlackList event in calendar 2025 (UTC), counted once, weekday of first 2025 event",
+        "ours": {
+          "Monday": 786,
+          "Tuesday": 565,
+          "Wednesday": 535,
+          "Thursday": 566,
+          "Friday": 693,
+          "Saturday": 932,
+          "Sunday": 86
+        },
+        "theirs": {
+          "Monday": 786,
+          "Tuesday": 565,
+          "Wednesday": 535,
+          "Thursday": 566,
+          "Friday": 693,
+          "Saturday": 932,
+          "Sunday": 86
+        },
+        "cells_equal": 7,
+        "cells": 7,
+        "difference": {},
+        "explanation": "",
+        "source_line": [
+          "| Monday | 786 | 18.9% |",
+          "| Tuesday | 565 | 13.6% |",
+          "| Wednesday | 535 | 12.9% |",
+          "| Thursday | 566 | 13.6% |",
+          "| Friday | 693 | 16.6% |",
+          "| **Saturday** | **932** | **22.4%** |",
+          "| Sunday | 86 | 2.1% |"
+        ]
+      }
+    ],
+    "not_compared": "frozen balances are compared under frozen_balances; what is still not recomputed is listed under the top-level not_compared",
+    "differences": [
+      {
+        "quantity": "Time to removal, median (days)",
+        "blocksec_value": 18.2,
+        "ours_under_blocksec_definition": 18.2,
+        "ours_under_our_definition": 16.0,
+        "class": "definition",
+        "explanation": "the sample has 150 removals, an even number; BlockSec's figure equals the upper of the two middle observations, ours is their mean. The page does not state which median it uses, so this reading is inferred from the equality",
+        "comparison_rows": [
+          "Time to removal, median (days)"
+        ],
+        "middle_observations_days": [
+          13.81,
+          18.23
+        ],
+        "source_line": "- **Median time to removal**: 18.2 days (for those lucky few who do get removed)"
+      },
+      {
+        "quantity": "Addresses removed in 2025",
+        "blocksec_value": 383,
+        "ours_under_blocksec_definition": 383,
+        "ours_under_our_definition": 382,
+        "class": "labelling",
+        "explanation": "BlockSec's table calls the figure addresses; it equals our count of RemovedBlackList events, and its own prose calls them removal events. Counted as distinct addresses, which is what the label says, ours is lower by 1",
+        "comparison_rows": [
+          "Removals in 2025, both chains"
+        ],
+        "source_line": "| Addresses removed | 383 |"
+      },
+      {
+        "quantity": "Sum of BlockSec's two removal parts against its stated total",
+        "blocksec_value": 381,
+        "ours_under_blocksec_definition": 381,
+        "ours_under_our_definition": 383,
+        "class": "internal inconsistency of the source",
+        "explanation": "the page gives 150 same-year removals and 231 removal events for older addresses, which sum to 381 against its total of 383. Ours reproduce both parts and the total; the 2 events between them are removals of 2025-cohort addresses that precede the address's first 2025 blacklisting or repeat an earlier 2025 removal",
+        "comparison_rows": [
+          "2025 cohort removed within 2025",
+          "2025 removal events for addresses not blacklisted in 2025"
+        ],
+        "blocksec_stated_total": 383,
+        "ours_parts": {
+          "same_year": 150,
+          "older_addresses": 231,
+          "other_cohort_removals": 2
+        },
+        "source_line": "**Getting off the blacklist is extremely rare.** Out of the 4,163 unique addresses Tether blacklisted in 2025, only 150 (3.6%) were later removed from the blacklist within the same year. The other 231 removal events in 2025 were for addresses that had been blacklisted before 2025. Once you're on the list, the odds are stacked heavily against you getting off it."
+      },
+      {
+        "quantity": "Addresses blacklisted in 2025 against addresses first ever frozen in 2025",
+        "blocksec_value": 4163,
+        "ours_under_blocksec_definition": 4163,
+        "ours_under_our_definition": 4162,
+        "class": "definition",
+        "explanation": "BlockSec counts an address with any AddedBlackList event in 2025; first ever frozen in 2025 also requires no earlier blacklisting. The addresses in between are listed",
+        "comparison_rows": [
+          "Addresses first ever frozen in 2025, both chains"
+        ],
+        "addresses": [
+          {
+            "chain": "eth",
+            "address": "0xd8500c631dc32fa18645b7436344a99e4825e10e",
+            "first_frozen_utc": "2023-12-01T20:21:35Z",
+            "frozen_again_utc": "2025-08-14T21:17:47Z"
+          }
+        ],
+        "source_line": "| Unique addresses blacklisted | 4,163 |"
+      },
+      {
+        "quantity": "Blacklisting events in 2025 against unique addresses",
+        "blocksec_value": 4163,
+        "ours_under_blocksec_definition": 4163,
+        "ours_under_our_definition": 4166,
+        "class": "definition",
+        "explanation": "BlockSec deduplicates to unique addresses; the event count is higher by the repeat blacklistings listed under repeats. `results/outputs.json` `.crosschecks.freezes_2025_both_chains` is the event count",
+        "comparison_rows": [
+          "AddedBlackList events, both chains"
+        ],
+        "published_event_count": 4166,
+        "source_line": "Note: Our analysis counts unique addresses, not events. Three addresses on Tron were blacklisted multiple times during 2025 (two were removed then re-added, one appears to be a duplicate operation). We deduplicated by keeping only the first blacklisting event per address to avoid double-counting."
+      }
+    ],
+    "difference_classes": [
+      "definition",
+      "labelling",
+      "internal inconsistency of the source",
+      "unexplained"
+    ],
+    "differences_unexplained": 0,
+    "timezone_test": {
+      "stated_on_page": "All timestamps and dates in this article are in Coordinated Universal Time (UTC).",
+      "offsets": [
+        {
+          "utc_offset_hours": 0,
+          "label": "UTC",
+          "tables": {
+            "Unique addresses blacklisted per month": {
+              "cells_equal": 12,
+              "cells": 12
+            },
+            "DestroyedBlackFunds events per month": {
+              "cells_equal": 12,
+              "cells": 12
+            },
+            "USDT destroyed per month (USD million)": {
+              "cells_equal": 12,
+              "cells": 12
+            },
+            "Unique addresses blacklisted per weekday": {
+              "cells_equal": 7,
+              "cells": 7
+            }
+          },
+          "table_cells_equal": 43,
+          "table_cells": 43,
+          "headline": {
+            "unique_addresses_eth": {
+              "ours": 657,
+              "theirs": 657
+            },
+            "unique_addresses_tron": {
+              "ours": 3506,
+              "theirs": 3506
+            },
+            "unique_addresses_total": {
+              "ours": 4163,
+              "theirs": 4163
+            },
+            "removal_events": {
+              "ours": 383,
+              "theirs": 383
+            },
+            "same_year_removed": {
+              "ours": 150,
+              "theirs": 150
+            },
+            "destroyed_events": {
+              "ours": 710,
+              "theirs": 710
+            },
+            "destroyed_usd_m": {
+              "ours": 698.42,
+              "theirs": 698.42
+            }
+          },
+          "headline_equal": 7,
+          "headline_quantities": 7,
+          "agrees_everywhere": true
+        },
+        {
+          "utc_offset_hours": 8,
+          "label": "UTC+8",
+          "tables": {
+            "Unique addresses blacklisted per month": {
+              "cells_equal": 2,
+              "cells": 12
+            },
+            "DestroyedBlackFunds events per month": {
+              "cells_equal": 12,
+              "cells": 12
+            },
+            "USDT destroyed per month (USD million)": {
+              "cells_equal": 12,
+              "cells": 12
+            },
+            "Unique addresses blacklisted per weekday": {
+              "cells_equal": 0,
+              "cells": 7
+            }
+          },
+          "table_cells_equal": 26,
+          "table_cells": 43,
+          "headline": {
+            "unique_addresses_eth": {
+              "ours": 656,
+              "theirs": 657
+            },
+            "unique_addresses_tron": {
+              "ours": 3501,
+              "theirs": 3506
+            },
+            "unique_addresses_total": {
+              "ours": 4157,
+              "theirs": 4163
+            },
+            "removal_events": {
+              "ours": 382,
+              "theirs": 383
+            },
+            "same_year_removed": {
+              "ours": 149,
+              "theirs": 150
+            },
+            "destroyed_events": {
+              "ours": 710,
+              "theirs": 710
+            },
+            "destroyed_usd_m": {
+              "ours": 698.42,
+              "theirs": 698.42
+            }
+          },
+          "headline_equal": 2,
+          "headline_quantities": 7,
+          "agrees_everywhere": false
+        },
+        {
+          "utc_offset_hours": -5,
+          "label": "UTC-5",
+          "tables": {
+            "Unique addresses blacklisted per month": {
+              "cells_equal": 6,
+              "cells": 12
+            },
+            "DestroyedBlackFunds events per month": {
+              "cells_equal": 10,
+              "cells": 12
+            },
+            "USDT destroyed per month (USD million)": {
+              "cells_equal": 10,
+              "cells": 12
+            },
+            "Unique addresses blacklisted per weekday": {
+              "cells_equal": 0,
+              "cells": 7
+            }
+          },
+          "table_cells_equal": 26,
+          "table_cells": 43,
+          "headline": {
+            "unique_addresses_eth": {
+              "ours": 657,
+              "theirs": 657
+            },
+            "unique_addresses_tron": {
+              "ours": 3506,
+              "theirs": 3506
+            },
+            "unique_addresses_total": {
+              "ours": 4163,
+              "theirs": 4163
+            },
+            "removal_events": {
+              "ours": 383,
+              "theirs": 383
+            },
+            "same_year_removed": {
+              "ours": 150,
+              "theirs": 150
+            },
+            "destroyed_events": {
+              "ours": 710,
+              "theirs": 710
+            },
+            "destroyed_usd_m": {
+              "ours": 698.42,
+              "theirs": 698.42
+            }
+          },
+          "headline_equal": 7,
+          "headline_quantities": 7,
+          "agrees_everywhere": false
+        }
+      ],
+      "offsets_agreeing_everywhere": [
+        "UTC"
+      ],
+      "offsets_failing": [
+        "UTC+8",
+        "UTC-5"
+      ],
+      "offsets_matching_annual_counts_but_not_tables": [
+        "UTC-5"
+      ]
+    },
+    "frozen_balances": {
+      "definition": {
+        "page_wording": {
+          "headline": "**4,163 unique USDT addresses were blacklisted**, locking up **$1.26 billion** in frozen funds.",
+          "at_the_time_of_freezing": "**33.7% of blacklisted addresses had exactly zero balance** at the time of freezing.",
+          "band_table_header": "| Balance Range | Addresses | Total Frozen | % of Total Value |",
+          "top_five_header": "| Rank | Amount | Chain | Date | Address | Transaction |"
+        },
+        "stated_on_page": [
+          "balances are those held at the time of freezing",
+          "an address is counted once, at its first blacklisting event of the year"
+        ],
+        "not_stated_on_page": [
+          "the point of measurement around the AddedBlackList event: before it, right after it, or at the end of its block",
+          "how USDT amounts are expressed in dollars",
+          "which band holds a balance that lies exactly on a band edge"
+        ],
+        "measure_used": "USDT balance at the end of the block that holds the address's first AddedBlackList event of 2025 (UTC), one USDT counted as one dollar",
+        "why_this_measure": "of our balance columns it alone reproduces BlockSec's Ethereum total (ethereum_candidates); it is an inference, the page does not say it",
+        "ethereum_candidates": {
+          "balance at the end of the freezing block": {
+            "usd_m": 402.97,
+            "equals_blocksec": true
+          },
+          "the same plus what was destroyed in that block": {
+            "usd_m": 435.0,
+            "equals_blocksec": false
+          },
+          "balance before the proposal was submitted": {
+            "usd_m": 493.34,
+            "equals_blocksec": false
+          }
+        },
+        "our_definition": "balance_at_execution_block plus any amount destroyed from the address in that block after the AddedBlackList log. Without the second term a freeze destroyed in its own block would read as a freeze of nothing",
+        "exactness_classes": {
+          "exact_archive": "Ethereum: balanceOf read from archive state at the two blocks, the same answer from at least two endpoints",
+          "exact_history": "Tron: the fetch records of the address show a transfer history paged back until the provider returned no further page and forward to the execution block or later; the balance it reconstructs is never negative at the end of any second up to the freeze; and its outflows in the freeze's block range equal the exact outflow logs",
+          "bounded": "Tron: not exact, but bounded. A lower bound is the net flow of a history that reaches forward to the execution block and was cut off at its old end, since the balance at the start of the retained span is not negative; or the balance of a complete history that ends inside the window, less the exact outflows after its end. An upper bound is the amount of the first DestroyedBlackFunds event after the freeze when no RemovedBlackList event lies between: a blacklisted address cannot send, so the balance can only have grown from the freeze to the destruction",
+          "unknown": "Tron: no exact balance, no lower bound above zero and no upper bound"
+        },
+        "balances_from": [
+          "data/eth_balance_at_freeze.csv",
+          "data/tron_balance_at_freeze.csv",
+          "results/balance_at_freeze.json"
+        ]
+      },
+      "ours_by_chain": {
+        "eth": {
+          "cohort_addresses": 657,
+          "with_exact_balance": 657,
+          "by_exactness": {
+            "exact_archive": {
+              "addresses": 657,
+              "end_of_block_usd": 402973087.357091,
+              "with_same_block_destruction_usd": 434996406.133567
+            }
+          },
+          "total_at_least_usd": 402973087.357091,
+          "total_at_most_usd": 402973087.357091,
+          "addresses_without_any_upper_bound": 0
+        },
+        "tron": {
+          "cohort_addresses": 3506,
+          "with_exact_balance": 3487,
+          "by_exactness": {
+            "bounded": {
+              "addresses": 4,
+              "lower_bound_usd": 584998.374769,
+              "addresses_with_an_upper_bound": 2,
+              "upper_bound_of_those_usd": 204618.22555,
+              "addresses_without_an_upper_bound": 2
+            },
+            "exact_history": {
+              "addresses": 3487,
+              "end_of_block_usd": 829598486.014504,
+              "with_same_block_destruction_usd": 829621979.084504
+            },
+            "unknown": {
+              "addresses": 15,
+              "lower_bound_usd": 0.0,
+              "addresses_with_an_upper_bound": 0,
+              "upper_bound_of_those_usd": 0.0,
+              "addresses_without_an_upper_bound": 15
+            }
+          },
+          "total_at_least_usd": 830183484.389273,
+          "total_at_most_usd": null,
+          "addresses_without_any_upper_bound": 17
+        }
+      },
+      "comparisons": [
+        {
+          "quantity": "Total frozen, Ethereum",
+          "unit": "USD M",
+          "blocksec_value": 402.97,
+          "ours_blocksec_measure": 402.97,
+          "ours_our_definition": 435.0,
+          "difference": 0.0,
+          "definition_matched": "inferred from equality",
+          "class": "none",
+          "explanation": "",
+          "source_line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+        },
+        {
+          "quantity": "Total frozen, Tron",
+          "unit": "USD M",
+          "blocksec_value": 853.08,
+          "ours_blocksec_measure": 829.6,
+          "ours_our_definition": 829.62,
+          "difference": -23.48,
+          "definition_matched": "not confirmed",
+          "class": "unexplained",
+          "explanation": "ours covers the 3487 of 3506 Tron cohort addresses with an exact balance; the other 19 have none, their lower bounds add 0.58 USD M and 17 of them have no upper bound, so our files cannot say whether they hold the rest. The monthly table, both chains together, differs by -8.38 USD M over the 3 months in which every cohort address has an exact balance",
+          "source_line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+        },
+        {
+          "quantity": "Total frozen, both chains",
+          "unit": "USD B",
+          "blocksec_value": 1.26,
+          "ours_blocksec_measure": 1.23,
+          "ours_our_definition": 1.26,
+          "difference": -0.03,
+          "definition_matched": "not confirmed",
+          "class": "unexplained",
+          "explanation": "the Tron difference above. Under our own definition the total rounds to BlockSec's figure, but only because what was destroyed in the freezing block is added on one side and the Tron shortfall is missing on the other; that is not agreement",
+          "source_line": "| Total frozen balance | $1.26B |",
+          "blocksec_chain_totals_sum_usd_m": 1256.05,
+          "ours_blocksec_measure_usd_m": 1232.57,
+          "ours_our_definition_usd_m": 1264.62
+        },
+        {
+          "quantity": "Average balance, Ethereum",
+          "unit": "USD",
+          "blocksec_value": 613353,
+          "ours_blocksec_measure": 613353,
+          "ours_our_definition": 662095,
+          "difference": 0,
+          "definition_matched": "inferred from equality",
+          "class": "none",
+          "explanation": "",
+          "source_line": "| ERC20 (Ethereum) | 657 | $402.97M | $613,353 |"
+        },
+        {
+          "quantity": "Average balance, Tron",
+          "unit": "USD",
+          "blocksec_value": 243319,
+          "ours_blocksec_measure": 237912,
+          "ours_our_definition": 237919,
+          "difference": -5407,
+          "definition_matched": "not confirmed",
+          "class": "unexplained",
+          "explanation": "follows from the Tron total; ours is the mean over addresses with an exact balance",
+          "source_line": "| TRC20 (Tron) | 3,506 | $853.08M | $243,319 |"
+        },
+        {
+          "quantity": "Addresses with zero balance",
+          "unit": "addresses",
+          "blocksec_value": 1404,
+          "ours_blocksec_measure": 1388,
+          "ours_our_definition": 1380,
+          "difference": -16,
+          "definition_matched": "not confirmed",
+          "class": "unexplained",
+          "explanation": "of the 19 addresses without an exact balance, 15 have no positive lower bound and could be zero, which puts ours at most at 1403",
+          "source_line": "| Exactly $0 | 1,404 | $0 | 0% |",
+          "ours_at_most": 1403
+        },
+        {
+          "quantity": "Largest Tron freeze",
+          "unit": "USD M",
+          "blocksec_value": 15.21,
+          "ours_blocksec_measure": 15.21,
+          "ours_our_definition": 15.21,
+          "difference": 0.0,
+          "definition_matched": "inferred from equality",
+          "class": "none",
+          "explanation": "",
+          "source_line": "The largest single Tron freeze was $15.21M (February 7) at address [`TXRxg7DRpNsMCFYZtRjZMmhhZ9SfGhwzoq`]",
+          "same_address": true,
+          "same_date": true
+        }
+      ],
+      "monthly": {
+        "unit": "USD M",
+        "by_month": {
+          "Jan": {
+            "blocksec": 113.32,
+            "ours": 113.08,
+            "ours_ethereum": 85.88,
+            "ours_tron_exact": 27.21,
+            "difference": -0.24,
+            "tron_addresses_without_exact_balance": 0,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Jan | 248 | $113.32M |"
+          },
+          "Feb": {
+            "blocksec": 79.31,
+            "ours": 78.23,
+            "ours_ethereum": 29.51,
+            "ours_tron_exact": 48.72,
+            "difference": -1.08,
+            "tron_addresses_without_exact_balance": 4,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Feb | 208 | $79.31M |"
+          },
+          "Mar": {
+            "blocksec": 71.02,
+            "ours": 70.44,
+            "ours_ethereum": 5.58,
+            "ours_tron_exact": 64.86,
+            "difference": -0.58,
+            "tron_addresses_without_exact_balance": 3,
+            "their_lower_bounds": 0.05,
+            "source_line": "| Mar | 288 | $71.02M |"
+          },
+          "Apr": {
+            "blocksec": 168.65,
+            "ours": 167.63,
+            "ours_ethereum": 36.15,
+            "ours_tron_exact": 131.48,
+            "difference": -1.02,
+            "tron_addresses_without_exact_balance": 1,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Apr | 286 | $168.65M |"
+          },
+          "May": {
+            "blocksec": 67.66,
+            "ours": 66.27,
+            "ours_ethereum": 13.34,
+            "ours_tron_exact": 52.94,
+            "difference": -1.39,
+            "tron_addresses_without_exact_balance": 2,
+            "their_lower_bounds": 0.08,
+            "source_line": "| May | 400 | $67.66M |"
+          },
+          "Jun": {
+            "blocksec": 98.81,
+            "ours": 96.42,
+            "ours_ethereum": 6.84,
+            "ours_tron_exact": 89.59,
+            "difference": -2.39,
+            "tron_addresses_without_exact_balance": 0,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Jun | 194 | $98.81M |"
+          },
+          "Jul": {
+            "blocksec": 154.36,
+            "ours": 152.59,
+            "ours_ethereum": 48.4,
+            "ours_tron_exact": 104.19,
+            "difference": -1.77,
+            "tron_addresses_without_exact_balance": 3,
+            "their_lower_bounds": 0.45,
+            "source_line": "| **Jul** | **1,158** | **$154.36M** |"
+          },
+          "Aug": {
+            "blocksec": 138.05,
+            "ours": 137.86,
+            "ours_ethereum": 59.25,
+            "ours_tron_exact": 78.6,
+            "difference": -0.19,
+            "tron_addresses_without_exact_balance": 2,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Aug | 256 | $138.05M |"
+          },
+          "Sep": {
+            "blocksec": 92.22,
+            "ours": 85.59,
+            "ours_ethereum": 10.47,
+            "ours_tron_exact": 75.12,
+            "difference": -6.63,
+            "tron_addresses_without_exact_balance": 1,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Sep | 370 | $92.22M |"
+          },
+          "Oct": {
+            "blocksec": 146.29,
+            "ours": 145.51,
+            "ours_ethereum": 83.08,
+            "ours_tron_exact": 62.43,
+            "difference": -0.78,
+            "tron_addresses_without_exact_balance": 2,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Oct | 303 | $146.29M |"
+          },
+          "Nov": {
+            "blocksec": 72.25,
+            "ours": 70.57,
+            "ours_ethereum": 17.74,
+            "ours_tron_exact": 52.83,
+            "difference": -1.68,
+            "tron_addresses_without_exact_balance": 1,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Nov | 255 | $72.25M |"
+          },
+          "Dec": {
+            "blocksec": 54.12,
+            "ours": 48.37,
+            "ours_ethereum": 6.74,
+            "ours_tron_exact": 41.63,
+            "difference": -5.75,
+            "tron_addresses_without_exact_balance": 0,
+            "their_lower_bounds": 0.0,
+            "source_line": "| Dec | 197 | $54.12M |"
+          }
+        },
+        "cells_equal": 0,
+        "cells": 12,
+        "difference_all_months": -23.5,
+        "months_where_every_cohort_address_has_an_exact_balance": [
+          "Jan",
+          "Jun",
+          "Dec"
+        ],
+        "difference_in_those_months": -8.38
+      },
+      "bands": {
+        "by_band": {
+          "Exactly $0": {
+            "blocksec_addresses": 1404,
+            "ours_addresses": 1388,
+            "difference_addresses": -16,
+            "blocksec_frozen": 0,
+            "ours_frozen": 0,
+            "frozen_unit": "USD",
+            "difference_frozen": 0,
+            "source_line": "| Exactly $0 | 1,404 | $0 | 0% |"
+          },
+          "$0.01 - $100": {
+            "blocksec_addresses": 308,
+            "ours_addresses": 310,
+            "difference_addresses": 2,
+            "blocksec_frozen": 4588,
+            "ours_frozen": 4510,
+            "frozen_unit": "USD",
+            "difference_frozen": -78,
+            "source_line": "| $0.01 - $100 | 308 | $4,588 | <0.01% |"
+          },
+          "$100 - $1K": {
+            "blocksec_addresses": 129,
+            "ours_addresses": 132,
+            "difference_addresses": 3,
+            "blocksec_frozen": 56115,
+            "ours_frozen": 58800,
+            "frozen_unit": "USD",
+            "difference_frozen": 2685,
+            "source_line": "| $100 - $1K | 129 | $56,115 | <0.01% |"
+          },
+          "$1K - $10K": {
+            "blocksec_addresses": 330,
+            "ours_addresses": 332,
+            "difference_addresses": 2,
+            "blocksec_frozen": 1.57,
+            "ours_frozen": 1.57,
+            "frozen_unit": "USD M",
+            "difference_frozen": 0.0,
+            "source_line": "| $1K - $10K | 330 | $1.57M | 0.1% |"
+          },
+          "$10K - $100K": {
+            "blocksec_addresses": 813,
+            "ours_addresses": 823,
+            "difference_addresses": 10,
+            "blocksec_frozen": 35.66,
+            "ours_frozen": 35.84,
+            "frozen_unit": "USD M",
+            "difference_frozen": 0.18,
+            "source_line": "| $10K - $100K | 813 | $35.66M | 2.8% |"
+          },
+          "$100K - $1M": {
+            "blocksec_addresses": 854,
+            "ours_addresses": 835,
+            "difference_addresses": -19,
+            "blocksec_frozen": 273.87,
+            "ours_frozen": 263.68,
+            "frozen_unit": "USD M",
+            "difference_frozen": -10.19,
+            "source_line": "| $100K - $1M | 854 | $273.87M | 21.8% |"
+          },
+          "$1M - $10M": {
+            "blocksec_addresses": 257,
+            "ours_addresses": 254,
+            "difference_addresses": -3,
+            "blocksec_frozen": 631.74,
+            "ours_frozen": 618.26,
+            "frozen_unit": "USD M",
+            "difference_frozen": -13.48,
+            "source_line": "| $1M - $10M | 257 | $631.74M | 50.3% |"
+          },
+          "$10M+": {
+            "blocksec_addresses": 18,
+            "ours_addresses": 18,
+            "difference_addresses": 0,
+            "blocksec_frozen": 313.15,
+            "ours_frozen": 313.15,
+            "frozen_unit": "USD M",
+            "difference_frozen": 0.0,
+            "source_line": "| $10M+ | 18 | $313.15M | 24.9% |"
+          }
+        },
+        "bands_equal_in_addresses": 1,
+        "bands_equal_in_frozen": 3,
+        "bands": 8,
+        "edge_rule": "lower bound included, upper bound excluded; the page does not say",
+        "ours_exactly_on_a_band_edge": 34,
+        "blocksec_addresses_listed": 4113,
+        "blocksec_addresses_in_no_band": 50,
+        "ours_in_no_band": {
+          "addresses": 52,
+          "usd": 0.103579,
+          "range_usd": "above 0 and below 0.01"
+        },
+        "ours_without_exact_balance": 19
+      },
+      "top_five": {
+        "rows": [
+          {
+            "rank": 1,
+            "chain": "eth",
+            "address": "0x1298500214c99cc9c844c2d99d741b44a869e427",
+            "blocksec_usd_m": 50.25,
+            "ours_usd_m": 50.25,
+            "difference": 0.0,
+            "ours_rank": 1,
+            "same_transaction": true,
+            "same_date": true,
+            "source_line": "| 1 | $50.25M | ERC20 | Jan 16 | [`0x12985...e427`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x1298500214c99cc9c844c2d99d741b44a869e427) | [`0x76bae...a493`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x76baea8a2b45c5780203f28e6fc869f6bfdcacfeca342290032d393d0249a493) |"
+          },
+          {
+            "rank": 2,
+            "chain": "eth",
+            "address": "0x51dc0d08a01ce128897b200bc47639ffaa9ca8d5",
+            "blocksec_usd_m": 40.26,
+            "ours_usd_m": 40.26,
+            "difference": 0.0,
+            "ours_rank": 2,
+            "same_transaction": true,
+            "same_date": true,
+            "source_line": "| 2 | $40.26M | ERC20 | Aug 18 | [`0x51dc0...a8d5`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x51dc0d08a01ce128897b200bc47639ffaa9ca8d5) | [`0x90110...cd9e`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x901103fe48e3d818f1e281789b2ce28e5b404802b82c158bc9c9a5cc1572cd9e) |"
+          },
+          {
+            "rank": 3,
+            "chain": "eth",
+            "address": "0xf3bfc88b752cfc435fcda87fb4119e80dadba3eb",
+            "blocksec_usd_m": 26.12,
+            "ours_usd_m": 26.12,
+            "difference": 0.0,
+            "ours_rank": 3,
+            "same_transaction": true,
+            "same_date": true,
+            "source_line": "| 3 | $26.12M | ERC20 | Oct 30 | [`0xf3bfc...3eb`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0xf3bfc88b752cfc435fcda87fb4119e80dadba3eb) | [`0x44605...aeb8`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x44605cb3ab374ec2406d363fdcb4ad13f0c972a6cd0d56d2270517a80c2baeb8) |"
+          },
+          {
+            "rank": 4,
+            "chain": "eth",
+            "address": "0x3e1b373f18110bd7986b5cb6826300f5f3fd87b0",
+            "blocksec_usd_m": 20.94,
+            "ours_usd_m": 20.94,
+            "difference": 0.0,
+            "ours_rank": 4,
+            "same_transaction": true,
+            "same_date": true,
+            "source_line": "| 4 | $20.94M | ERC20 | Feb 22 | [`0x3e1b3...87b0`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0x3e1b373f18110bd7986b5cb6826300f5f3fd87b0) | [`0xa1b3b...d0ba`](https://app.blocksec.com/phalcon/explorer/tx/eth/0xa1b3bf644641ee15c4e6119c3e0fca6ea648a6269b6bb641ae800f5ee0edd0ba) |"
+          },
+          {
+            "rank": 5,
+            "chain": "eth",
+            "address": "0xe1e13a8d3d5b1596dc8849ae35c9f410a4ab49d1",
+            "blocksec_usd_m": 17.23,
+            "ours_usd_m": 17.23,
+            "difference": 0.0,
+            "ours_rank": 5,
+            "same_transaction": true,
+            "same_date": true,
+            "source_line": "| 5 | $17.23M | ERC20 | Apr 4 | [`0xe1e13...9d1`](https://app.blocksec.com/phalcon/compliance/address/scan/1/0xe1e13a8d3d5b1596dc8849ae35c9f410a4ab49d1) | [`0x9a13f...d965`](https://app.blocksec.com/phalcon/explorer/tx/eth/0x9a13fefd25a9dc48d55e065fc7bc681e451694ee58e64b5c3a18ccf66b60d965) |"
+          }
+        ],
+        "equal": 5,
+        "same_addresses_in_the_same_order": true,
+        "in_our_top_five_by_our_definition_but_not_in_theirs": [
+          {
+            "chain": "eth",
+            "address": "0x95dc80adc97724275312ce37079e7395295263dd",
+            "frozen_at_utc": "2025-11-08T14:36:35Z",
+            "frozen_usd": 31765779.897822,
+            "end_of_block_usd": 0.0,
+            "destroyed_in_the_freezing_block_usd": 31765779.897822
+          }
+        ]
+      },
+      "destroyed_in_the_freezing_block": [
+        {
+          "chain": "eth",
+          "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+          "frozen_at_utc": "2025-03-17T16:37:23Z",
+          "destroyed_usd": 19952.878654
+        },
+        {
+          "chain": "eth",
+          "address": "0x2c642a5271244982a96a42fd62d9b57ee24177c5",
+          "frozen_at_utc": "2025-04-23T17:02:47Z",
+          "destroyed_usd": 64376.0
+        },
+        {
+          "chain": "eth",
+          "address": "0x0520b0a951658db92b8a2dd9f146bb8223638740",
+          "frozen_at_utc": "2025-05-23T19:45:11Z",
+          "destroyed_usd": 100010.0
+        },
+        {
+          "chain": "eth",
+          "address": "0xc87cae5b870d260ba0dc61d8dbf67d3ede239587",
+          "frozen_at_utc": "2025-05-28T01:09:23Z",
+          "destroyed_usd": 20000.0
+        },
+        {
+          "chain": "eth",
+          "address": "0x958713b08536ba87165002b167e3911787f083be",
+          "frozen_at_utc": "2025-05-29T22:15:59Z",
+          "destroyed_usd": 3200.0
+        },
+        {
+          "chain": "eth",
+          "address": "0x95dc80adc97724275312ce37079e7395295263dd",
+          "frozen_at_utc": "2025-11-08T14:36:35Z",
+          "destroyed_usd": 31765779.897822
+        },
+        {
+          "chain": "eth",
+          "address": "0xb4c6892b8c9d599d9c8713fc17ef9657ce9242d3",
+          "frozen_at_utc": "2025-12-18T23:50:59Z",
+          "destroyed_usd": 50000.0
+        },
+        {
+          "chain": "tron",
+          "address": "0x8f2391e7d707f205cfa84432952852c9f061324f",
+          "frozen_at_utc": "2025-10-30T23:03:15Z",
+          "destroyed_usd": 23493.07
+        }
+      ],
+      "differences": [
+        {
+          "quantity": "Total frozen, Tron",
+          "blocksec_value": 853.08,
+          "ours_under_blocksec_definition": 829.6,
+          "ours_under_our_definition": 829.62,
+          "class": "unexplained",
+          "explanation": "ours covers the 3487 of 3506 Tron cohort addresses with an exact balance; the other 19 have none, their lower bounds add 0.58 USD M and 17 of them have no upper bound, so our files cannot say whether they hold the rest. The monthly table, both chains together, differs by -8.38 USD M over the 3 months in which every cohort address has an exact balance"
+        },
+        {
+          "quantity": "Total frozen, both chains",
+          "blocksec_value": 1.26,
+          "ours_under_blocksec_definition": 1.23,
+          "ours_under_our_definition": 1.26,
+          "class": "unexplained",
+          "explanation": "the Tron difference above. Under our own definition the total rounds to BlockSec's figure, but only because what was destroyed in the freezing block is added on one side and the Tron shortfall is missing on the other; that is not agreement"
+        },
+        {
+          "quantity": "Average balance, Tron",
+          "blocksec_value": 243319,
+          "ours_under_blocksec_definition": 237912,
+          "ours_under_our_definition": 237919,
+          "class": "unexplained",
+          "explanation": "follows from the Tron total; ours is the mean over addresses with an exact balance"
+        },
+        {
+          "quantity": "Addresses with zero balance",
+          "blocksec_value": 1404,
+          "ours_under_blocksec_definition": 1388,
+          "ours_under_our_definition": 1380,
+          "class": "unexplained",
+          "explanation": "of the 19 addresses without an exact balance, 15 have no positive lower bound and could be zero, which puts ours at most at 1403"
+        },
+        {
+          "quantity": "Total frozen, Ethereum: with destruction in the freezing block added",
+          "blocksec_value": 402.97,
+          "ours_under_blocksec_definition": 402.97,
+          "ours_under_our_definition": 435.0,
+          "class": "definition",
+          "explanation": "cohort addresses destroyed in the block that froze them: 7, 32.02 USD M in all. A balance read at the end of that block no longer holds those funds; our frozen balance adds them back"
+        },
+        {
+          "quantity": "Total frozen, Tron: with destruction in the freezing block added",
+          "blocksec_value": 853.08,
+          "ours_under_blocksec_definition": 829.6,
+          "ours_under_our_definition": 829.62,
+          "class": "definition",
+          "explanation": "cohort addresses destroyed in the block that froze them: 1, 0.02 USD M in all. A balance read at the end of that block no longer holds those funds; our frozen balance adds them back"
+        },
+        {
+          "quantity": "Amount frozen per month",
+          "blocksec_value": "12 cells",
+          "ours_under_blocksec_definition": "0 cells equal",
+          "ours_under_our_definition": null,
+          "class": "unexplained",
+          "explanation": "ours is lower in 12 of 12 months, by 23.5 USD M over the year. BlockSec gives no monthly amounts by chain, so the months cannot be assigned to Ethereum or Tron"
+        },
+        {
+          "quantity": "Addresses listed in the balance-band table",
+          "blocksec_value": 4113,
+          "ours_under_blocksec_definition": 4092,
+          "ours_under_our_definition": null,
+          "class": "internal inconsistency of the source",
+          "explanation": "the table lists 50 addresses fewer than the page's count of unique addresses, and its bands leave balances above 0 and below 0.01 USD without a row; 52 of our exact balances lie there"
+        },
+        {
+          "quantity": "Addresses and amount per balance band",
+          "blocksec_value": "8 bands",
+          "ours_under_blocksec_definition": "1 equal in addresses, 3 in amount",
+          "ours_under_our_definition": null,
+          "class": "unexplained",
+          "explanation": "19 addresses of ours have no exact balance and are in no band, which can only make our counts lower; ours is higher in 4 bands"
+        }
+      ],
+      "quantities_equal": 3,
+      "quantities": 7,
+      "unexplained": 6
+    }
+  },
+  "submission_inputs": {
+    "file": "data/external/onchain/submission_inputs.json",
+    "completeness": {
+      "eth": {
+        "requested": 54,
+        "received": 54
+      },
+      "tron": {
+        "requested": 70,
+        "received": 70
+      }
+    }
+  },
+  "comparison_scope": {
+    "bitok": {
+      "granularity": [
+        "event level: every blacklist event matched by transaction hash and log index",
+        "proposal level: every multisig proposal matched by proposal id, with its submission and execution timestamps",
+        "statistics: n, median, mean, p90, p99 and max per chain, action and period"
+      ],
+      "coverage": {
+        "from_utc": "2024-05-01T00:00:00Z",
+        "to_utc": "2026-05-09T00:00:00Z",
+        "basis": "BitOK's study window, both bounds read from its scripts"
+      }
+    },
+    "blocksec": {
+      "granularity": [
+        "aggregates only: annual and per-chain totals, monthly and weekday tables, removal statistics",
+        "the article publishes no event or address list; its linked dashboard was not used"
+      ],
+      "coverage": {
+        "from_utc": "2025-01-01T00:00:00Z",
+        "to_utc": "2025-12-31T23:59:59Z",
+        "basis": "calendar year in UTC, the time zone the article states"
+      }
+    },
+    "blocksec_year_lies_inside_bitok_window": true,
+    "our_blacklist_events": {
+      "eth": {
+        "AddedBlackList": {
+          "total": 3109,
+          "in_bitok_window": 1493,
+          "in_blocksec_year": 657,
+          "outside_both_ranges": 1616
+        },
+        "RemovedBlackList": {
+          "total": 347,
+          "in_bitok_window": 227,
+          "in_blocksec_year": 173,
+          "outside_both_ranges": 120
+        },
+        "DestroyedBlackFunds": {
+          "total": 1276,
+          "in_bitok_window": 532,
+          "in_blocksec_year": 255,
+          "outside_both_ranges": 744
+        }
+      },
+      "tron": {
+        "AddedBlackList": {
+          "total": 8302,
+          "in_bitok_window": 6069,
+          "in_blocksec_year": 3509,
+          "outside_both_ranges": 2233
+        },
+        "RemovedBlackList": {
+          "total": 966,
+          "in_bitok_window": 408,
+          "in_blocksec_year": 210,
+          "outside_both_ranges": 558
+        },
+        "DestroyedBlackFunds": {
+          "total": 1174,
+          "in_bitok_window": 727,
+          "in_blocksec_year": 455,
+          "outside_both_ranges": 447
+        }
+      }
+    },
+    "our_blacklist_events_totals": {
+      "total": 15174,
+      "in_bitok_window": 9456,
+      "in_blocksec_year": 5259,
+      "outside_both_ranges": 5718
+    }
+  },
+  "not_compared": [
+    {
+      "source": "BlockSec",
+      "item": "half-year, quarterly and per-chain monthly counts, shares, percentages and per-event averages given in prose",
+      "page_line": null,
+      "reason": "not extracted from the page; totals of compared table cells follow from those cells, the rest was not recomputed"
+    },
+    {
+      "source": "BlockSec",
+      "item": "statements about other years and figures cited from third parties",
+      "page_line": null,
+      "reason": "outside calendar 2025, or not BlockSec's own count of on-chain events"
+    },
+    {
+      "source": "BlockSec",
+      "item": "the freeze dashboard linked from the article",
+      "page_line": "You can check the latest USDT freeze data in [USDT Freeze Dashboard](https://blocksec.ai/usdt-freeze).",
+      "reason": "live data rather than a dated publication; not used"
+    },
+    {
+      "source": "BitOK",
+      "item": "repository files not listed in data/external/bitok/provenance.json (balances, outflows, interception classes, monthly summaries, charts)",
+      "page_line": null,
+      "reason": "this check covers blacklist events and submission-to-execution windows only"
+    }
+  ],
+  "provenance_timing": {
+    "claim": "every event file of ours was last changed in a commit dated before any external file was retrieved",
+    "claim_holds": true,
+    "our_event_files": {
+      "data/eth_added.csv": {
+        "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+        "committed_at": "2026-09-09T20:53:22+03:00",
+        "committed_at_utc": "2026-09-09T17:53:22Z",
+        "sha256_at_that_commit": "d3e69c5ff4e5bb1fc6aeefdc9854b8fe91f92becba571760d8531e5a3a2deaac"
+      },
+      "data/eth_removed.csv": {
+        "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+        "committed_at": "2026-09-09T20:53:22+03:00",
+        "committed_at_utc": "2026-09-09T17:53:22Z",
+        "sha256_at_that_commit": "d651bb98f8cc4380db35bb1eb6460f06c40628bed384857e5735c4ff82fda661"
+      },
+      "data/eth_destroyed.csv": {
+        "last_commit": "434eafb8efc68613bf74e0b140ba8cf4e765e93a",
+        "committed_at": "2026-09-09T20:53:22+03:00",
+        "committed_at_utc": "2026-09-09T17:53:22Z",
+        "sha256_at_that_commit": "8eef5453400ba85a943ee2d947cd518c5078d8f0ebae3f5a4341feb102b61c3f"
+      },
+      "data/tron_blacklist_events.csv": {
+        "last_commit": "f09a7cc56c5a87375ffc2541bbdd53c324bb3d82",
+        "committed_at": "2026-09-09T16:30:08+03:00",
+        "committed_at_utc": "2026-09-09T13:30:08Z",
+        "sha256_at_that_commit": "1ad2ad8edfad451dcfa00efb7cf9ca2d7268df47e9e0b0db79a526ec99b8adca"
+      },
+      "data/eth_multisig_events.csv": {
+        "last_commit": "8e0cf2ef220946f47979eb65ea607735f709c6b2",
+        "committed_at": "2026-09-09T23:34:38+03:00",
+        "committed_at_utc": "2026-09-09T20:34:38Z",
+        "sha256_at_that_commit": "3fd3bdbe5ac6e1ca01e61b6557a7049f0175a0a90b941a120d917eb5ea840e07"
+      },
+      "data/tron_multisig_events.csv": {
+        "last_commit": "f09a7cc56c5a87375ffc2541bbdd53c324bb3d82",
+        "committed_at": "2026-09-09T16:30:08+03:00",
+        "committed_at_utc": "2026-09-09T13:30:08Z",
+        "sha256_at_that_commit": "a483773cac4b699ea5626ec063e3080bb816a6a6e0826c6f24c0f17797bfafea"
+      }
+    },
+    "our_event_files_latest_commit_utc": "2026-09-09T20:34:38Z",
+    "our_event_files_earliest_last_commit_utc": "2026-09-09T13:30:08Z",
+    "external_retrieval": {
+      "data/external/bitok/provenance.json": {
+        "first_utc": "2026-11-29T21:32:41Z",
+        "last_utc": "2026-11-29T21:32:54Z",
+        "items": 14
+      },
+      "data/external/blocksec/figures.json": {
+        "first_utc": "2026-11-29T21:36:21Z",
+        "last_utc": "2026-11-29T21:36:21Z",
+        "items": 1
+      },
+      "data/external/onchain/submission_inputs.json": {
+        "first_utc": "2026-11-29T21:32:57Z",
+        "last_utc": "2026-11-29T21:34:30Z",
+        "items": 124
+      }
+    },
+    "earliest_external_retrieval_utc": "2026-11-29T21:32:41Z",
+    "days_from_latest_commit_to_earliest_retrieval": 81.0,
+    "sources_public_before_our_commits": {
+      "bitok_upstream_commit_utc": "2026-07-27T14:36:05Z",
+      "bitok_commit_precedes_every_event_file_commit": true,
+      "blocksec_published": "January 30, 2026",
+      "blocksec_publication_precedes_every_event_file_commit": true
+    },
+    "bitok_article_read": {
+      "date_stated_by_the_authors": "2026-09-09",
+      "memo_first_commit": "a5dbb852b7162c2db7692b78b504f041c412cbc0",
+      "memo_committed_at_utc": "2026-09-09T15:28:34Z",
+      "event_files_last_committed_before_the_memo": [
+        "data/tron_blacklist_events.csv",
+        "data/tron_multisig_events.csv"
+      ],
+      "event_files_last_committed_after_the_memo": [
+        "data/eth_added.csv",
+        "data/eth_destroyed.csv",
+        "data/eth_multisig_events.csv",
+        "data/eth_removed.csv"
+      ]
+    },
+    "read_from": {
+      "git": "data/external/our_event_files_git.json",
+      "retrieval_times": [
+        "data/external/bitok/provenance.json",
+        "data/external/blocksec/figures.json",
+        "data/external/onchain/submission_inputs.json"
+      ],
+      "bitok_upstream_commit": "https://api.github.com/repos/BitOKorg/tether-blacklist-research/commits/feb98a4c08ff3b85434d978266c0df811d1b2223",
+      "bitok_article_read": "data/external/bitok/provenance.json"
+    },
+    "does_not_establish": [
+      "Commit dates come from the committing machine's clock. The record was written with 0 git remotes configured, so no third party holds a timestamp for these commits.",
+      "Retrieval time is when this script downloaded its copies, not when the sources became available or were first read. Whether the sources predate our commits is under sources_public_before_our_commits, and when the authors read the BitOK article is under bitok_article_read, from `bitok_article_read` in `data/external/bitok/provenance.json`.",
+      "The ordering therefore shows that the files compared here were not changed after the external copies arrived. It does not show the reconstruction was made without knowledge of either source."
+    ]
+  },
+  "limits": [
+    "Agreement is between two reconstructions of the same public logs. It shows that our collection and pairing are complete and correctly keyed over these ranges; it does not validate either source against anything off-chain.",
+    "On Tron both reconstructions read the same TronGrid contract-events endpoint (`scripts/tron_*_events.py` upstream, `scripts/fetch_tron_blacklist_events.py` and `scripts/derive_tron_windows.py` here), so Tron agreement rules out paging and keying errors on our side but would not reveal an event that endpoint omits. On Ethereum the routes differ: Etherscan's log API here, JSON-RPC `eth_getLogs` from node providers there.",
+    "The BitOK comparison covers its study window only. Our events before and after it (counts per event in the JSON) have no BitOK counterpart and are not validated here.",
+    "The BlockSec comparison covers counts, destroyed amounts and frozen balances for one calendar year. The frozen balances come from `results/balance_at_freeze.json`; where they differ from BlockSec's the difference is listed, not resolved.",
+    "The action of an unexecuted proposal comes from calldata fetched for this check, not from the September snapshot files; the executed comparison does not depend on it.",
+    "BitOK's per-year medians are computed here from its per-proposal table; BitOK itself publishes only the two periods.",
+    "Identical medians say nothing about why the window shortened; composition of the freezes is outside this comparison."
+  ]
+}
